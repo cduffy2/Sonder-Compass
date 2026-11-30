@@ -5,55 +5,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sonder Ingredients Compass</title>
 <meta name="robots" content="noindex">
+<link rel="icon" href="https://cdn.prod.website-files.com/61f8e51aeede63fcafe4e375/627e31282ad38e83b339e31f_Sonder_FINAL_favicon_sm.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #f4f5f2;
+  /* Sonder Collective brand: deep green-black, warm cream, Sonder purple. */
+  --brand-dark: #293027;
+  --brand-cream: #F0F0E9;
+  --bg: #F0F0E9;
   --surface: #ffffff;
-  --ink: #1e2430;
-  --muted: #5d6573;
-  --line: #d8dbe0;
-  --accent: #2f5bd3;
-  --accent-soft: rgba(47, 91, 211, 0.10);
-  --dot: #8a93a3;
+  --ink: #293027;
+  --muted: #59604f;
+  --line: #d9dacd;
+  --accent: #6f73b8;
+  --accent-ink: #50549a;
+  --accent-soft: rgba(111, 115, 184, 0.13);
+  --dot: #8c9184;
   --error: #b4232c;
-  --b1: #2f5bd3; --b2: #0f8a7a; --b3: #8a6d1f; --b4: #9b3f8f; --b5: #b4232c;
-  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --b1: #6f73b8; --b2: #2f7a68; --b3: #a6721d; --b4: #a8486f; --b5: #293027;
+  --font-display: "Source Serif 4", Georgia, serif;
+  --font-body: "Source Sans 3", "Source Sans Pro", "Segoe UI", system-ui, sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #14171c; --surface: #1c2027; --ink: #e8eaee; --muted: #a3aab6; --line: #333944;
-    --accent: #7b9cf5; --accent-soft: rgba(123, 156, 245, 0.16); --dot: #8a93a3; --error: #f07178;
-    --b1: #7b9cf5; --b2: #3cc2ae; --b3: #d4b25a; --b4: #d47fc8; --b5: #f07178;
+    --bg: #1b201a; --surface: #252b24; --ink: #F0F0E9; --muted: #b3b8aa; --line: #3a4238;
+    --accent: #9599dd; --accent-ink: #b0b3ea; --accent-soft: rgba(149, 153, 221, 0.18); --dot: #8c9184; --error: #f07178;
+    --b1: #7f83c8; --b2: #3d9a84; --b3: #b98428; --b4: #c05a83; --b5: #5d6a58;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #14171c; --surface: #1c2027; --ink: #e8eaee; --muted: #a3aab6; --line: #333944;
-  --accent: #7b9cf5; --accent-soft: rgba(123, 156, 245, 0.16); --dot: #8a93a3; --error: #f07178;
-  --b1: #7b9cf5; --b2: #3cc2ae; --b3: #d4b25a; --b4: #d47fc8; --b5: #f07178;
+  --bg: #1b201a; --surface: #252b24; --ink: #F0F0E9; --muted: #b3b8aa; --line: #3a4238;
+  --accent: #9599dd; --accent-ink: #b0b3ea; --accent-soft: rgba(149, 153, 221, 0.18); --dot: #8c9184; --error: #f07178;
+  --b1: #7f83c8; --b2: #3d9a84; --b3: #b98428; --b4: #c05a83; --b5: #5d6a58;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { margin: 0; }
 body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
 main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; display: grid; gap: 28px; }
+.masthead { background: var(--brand-dark); color: var(--brand-cream); }
+.masthead-inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 44px; display: grid; gap: 36px; }
+.masthead .logo { width: 170px; height: auto; display: block; color: var(--brand-cream); }
+.masthead .eyebrow { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #b9bdea; }
+.masthead p.lead { color: rgba(240, 240, 233, 0.82); font-size: 1.08rem; }
+.masthead h1 em { font-style: italic; color: #c3c6f0; }
+.foot { background: var(--brand-dark); color: rgba(240, 240, 233, 0.75); font-size: 0.9rem; }
+.foot-inner { max-width: 860px; margin: 0 auto; padding: 24px 16px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+.foot a { color: var(--brand-cream); text-decoration: none; box-shadow: inset 0 -1px 0 0 currentColor; }
 h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
-h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.01em; }
-h2 { font-size: 1.35rem; font-weight: 700; }
+h1 { font-size: 2.5rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1.15; }
+h2 { font-size: 1.5rem; font-weight: 600; }
 h3 { font-size: 1rem; font-weight: 600; font-family: var(--font-body); }
 p { margin: 0; max-width: 65ch; }
 .lead { color: var(--muted); }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: grid; gap: 18px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: grid; gap: 18px; }
 .dim { display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line); }
 .dim:first-of-type { border-top: 0; padding-top: 0; }
 .dim .q { color: var(--muted); font-size: 0.92rem; }
 .scale { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); padding: 4px 0; }
-.choice { font-size: 0.9rem; color: var(--accent); font-weight: 600; min-height: 1.4em; }
+.choice { font-size: 0.9rem; color: var(--accent-ink); font-weight: 600; min-height: 1.4em; }
 .scale::before { content: ""; position: absolute; left: calc(100% / 8); right: calc(100% / 8); top: 50%; height: 2px; background: var(--line); transform: translateY(-50%); }
 .scale button { position: relative; height: 40px; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; border-radius: 8px; }
 .scale .pip { width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 2px solid var(--dot); }
@@ -69,8 +84,9 @@ textarea { min-height: 64px; resize: vertical; }
 .hint { font-size: 0.88rem; color: var(--muted); font-weight: 400; }
 .field { display: grid; gap: 6px; }
 .row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-.btn { font: inherit; font-weight: 600; border-radius: 8px; padding: 10px 18px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
-.btn.ghost { background: transparent; color: var(--accent); }
+.btn { font: inherit; font-weight: 700; border-radius: 999px; padding: 11px 24px; border: 2px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+.btn:hover:not(:disabled) { filter: brightness(0.92); }
+.btn.ghost { background: transparent; color: var(--accent-ink); }
 .btn:disabled { opacity: 0.5; cursor: default; }
 .status { font-size: 0.9rem; color: var(--muted); }
 .status.error { color: var(--error); }
@@ -94,17 +110,22 @@ textarea { min-height: 64px; resize: vertical; }
 .stack { display: flex; height: 28px; border-radius: 6px; overflow: hidden; background: var(--bg); border: 1px solid var(--line); }
 .stack span { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 0.8rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
 .left { font-variant-numeric: tabular-nums; font-weight: 600; }
-@media (max-width: 480px) { .scale button { height: 36px; } h1 { font-size: 1.6rem; } .card { padding: 18px; } }
+@media (max-width: 480px) { .scale button { height: 36px; } h1 { font-size: 1.9rem; } .card { padding: 18px; } }
 @media (prefers-reduced-motion: no-preference) { .scale .pip { transition: width 0.12s, height 0.12s, background 0.12s, transform 0.12s; } }
 </style>
 </head>
 <body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <svg class="logo" role="img" aria-label="Sonder Collective" viewBox="0 0 164 17" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip0_5076_307)"> <path d="M4.67218 16.1361C2.93545 16.174 1.26783 15.4575 0.102044 14.1725L0 14.0416L1.51609 11.9616L1.69467 12.1689C1.69467 12.1689 3.00302 13.6489 4.68311 13.6489C5.04755 13.6489 5.89671 13.5689 5.89671 12.8307C5.89671 12.3871 5.0184 12.0343 4.07449 11.6598C2.48551 11.0234 0.306133 10.1507 0.306133 7.94706C0.306133 5.93978 2.00444 4.6416 4.63209 4.6416C6.08987 4.6416 8.56444 5.15069 8.56444 7.05615V8.36887H5.80195V7.6416C5.80195 7.33251 5.21884 7.11433 4.70862 7.11433C4.39156 7.11433 3.34924 7.16887 3.34924 7.8416C3.34924 8.36524 4.22756 8.68887 5.24436 9.06706C6.90622 9.6816 8.97262 10.4489 8.97262 12.7034C8.95804 14.718 7.19778 16.1361 4.67218 16.1361Z" fill="currentColor"/> <path d="M16.2833 16.1361C12.8575 16.1361 10.2627 13.6634 10.2627 10.3871C10.2627 7.11069 12.843 4.6416 16.2687 4.6416C19.6945 4.6416 22.2967 7.11433 22.2967 10.3871C22.2967 13.6598 19.7383 16.1361 16.2833 16.1361ZM16.2833 7.31797C14.6215 7.31797 13.3678 8.6416 13.3678 10.3907C13.3678 12.1398 14.6215 13.4671 16.2833 13.4671C17.9452 13.4671 19.1989 12.1434 19.1989 10.3907C19.1989 8.63797 17.9561 7.31433 16.2833 7.31433V7.31797Z" fill="currentColor"/> <path d="M33.587 15.8856C32.4937 15.8856 31.958 15.3692 31.958 14.2602V9.41652C31.958 8.02379 31.5534 7.48197 30.5002 7.48197C29.2658 7.46203 28.1775 8.28652 27.8653 9.47833C27.7284 9.91353 27.662 10.3677 27.6685 10.8238V15.8856H24.6217V7.80197C24.6217 7.62015 24.567 7.56197 24.3848 7.56197H23.3389V4.89288H25.9847C27.0052 4.89288 27.5919 5.40197 27.5919 6.28924V6.31833C28.4278 5.23061 29.7356 4.60859 31.1088 4.64561C33.7037 4.64561 35.0193 6.07106 35.0193 8.88197V12.9983C35.0193 13.1656 35.0886 13.2347 35.2562 13.2347H36.3058V15.8856H33.587Z" fill="currentColor"/> <path d="M42.1988 16.1364C39.2504 16.1364 37.2715 13.8273 37.2715 10.391C37.2715 6.95461 39.3379 4.64552 42.3008 4.64552C43.8242 4.64552 44.7062 5.1837 45.1544 5.59098V3.66007C45.1544 3.48189 45.0961 3.4237 44.9175 3.4237H43.8679V0.750977H46.5976C47.691 0.750977 48.2267 1.28189 48.2267 2.37643V12.9982C48.2267 13.1655 48.2959 13.2346 48.4636 13.2346H49.4913V15.8855H46.8454C45.7011 15.8855 45.3877 15.2819 45.333 14.7946C44.5427 15.6881 43.3923 16.1806 42.1988 16.1364ZM42.822 7.34007C41.3642 7.34007 40.3838 8.56552 40.3838 10.391C40.3838 12.2164 41.3241 13.4855 42.7782 13.4855C43.959 13.4855 45.2164 12.6673 45.2164 10.3728C45.2164 8.8637 44.4766 7.33643 42.822 7.33643V7.34007Z" fill="currentColor"/> <path d="M56.4414 16.1364C53.0229 16.1364 50.541 13.7219 50.541 10.391C50.541 7.06005 52.8407 4.64551 56.1316 4.64551C59.069 4.64551 61.0407 6.74733 61.0407 9.8746C61.0407 10.191 60.9787 10.8419 60.9751 10.8673L60.9568 11.0673H53.708C53.9212 12.4939 55.1794 13.5296 56.6236 13.4673C57.6707 13.4236 58.6718 13.0261 59.4626 12.3401L59.6594 12.1582L60.986 14.3401L60.8657 14.4601C59.6482 15.5436 58.0728 16.1405 56.4414 16.1364ZM57.8991 8.80914C57.8379 7.87682 57.0784 7.1426 56.1425 7.11096C55.0664 7.05948 54.1018 7.76845 53.832 8.80914H57.8991Z" fill="currentColor"/> <path d="M63.5189 15.8853V7.80162C63.5189 7.6198 63.4606 7.56162 63.282 7.56162H62.2324V4.89252H64.8564C65.9498 4.89252 66.4855 5.39798 66.4855 6.39434V6.65252C67.121 5.50579 68.3178 4.78075 69.6306 4.74707C69.8016 4.74859 69.9722 4.76318 70.1409 4.79071L70.3267 4.8198V7.84889L70.0753 7.80889C69.8723 7.78186 69.6678 7.7685 69.463 7.76889C68.2035 7.76426 67.1016 8.61355 66.788 9.83071C66.6395 10.3696 66.5659 10.9263 66.5693 11.4853V15.8853H63.5189Z" fill="currentColor"/> <path d="M75.6221 10.2489C75.6221 7.00163 77.9144 4.71436 80.6915 4.71436C83.2244 4.71436 84.9154 6.53254 85.3965 8.68526H83.9387C83.454 7.23072 82.2477 6.13981 80.6806 6.13981C78.749 6.13981 77.0616 7.82345 77.0616 10.2307C77.0616 12.638 78.749 14.3253 80.6806 14.3253C82.2477 14.3253 83.454 13.2344 83.9387 11.798H85.3965C84.9154 13.9798 83.2098 15.7689 80.6915 15.7689C77.9144 15.7725 75.6221 13.4998 75.6221 10.2489Z" fill="currentColor"/> <path d="M86.9639 10.2489C86.9639 7.00163 89.2562 4.71436 92.0333 4.71436C94.8104 4.71436 97.0991 7.00163 97.0991 10.2489C97.0991 13.4962 94.814 15.7725 92.0333 15.7725C89.2526 15.7725 86.9639 13.4998 86.9639 10.2489ZM95.6522 10.2489C95.6522 7.84163 93.9612 6.15799 92.0333 6.15799C90.1054 6.15799 88.4144 7.84163 88.4144 10.2489C88.4144 12.6562 90.1017 14.3434 92.0333 14.3434C93.9648 14.3434 95.6522 12.6562 95.6522 10.2489Z" fill="currentColor"/> <path d="M99.6318 0.5H101.09V15.6673H99.6318V0.5Z" fill="currentColor"/> <path d="M104.461 0.5H105.919V15.6673H104.461V0.5Z" fill="currentColor"/> <path d="M108.44 10.2489C108.44 7.00163 110.733 4.71436 113.506 4.71436C116.28 4.71436 118.335 7.00163 118.335 10.0089C118.329 10.3337 118.288 10.6568 118.211 10.9725H109.935C110.226 12.9944 111.757 14.3434 113.506 14.3434C114.661 14.4023 115.762 13.8496 116.404 12.8889H117.971C117.199 14.6588 115.44 15.795 113.506 15.7725C110.733 15.7725 108.44 13.4998 108.44 10.2489ZM116.885 9.6489C116.885 8.19436 115.427 6.15799 113.506 6.15799C111.746 6.15799 110.179 7.57617 109.913 9.6489H116.885Z" fill="currentColor"/> <path d="M120.022 10.2489C120.022 7.00163 122.315 4.71436 125.088 4.71436C127.639 4.71436 129.312 6.53254 129.793 8.68526H128.335C127.854 7.23072 126.648 6.13981 125.077 6.13981C123.149 6.13981 121.458 7.82345 121.458 10.2307C121.458 12.638 123.149 14.3253 125.077 14.3253C126.648 14.3253 127.854 13.2344 128.335 11.798H129.793C129.312 13.9798 127.607 15.7689 125.088 15.7689C122.315 15.7725 120.022 13.4998 120.022 10.2489Z" fill="currentColor"/> <path d="M132.932 12.4164V6.27823H131.004V4.82368H131.846C132.208 4.86193 132.568 4.73483 132.826 4.47783C133.083 4.22083 133.211 3.86147 133.172 3.50004V1.95459H134.379V4.86368H136.93V6.31823H134.379V12.4164C134.379 13.62 135.108 14.3437 136.31 14.3437C136.518 14.3463 136.724 14.3054 136.915 14.2237V15.5473C136.621 15.7127 136.287 15.7957 135.949 15.7873C134.258 15.7728 132.932 14.4637 132.932 12.4164Z" fill="currentColor"/> <path d="M139.207 1.7037C139.207 1.10121 139.697 0.612793 140.3 0.612793C140.904 0.612793 141.394 1.10121 141.394 1.7037C141.394 2.30619 140.904 2.79461 140.3 2.79461C139.697 2.79461 139.207 2.30619 139.207 1.7037ZM139.571 4.83461H141.029V15.6673H139.571V4.83461Z" fill="currentColor"/> <path d="M142.826 4.83447H144.379L147.877 13.6199L151.376 4.83447H152.947L148.544 15.6672H147.24L142.826 4.83447Z" fill="currentColor"/> <path d="M154.043 10.2489C154.043 7.00163 156.335 4.71436 159.112 4.71436C161.889 4.71436 163.938 7.00163 163.938 10.0089C163.932 10.3335 163.892 10.6565 163.817 10.9725H155.541C155.829 12.9944 157.363 14.3434 159.112 14.3434C160.266 14.401 161.366 13.8485 162.006 12.8889H163.577C162.805 14.6581 161.046 15.7941 159.112 15.7725C156.335 15.7725 154.043 13.4998 154.043 10.2489ZM162.491 9.6489C162.491 8.19436 161.033 6.15799 159.112 6.15799C157.348 6.15799 155.781 7.57617 155.515 9.6489H162.491Z" fill="currentColor"/> </g> <defs> <clipPath id="clip0_5076_307"> <rect width="164" height="16" fill="white" transform="translate(0 0.5)"/> </clipPath> </defs> </svg>
+    <div style="display:grid;gap:14px">
+      <span class="eyebrow">Ingredients Compass</span>
+      <h1>Where do you want <em>Sonder</em> to go?</h1>
+      <p class="lead">Place yourself on eighteen scales between two statements, answer two multiple-choice questions, split a budget, and answer two open questions. There are no right answers. Your answers are saved for the board and members to discuss together once everyone has responded.</p>
+    </div>
+  </div>
+</header>
 <main>
-  <header style="display:grid;gap:10px">
-    <h1>Where do you want Sonder to go?</h1>
-    <p class="lead">Place yourself on eighteen scales between two statements, answer two multiple-choice questions, split a budget, and answer two open questions. There are no right answers. Your answers are saved for the board and members to discuss together once everyone has responded.</p>
-  </header>
-
   <section class="card" aria-labelledby="h-you">
     <h2 id="h-you">About you</h2>
     <div class="field">
@@ -175,6 +196,12 @@ textarea { min-height: 64px; resize: vertical; }
     </div>
   </section>
 </main>
+<footer class="foot">
+  <div class="foot-inner">
+    <span>Sonder Collective · a global collective passionate about creating social change</span>
+    <a href="https://www.sonderdesign.org/" target="_blank" rel="noopener">sonderdesign.org</a>
+  </div>
+</footer>
 
 <script src="config.js"></script>
 <script>
