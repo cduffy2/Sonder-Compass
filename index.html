@@ -79,7 +79,12 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
 .choices { display: grid; gap: 8px; }
 .choice-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--field); cursor: pointer; font-weight: 400; }
 .choice-item:hover { border-color: var(--accent); }
-.choice-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+/* Custom checkbox: plain white box, purple with a white tick when ticked. */
+input[type="checkbox"] { -webkit-appearance: none; appearance: none; width: 20px; height: 20px; margin: 0; flex: none; display: grid; place-content: center; border: 1.5px solid #b9b0a8; border-radius: 5px; background: #fff; cursor: pointer; }
+input[type="checkbox"]::after { content: ""; width: 10px; height: 5px; border-left: 2.5px solid #fff; border-bottom: 2.5px solid #fff; transform: translateY(-1px) rotate(-45deg); opacity: 0; }
+input[type="checkbox"]:checked { background: var(--accent); border-color: var(--accent); }
+input[type="checkbox"]:checked::after { opacity: 1; }
+input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .choice-item input[type="text"] { flex: 1; min-width: 120px; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
 .choice-item:has(input[type="checkbox"]:checked) { border-color: var(--accent); background: var(--accent-soft); }
 
@@ -113,6 +118,20 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
 .editlink { display: grid; gap: 8px; padding: 16px; border-radius: 10px; background: var(--accent-soft); }
 .editlink .row input { flex: 1; min-width: 200px; background: var(--surface); }
 
+/* Review page */
+.review { display: grid; gap: 0; }
+.rv-block { display: grid; gap: 16px; padding: 22px 0; border-top: 1px solid var(--line); }
+.rv-block:first-child { border-top: 0; padding-top: 0; }
+.rv-block h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; }
+.rv-q { display: grid; gap: 4px; }
+.rv-qt { font-weight: 600; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.rv-missing { font-size: 0.8rem; font-weight: 600; color: var(--accent-ink); background: var(--accent-soft); border-radius: 99px; padding: 1px 9px; }
+.scale.mini button { height: 34px; }
+.scale.mini .pip { width: 14px; height: 14px; }
+.scale.mini button[aria-pressed="true"] .pip { width: 20px; height: 20px; box-shadow: 0 0 0 3px var(--accent-soft); }
+.rv-poles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; font-size: 0.84rem; line-height: 1.35; color: var(--muted); }
+.rv-poles span:last-child { text-align: right; }
+.rv-sub { font-weight: 600; }
 .foot { font-size: 0.88rem; color: var(--muted); }
 .foot .shell { padding-top: 20px; padding-bottom: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; border-top: 1px solid rgba(41, 48, 39, 0.12); }
 .foot a { color: var(--ink); }
@@ -168,7 +187,7 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
   </section>
 
   <section class="card step" data-step="budget" hidden>
-    <div class="step-head"><span class="section-name">Shared money</span><h2 tabindex="-1">Where should our shared money go?</h2><p class="lead">Imagine Sonder’s shared budget as 100 points. Split them across these five areas in steps of 5.</p></div>
+    <div class="step-head"><span class="section-name">Shared money</span><h2 tabindex="-1">Where should our shared money go?</h2><p class="lead">Imagine Sonder’s shared budget as 100 points. Split them across these five areas in steps of 5. Place all 100 points to continue.</p></div>
     <div id="buckets" style="display:grid;gap:14px"></div>
     <div class="row"><div class="stack" id="mystack" style="flex:1;min-width:200px" aria-hidden="true"></div><span class="left" id="left" role="status"></span><button class="btn quiet" id="resetbudget" type="button">Clear</button></div>
   </section>
@@ -177,6 +196,11 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
     <div class="step-head"><span class="section-name">Last step</span><h2 tabindex="-1">In your own words</h2><p class="lead">Both optional, but they help the board understand the numbers.</p></div>
     <div class="field"><label for="note">Anything else the scales miss?</label><textarea id="note" maxlength="2000"></textarea></div>
     <div class="field"><label for="proud">What would make you proud of working through Sonder?</label><textarea id="proud" maxlength="2000"></textarea></div>
+  </section>
+
+  <section class="card step" data-step="review" hidden>
+    <div class="step-head"><span class="section-name">Nearly done</span><h2 tabindex="-1">Check your answers</h2><p class="lead">Here’s everything you’ve answered. You can change anything on this page before you submit.</p></div>
+    <div class="review" id="review-body"></div>
   </section>
 
   <section class="card step" data-step="done" hidden>
@@ -274,7 +298,7 @@ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ 
 function ptLabel(d, pt) { return pt.t + ': ' + (pt.side === 'l' ? d.l : d.r); }
 function snapToPoint(v) { return PTS.reduce((b, p) => Math.abs(p.v - v) < Math.abs(b.v - v) ? p : b).v; }
 function stepEl(id) { return document.querySelector('.step[data-step="' + id + '"]'); }
-function statusEl() { return QUESTION_STEPS.includes(state.step) ? $('navstatus') : stepEl(state.step).querySelector('.status'); }
+function statusEl() { return QUESTION_STEPS.includes(state.step) || state.step === 'review' ? $('navstatus') : stepEl(state.step).querySelector('.status'); }
 function setStatus(t, isError) { const el = statusEl(); el.textContent = t; el.classList.toggle('error', !!isError); }
 function clearStatuses() { document.querySelectorAll('.status').forEach(s => { s.textContent = ''; s.classList.remove('error'); }); }
 function firstName(n) { return String(n || '').trim().split(/\s+/)[0]; }
@@ -338,16 +362,17 @@ function buildScales() {
       '</div></section>';
   }).join('')).join('');
   document.querySelector('.step[data-step="needs"]').insertAdjacentHTML('beforebegin', html);
-  document.querySelectorAll('.scale button').forEach(b => b.addEventListener('click', () => {
+  // One handler for every scale button, on the question pages and the review page.
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.scale button[data-dim]'); if (!b) return;
     const id = b.dataset.dim, v = Number(b.dataset.v);
     if (state.mine[id] === v) delete state.mine[id]; else state.mine[id] = v;
     syncButtons(); syncNav(); saveDraftSoon();
-  }));
+  });
 }
 function syncButtons() {
-  DIMS.forEach(d => {
-    PTS.forEach((pt, i) => $(d.id + '-' + i).setAttribute('aria-pressed', state.mine[d.id] === pt.v ? 'true' : 'false'));
-  });
+  document.querySelectorAll('.scale button[data-dim]').forEach(b => b.setAttribute('aria-pressed', state.mine[b.dataset.dim] === Number(b.dataset.v) ? 'true' : 'false'));
+  document.querySelectorAll('[data-missing]').forEach(el => { el.hidden = state.mine[el.dataset.missing] !== undefined; });
 }
 
 // ---------- Tick boxes ----------
@@ -375,16 +400,63 @@ function buildBuckets() {
     '<div class="stepper"><button type="button" id="minus-' + k.id + '" aria-label="5 fewer points for ' + esc(k.name) + '">−</button><output id="val-' + k.id + '">0</output><button type="button" id="plus-' + k.id + '" aria-label="5 more points for ' + esc(k.name) + '">+</button></div>' +
     '<span class="desc">' + esc(k.desc) + '</span></div>').join('');
   BUCKETS.forEach(k => {
-    $('minus-' + k.id).addEventListener('click', () => { state.budget[k.id] = Math.max(0, state.budget[k.id] - 5); syncBudget(); saveDraftSoon(); });
-    $('plus-' + k.id).addEventListener('click', () => { if (budgetTotal(state.budget) < 100) { state.budget[k.id] += 5; syncBudget(); saveDraftSoon(); } });
+    $('minus-' + k.id).addEventListener('click', () => bump(k.id, -5));
+    $('plus-' + k.id).addEventListener('click', () => bump(k.id, 5));
   });
   $('resetbudget').addEventListener('click', () => { BUCKETS.forEach(k => state.budget[k.id] = 0); syncBudget(); saveDraftSoon(); });
 }
+function bump(id, delta) {
+  if (delta > 0 && budgetTotal(state.budget) >= 100) return;
+  state.budget[id] = Math.max(0, Math.min(100, state.budget[id] + delta));
+  syncBudget(); saveDraftSoon();
+  if (budgetTotal(state.budget) === 100) clearStatuses();
+}
 function syncBudget() {
   const t = budgetTotal(state.budget);
-  BUCKETS.forEach(k => { $('val-' + k.id).textContent = state.budget[k.id]; $('minus-' + k.id).disabled = state.budget[k.id] <= 0; $('plus-' + k.id).disabled = t >= 100; });
-  $('mystack').innerHTML = stackHtml(state.budget);
-  $('left').textContent = t === 100 ? 'All 100 points placed' : (100 - t) + ' points left';
+  ['', 'rv-'].forEach(pre => {
+    if (!$(pre + 'val-' + BUCKETS[0].id)) return; // the review copy only exists on the review page
+    BUCKETS.forEach(k => { $(pre + 'val-' + k.id).textContent = state.budget[k.id]; $(pre + 'minus-' + k.id).disabled = state.budget[k.id] <= 0; $(pre + 'plus-' + k.id).disabled = t >= 100; });
+    $(pre === '' ? 'mystack' : 'rv-stack').innerHTML = stackHtml(state.budget);
+    $(pre === '' ? 'left' : 'rv-left').textContent = t === 100 ? 'All 100 points placed' : (100 - t) + ' points left';
+  });
+}
+
+// ---------- Review page: every answer, editable in place ----------
+function renderReview() {
+  const groups = GROUPS.map(([group, ids]) => '<div class="rv-block"><h3>' + esc(group) + '</h3>' + ids.map(id => {
+    const d = DIM[id];
+    return '<div class="rv-q"><p class="rv-qt" id="rv-lbl-' + id + '">' + esc(d.q) + ' <span class="rv-missing" data-missing="' + id + '">Not answered</span></p>' +
+      '<div class="scale mini" role="group" aria-labelledby="rv-lbl-' + id + '">' +
+      PTS.map(pt => '<button type="button" data-dim="' + id + '" data-v="' + pt.v + '" aria-pressed="false" aria-label="' + esc(ptLabel(d, pt)) + '"><span class="pip"></span></button>').join('') + '</div>' +
+      '<div class="rv-poles"><span>' + esc(d.l) + '</span><span>' + esc(d.r) + '</span></div></div>';
+  }).join('') + '</div>').join('');
+  const multi = key => '<div class="field"><span class="rv-sub" id="rv-lbl-' + key + '">' + esc(key === 'needs' ? 'What you need from others' : 'What you want to give to others') + '</span><div class="choices" role="group" aria-labelledby="rv-lbl-' + key + '">' +
+    MULTI[key].concat([{ id: 'other', t: 'Other:' }]).map(o => '<label class="choice-item" for="rv-' + key + '-' + o.id + '"><input type="checkbox" id="rv-' + key + '-' + o.id + '" data-mirror="' + key + '-' + o.id + '"><span>' + esc(o.t) + '</span>' +
+      (o.id === 'other' ? '<input type="text" maxlength="300" data-mirror="' + key + '-othertext" aria-label="Other, please describe">' : '') + '</label>').join('') + '</div></div>';
+  const budget = '<div class="rv-block" id="rv-budget"><h3>Shared money</h3><div style="display:grid;gap:14px">' + BUCKETS.map(k => '<div class="bucket"><strong><span class="swatch" style="background:' + k.color + '"></span>' + esc(k.name) + '</strong>' +
+    '<div class="stepper"><button type="button" id="rv-minus-' + k.id + '" data-bump="' + k.id + '" data-d="-5" aria-label="5 fewer points for ' + esc(k.name) + '">\u2212</button><output id="rv-val-' + k.id + '">0</output><button type="button" id="rv-plus-' + k.id + '" data-bump="' + k.id + '" data-d="5" aria-label="5 more points for ' + esc(k.name) + '">+</button></div>' +
+    '<span class="desc">' + esc(k.desc) + '</span></div>').join('') + '</div>' +
+    '<div class="row"><div class="stack" id="rv-stack" style="flex:1;min-width:200px" aria-hidden="true"></div><span class="left" id="rv-left" role="status"></span></div></div>';
+  $('review-body').innerHTML =
+    '<div class="rv-block"><div class="field"><label for="rv-name">Your name</label><input class="text-input" id="rv-name" type="text" maxlength="120" data-mirror="name"></div></div>' +
+    groups +
+    '<div class="rv-block"><h3>Giving and receiving</h3>' + multi('needs') + multi('offers') + '</div>' +
+    budget +
+    '<div class="rv-block"><h3>In your own words</h3>' +
+    '<div class="field"><label for="rv-note">Anything else the scales miss?</label><textarea id="rv-note" maxlength="2000" data-mirror="note"></textarea></div>' +
+    '<div class="field"><label for="rv-proud">What would make you proud of working through Sonder?</label><textarea id="rv-proud" maxlength="2000" data-mirror="proud"></textarea></div></div>';
+  // Copy current answers in; edits here write straight back to the original fields.
+  $('review-body').querySelectorAll('[data-mirror]').forEach(el => {
+    const src = $(el.dataset.mirror);
+    if (el.type === 'checkbox') el.checked = src.checked; else el.value = src.value;
+    el.addEventListener(el.type === 'checkbox' ? 'change' : 'input', () => {
+      if (el.type === 'checkbox') src.checked = el.checked; else src.value = el.value;
+      if (el.dataset.mirror.endsWith('-othertext') && el.value.trim()) { const box = $('rv-' + el.dataset.mirror.replace('-othertext', '-other')); box.checked = true; $(el.dataset.mirror.replace('-othertext', '-other')).checked = true; }
+      saveDraftSoon();
+    });
+  });
+  $('review-body').querySelectorAll('[data-bump]').forEach(b => b.addEventListener('click', () => bump(b.dataset.bump, Number(b.dataset.d))));
+  syncButtons(); syncBudget();
 }
 
 // ---------- Collect and fill ----------
@@ -412,23 +484,23 @@ function prefill(name, a) {
 
 // ---------- Steps and navigation ----------
 function syncNav() {
-  const q = QUESTION_STEPS.indexOf(state.step);
-  $('stepnav').hidden = q < 0;
-  if (q >= 0) {
-    const isScale = state.step.startsWith('q-');
-    const unanswered = isScale && state.mine[state.step.slice(2)] === undefined;
-    $('next').textContent = state.step === 'words' ? 'Submit my answers' : unanswered ? 'Skip' : 'Next';
+  const q = QUESTION_STEPS.indexOf(state.step), review = state.step === 'review';
+  $('stepnav').hidden = q < 0 && !review;
+  if (q >= 0 || review) {
+    const unanswered = state.step.startsWith('q-') && state.mine[state.step.slice(2)] === undefined;
+    $('next').textContent = review ? 'Submit my answers' : state.step === 'words' ? 'Review my answers' : unanswered ? 'Skip' : 'Next';
     $('next').classList.toggle('quiet', unanswered);
   }
-  const pct = state.step === 'done' ? 100 : q < 0 ? 0 : Math.round(q / QUESTION_STEPS.length * 100);
+  const pct = state.step === 'done' || review ? 100 : q < 0 ? 0 : Math.round(q / QUESTION_STEPS.length * 100);
   $('progress-fill').style.width = pct + '%';
   $('progress').setAttribute('aria-valuenow', pct);
-  $('progress-label').textContent = state.step === 'done' ? 'Complete' : q < 0 ? '' : 'Question ' + (q + 1) + ' of ' + QUESTION_STEPS.length;
+  $('progress-label').textContent = state.step === 'done' ? 'Complete' : review ? 'Review' : q < 0 ? '' : 'Question ' + (q + 1) + ' of ' + QUESTION_STEPS.length;
 }
 function go(stepId, push) {
   if (!STEPS.includes(stepId)) stepId = 'welcome';
   if (stepId !== 'welcome' && !$('name').value.trim()) stepId = 'welcome';
   state.step = stepId;
+  if (stepId === 'review') renderReview();
   document.querySelectorAll('.step').forEach(el => { el.hidden = el.dataset.step !== stepId; });
   const el = stepEl(stepId);
   el.classList.remove('reveal'); void el.offsetWidth; el.classList.add('reveal');
@@ -437,7 +509,7 @@ function go(stepId, push) {
   window.scrollTo(0, 0);
   const h = el.querySelector('h1, h2');
   if (h) h.focus({ preventScroll: true });
-  if (QUESTION_STEPS.includes(stepId)) saveDraftSoon();
+  if (QUESTION_STEPS.includes(stepId) || stepId === 'review') saveDraftSoon();
 }
 function stepAfter(id) { return STEPS[STEPS.indexOf(id) + 1]; }
 function stepBefore(id) { return STEPS[STEPS.indexOf(id) - 1]; }
@@ -488,7 +560,7 @@ function showWelcome(mode, unsavedOverSaved) {
   note.hidden = true; removeBtn.hidden = true; resumeStep = null; startBtn.textContent = 'Start';
   if (mode === 'saved') {
     note.hidden = false; note.textContent = 'Welcome back. Your answers are saved. You can review and change them, or remove them.';
-    startBtn.textContent = 'Review my answers'; removeBtn.hidden = false;
+    startBtn.textContent = 'Review my answers'; removeBtn.hidden = false; resumeStep = 'review';
   } else if (mode === 'draft') {
     note.hidden = false;
     note.textContent = unsavedOverSaved ? 'Welcome back. You have changes from last time that aren’t submitted yet, kept in this browser.' : 'Welcome back. We kept your progress from last time in this browser.';
@@ -501,17 +573,26 @@ function showWelcome(mode, unsavedOverSaved) {
 async function init() {
   buildScales();
   STEPS = [...document.querySelectorAll('.step')].map(el => el.dataset.step);
-  QUESTION_STEPS = STEPS.filter(s => s !== 'welcome' && s !== 'done');
+  QUESTION_STEPS = STEPS.filter(s => s !== 'welcome' && s !== 'done' && s !== 'review');
   buildMulti(); buildBuckets(); syncBudget(); syncButtons();
   $('start').addEventListener('click', () => {
     if (!$('name').value.trim()) { $('name').setAttribute('aria-invalid', 'true'); $('name').focus(); setStatus('Please add your name to start.', true); return; }
-    go(resumeStep && QUESTION_STEPS.includes(resumeStep) ? resumeStep : QUESTION_STEPS[0]);
+    go(resumeStep && (QUESTION_STEPS.includes(resumeStep) || resumeStep === 'review') ? resumeStep : QUESTION_STEPS[0]);
   });
   $('name').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('start').click(); } });
   $('name').addEventListener('input', () => { $('name').removeAttribute('aria-invalid'); saveDraftSoon(); });
-  $('next').addEventListener('click', () => { if (state.step === 'words') submit(); else go(stepAfter(state.step)); });
+  $('next').addEventListener('click', () => {
+    const left = 100 - budgetTotal(state.budget);
+    if (state.step === 'budget' && left) { setStatus('Please place all 100 points before continuing. ' + left + ' points left.', true); return; }
+    if (state.step === 'review') {
+      if (!$('name').value.trim()) { setStatus('Please add your name at the top of this page.', true); $('rv-name').focus(); return; }
+      if (left) { setStatus('Please place all 100 points in the budget before submitting. ' + left + ' points left.', true); $('rv-budget').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }); return; }
+      submit(); return;
+    }
+    go(stepAfter(state.step));
+  });
   $('back').addEventListener('click', () => go(stepBefore(state.step)));
-  $('review').addEventListener('click', () => go(QUESTION_STEPS[0]));
+  $('review').addEventListener('click', () => go('review'));
   document.querySelectorAll('.remove-btn').forEach(b => b.addEventListener('click', () => removeMine(b)));
   ['note', 'proud'].forEach(id => $(id).addEventListener('input', saveDraftSoon));
   document.querySelectorAll('.choices').forEach(c => { c.addEventListener('change', saveDraftSoon); c.addEventListener('input', saveDraftSoon); });
