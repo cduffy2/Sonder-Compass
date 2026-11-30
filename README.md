@@ -5,6 +5,8 @@ A survey for Sonder Collective members that anyone with the link can fill in. It
 ## Files
 
 - `index.html`: the survey (all markup, styles and script)
+- `results/index.html`: the members' results page, at `/results` (anonymised charts only)
+- `survey-data.js`: the questions, options and budget areas, shared by the survey and the results page
 - `config.js`: Supabase project URL and public key
 - `supabase/schema.sql`: database table, functions and security rules
 - `assets/texture-paper.webp`: paper background
@@ -48,6 +50,20 @@ Progress is kept in the browser as people go, so closing the tab doesn't lose an
 
 The `og:` and `twitter:` tags in `index.html` point at `https://sonder-compass.vercel.app`. If the site moves to another address, update those URLs: link previews in Slack, WhatsApp, LinkedIn and email need the full address to show the image.
 
+## Members' results page (`/results`)
+
+`sonder-compass.vercel.app/results` shows anonymised charts: the scenario map, the spread of answers to each scale, the average budget split, and how many people ticked each giving-and-receiving option. It never shows names, open answers or "Other" text.
+
+It's **switched off** until you turn it on, and shows nothing until at least 5 people have responded. In the Supabase SQL Editor:
+
+```sql
+update public.survey_settings set results_open = true;   -- publish
+update public.survey_settings set results_open = false;  -- hide again
+update public.survey_settings set min_responses = 8;     -- change the minimum
+```
+
+Names and open answers for the board stay in Supabase: `select * from public.responses_export;`
+
 ## Reading the answers
 
 In the Supabase **SQL Editor**:
@@ -63,4 +79,3 @@ One row per person, one column per question. Scales run from 1 (fully the left s
 - If someone takes the survey again on another browser or after clearing their browser data, it creates a second response. Spot and delete duplicates by name in the dashboard.
 - Anyone with the link can submit, so keep it within the group.
 - Supabase's free tier pauses projects after a week of no activity. Reopen it from the dashboard if that happens.
-- To publish results later, add a function that returns only aggregates (averages and counts, no names or free text), grant it to `anon`, and build a results page that calls it.

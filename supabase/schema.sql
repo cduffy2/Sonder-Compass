@@ -137,3 +137,60 @@ from public.responses r
 order by r.created_at;
 
 revoke all on table public.responses_export from anon, authenticated;
+
+-- ---------------------------------------------------------------------------
+-- Members' results page (results/index.html)
+-- ---------------------------------------------------------------------------
+-- The page is switched OFF until you turn it on. When you're ready to share:
+--   update public.survey_settings set results_open = true;
+-- To hide it again:
+--   update public.survey_settings set results_open = false;
+-- Nothing is shown until at least min_responses people have answered (default 5):
+--   update public.survey_settings set min_responses = 8;
+
+create table if not exists public.survey_settings (
+  id             int primary key default 1 check (id = 1),
+  results_open   boolean not null default false,
+  min_responses  int not null default 5 check (min_responses >= 1)
+);
+insert into public.survey_settings (id) values (1) on conflict (id) do nothing;
+alter table public.survey_settings enable row level security;
+revoke all on table public.survey_settings from anon, authenticated;
+
+-- Anonymised results: scale positions, budget splits and tick-box choices only,
+-- in random order. Never names, open answers or "Other" free text.
+create or replace function public.get_results()
+returns jsonb
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  s public.survey_settings;
+  n int;
+begin
+  select * into s from public.survey_settings where id = 1;
+  if s.id is null or not s.results_open then
+    return jsonb_build_object('open', false);
+  end if;
+  select count(*) into n from public.responses;
+  if n < s.min_responses then
+    return jsonb_build_object('open', true, 'enough', false, 'count', n, 'min', s.min_responses);
+  end if;
+  return jsonb_build_object(
+    'open', true, 'enough', true, 'count', n,
+    'responses', (
+      select coalesce(jsonb_agg(jsonb_build_object(
+        'scores', coalesce(r.answers->'scores', '{}'::jsonb),
+        'budget', coalesce(r.answers->'budget', '{}'::jsonb),
+        'needs',  coalesce(r.answers->'needs',  '[]'::jsonb),
+        'offers', coalesce(r.answers->'offers', '[]'::jsonb)
+      ) order by random()), '[]'::jsonb)
+      from public.responses r
+    )
+  );
+end;
+$$;
+
+revoke all on function public.get_results() from public;
+grant execute on function public.get_results() to anon, authenticated;

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Results · Sonder Ingredients Compass</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Anonymised results of the Sonder Collective members' survey.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/museo-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/tt-commons-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Museo"; src: url("../assets/fonts/museo-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "TT Commons"; src: url("../assets/fonts/tt-commons-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "TT Commons"; src: url("../assets/fonts/tt-commons-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "TT Commons"; src: url("../assets/fonts/tt-commons-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+:root {
+  --surface: #ffffff; --field: #faf6f4; --ink: #293027; --muted: #59604f; --line: #ddd5cf;
+  --accent: #6f73b8; --accent-ink: #50549a; --accent-soft: rgba(111, 115, 184, 0.13);
+  --dot: #8c9184; --mean: #293027;
+  --b1: #6f73b8; --b2: #2f7a68; --b3: #a6721d; --b4: #a8486f; --b5: #293027;
+  --font-display: "Museo", Georgia, serif;
+  --font-body: "TT Commons", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+html { font-size: 16px; overflow-x: clip; }
+@media (min-width: 700px) { html { font-size: 18px; } }
+body { background: #fff; color: var(--ink); font-family: var(--font-body); font-size: 1rem; line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url("../assets/texture-paper.webp") center / cover no-repeat; opacity: 0.5; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.1rem, 5vw, 3rem); line-height: 1.15; }
+h2 { font-size: clamp(1.5rem, 3.5vw, 2rem); line-height: 1.2; }
+h3 { font-size: 1.25rem; line-height: 1.25; }
+p { margin: 0; max-width: 65ch; }
+.lead { color: var(--muted); font-size: 1.1rem; }
+.shell { width: 100%; max-width: 980px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+.topbar { padding-top: 22px; padding-bottom: 18px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.logo { width: 190px; height: auto; display: block; color: var(--ink); }
+.topbar a { color: var(--muted); font-size: 0.92rem; }
+main.shell { flex: 1; display: grid; gap: 28px; padding-top: 8px; padding-bottom: 56px; align-content: start; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: clamp(22px, 5vw, 48px); display: grid; gap: 24px; }
+.section-name { font-size: 0.95rem; font-weight: 600; color: var(--accent-ink); }
+.head { display: grid; gap: 8px; }
+.stats { display: flex; flex-wrap: wrap; gap: 10px 28px; color: var(--muted); }
+.stats strong { color: var(--ink); font-size: 1.6rem; font-family: var(--font-display); display: block; line-height: 1.1; }
+
+/* Scenario map */
+.mapwrap { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 8px 10px; max-width: 640px; }
+.yaxis { writing-mode: vertical-rl; transform: rotate(180deg); display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); }
+.xaxis { grid-column: 2; display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--muted); gap: 12px; }
+.xaxis span:last-child { text-align: right; }
+.map { position: relative; aspect-ratio: 1 / 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 6px; }
+.quad { background: var(--field); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.quad b { font-size: 0.98rem; }
+.quad span { font-size: 0.82rem; color: var(--muted); line-height: 1.3; }
+.quad.bottom { justify-content: flex-end; }
+.pt { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--accent); border: 2px solid #fff; opacity: 0.85; }
+.avg { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; background: var(--mean); border: 2px solid #fff; transform: rotate(45deg); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 0.9rem; color: var(--muted); align-items: center; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); vertical-align: -1px; margin-right: 6px; }
+.legend i.d { border-radius: 0; transform: rotate(45deg); background: var(--mean); width: 11px; height: 11px; }
+.counts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 8em), 1fr)); gap: 10px; }
+.count { padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; }
+.count strong { font-family: var(--font-display); font-size: 1.5rem; display: block; line-height: 1.1; }
+.count span { font-size: 0.88rem; color: var(--muted); }
+
+/* Budget */
+.stack { display: flex; height: 44px; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: var(--field); }
+.stack span { display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
+.brows { display: grid; gap: 12px; }
+.brow { display: grid; grid-template-columns: minmax(9em, 14em) minmax(0, 1fr) 3.2em; gap: 12px; align-items: center; }
+.brow .nm { font-weight: 600; }
+.brow .nm i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; }
+.brow .track { height: 12px; background: var(--field); border-radius: 99px; overflow: hidden; border: 1px solid var(--line); }
+.brow .track span { display: block; height: 100%; }
+.brow .val { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Question spreads */
+.group { display: grid; gap: 14px; }
+.group + .group { padding-top: 24px; border-top: 1px solid var(--line); }
+.q { display: grid; gap: 8px; padding: 18px 22px; border: 1px solid var(--line); border-radius: 14px; background: var(--field); }
+.qtop { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; align-items: baseline; }
+.qtop b { font-size: 1.05rem; }
+.tag { font-size: 0.85rem; font-weight: 600; padding: 1px 10px; border-radius: 99px; white-space: nowrap; }
+.tag.agree { background: rgba(47, 122, 104, 0.14); color: #23604f; }
+.tag.some { background: rgba(166, 114, 29, 0.14); color: #7c5414; }
+.tag.wide { background: rgba(168, 72, 111, 0.13); color: #873555; }
+.strip { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); align-items: end; padding: 6px 0 0; }
+.strip::after { content: ""; position: absolute; left: 12.5%; right: 12.5%; bottom: 0; height: 2px; background: var(--line); }
+.col { display: flex; flex-direction: column-reverse; align-items: center; gap: 3px; padding-bottom: 8px; position: relative; z-index: 1; }
+.col i { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); opacity: 0.85; }
+.col em { font-style: normal; font-size: 0.8rem; font-weight: 700; color: var(--accent-ink); }
+.meanline { position: absolute; bottom: -6px; width: 2px; height: calc(100% + 6px); background: var(--mean); z-index: 2; }
+.ticks { display: grid; grid-template-columns: repeat(4, 1fr); font-size: 0.8rem; color: var(--muted); text-align: center; }
+.poles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; font-size: 0.88rem; line-height: 1.35; color: var(--muted); }
+.poles span:last-child { text-align: right; }
+
+/* Tick-box counts */
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22em), 1fr)); gap: 28px; }
+.bars { display: grid; gap: 10px; }
+.bar { display: grid; gap: 4px; }
+.bar .lab { display: flex; justify-content: space-between; gap: 12px; font-size: 0.95rem; }
+.bar .lab b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bar .track { height: 10px; background: var(--field); border: 1px solid var(--line); border-radius: 99px; overflow: hidden; }
+.bar .track span { display: block; height: 100%; background: var(--accent); }
+
+.empty { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center; }
+.empty img { width: clamp(130px, 20vw, 210px); height: auto; }
+@media (max-width: 640px) { .empty { grid-template-columns: 1fr; } .empty img { order: -1; width: 130px; } .brow { grid-template-columns: minmax(0, 1fr) 3em; } .brow .track { grid-column: 1 / -1; grid-row: 2; } .quad span { display: none; } }
+.foot { font-size: 0.88rem; color: var(--muted); }
+.foot .shell { padding-top: 20px; padding-bottom: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; border-top: 1px solid rgba(41, 48, 39, 0.12); }
+.foot a { color: var(--ink); }
+</style>
+</head>
+<body>
+<header class="shell topbar">
+  <svg class="logo" role="img" aria-label="Sonder Collective" viewBox="0 0 164 17" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip0_5076_307)"> <path d="M4.67218 16.1361C2.93545 16.174 1.26783 15.4575 0.102044 14.1725L0 14.0416L1.51609 11.9616L1.69467 12.1689C1.69467 12.1689 3.00302 13.6489 4.68311 13.6489C5.04755 13.6489 5.89671 13.5689 5.89671 12.8307C5.89671 12.3871 5.0184 12.0343 4.07449 11.6598C2.48551 11.0234 0.306133 10.1507 0.306133 7.94706C0.306133 5.93978 2.00444 4.6416 4.63209 4.6416C6.08987 4.6416 8.56444 5.15069 8.56444 7.05615V8.36887H5.80195V7.6416C5.80195 7.33251 5.21884 7.11433 4.70862 7.11433C4.39156 7.11433 3.34924 7.16887 3.34924 7.8416C3.34924 8.36524 4.22756 8.68887 5.24436 9.06706C6.90622 9.6816 8.97262 10.4489 8.97262 12.7034C8.95804 14.718 7.19778 16.1361 4.67218 16.1361Z" fill="currentColor"/> <path d="M16.2833 16.1361C12.8575 16.1361 10.2627 13.6634 10.2627 10.3871C10.2627 7.11069 12.843 4.6416 16.2687 4.6416C19.6945 4.6416 22.2967 7.11433 22.2967 10.3871C22.2967 13.6598 19.7383 16.1361 16.2833 16.1361ZM16.2833 7.31797C14.6215 7.31797 13.3678 8.6416 13.3678 10.3907C13.3678 12.1398 14.6215 13.4671 16.2833 13.4671C17.9452 13.4671 19.1989 12.1434 19.1989 10.3907C19.1989 8.63797 17.9561 7.31433 16.2833 7.31433V7.31797Z" fill="currentColor"/> <path d="M33.587 15.8856C32.4937 15.8856 31.958 15.3692 31.958 14.2602V9.41652C31.958 8.02379 31.5534 7.48197 30.5002 7.48197C29.2658 7.46203 28.1775 8.28652 27.8653 9.47833C27.7284 9.91353 27.662 10.3677 27.6685 10.8238V15.8856H24.6217V7.80197C24.6217 7.62015 24.567 7.56197 24.3848 7.56197H23.3389V4.89288H25.9847C27.0052 4.89288 27.5919 5.40197 27.5919 6.28924V6.31833C28.4278 5.23061 29.7356 4.60859 31.1088 4.64561C33.7037 4.64561 35.0193 6.07106 35.0193 8.88197V12.9983C35.0193 13.1656 35.0886 13.2347 35.2562 13.2347H36.3058V15.8856H33.587Z" fill="currentColor"/> <path d="M42.1988 16.1364C39.2504 16.1364 37.2715 13.8273 37.2715 10.391C37.2715 6.95461 39.3379 4.64552 42.3008 4.64552C43.8242 4.64552 44.7062 5.1837 45.1544 5.59098V3.66007C45.1544 3.48189 45.0961 3.4237 44.9175 3.4237H43.8679V0.750977H46.5976C47.691 0.750977 48.2267 1.28189 48.2267 2.37643V12.9982C48.2267 13.1655 48.2959 13.2346 48.4636 13.2346H49.4913V15.8855H46.8454C45.7011 15.8855 45.3877 15.2819 45.333 14.7946C44.5427 15.6881 43.3923 16.1806 42.1988 16.1364ZM42.822 7.34007C41.3642 7.34007 40.3838 8.56552 40.3838 10.391C40.3838 12.2164 41.3241 13.4855 42.7782 13.4855C43.959 13.4855 45.2164 12.6673 45.2164 10.3728C45.2164 8.8637 44.4766 7.33643 42.822 7.33643V7.34007Z" fill="currentColor"/> <path d="M56.4414 16.1364C53.0229 16.1364 50.541 13.7219 50.541 10.391C50.541 7.06005 52.8407 4.64551 56.1316 4.64551C59.069 4.64551 61.0407 6.74733 61.0407 9.8746C61.0407 10.191 60.9787 10.8419 60.9751 10.8673L60.9568 11.0673H53.708C53.9212 12.4939 55.1794 13.5296 56.6236 13.4673C57.6707 13.4236 58.6718 13.0261 59.4626 12.3401L59.6594 12.1582L60.986 14.3401L60.8657 14.4601C59.6482 15.5436 58.0728 16.1405 56.4414 16.1364ZM57.8991 8.80914C57.8379 7.87682 57.0784 7.1426 56.1425 7.11096C55.0664 7.05948 54.1018 7.76845 53.832 8.80914H57.8991Z" fill="currentColor"/> <path d="M63.5189 15.8853V7.80162C63.5189 7.6198 63.4606 7.56162 63.282 7.56162H62.2324V4.89252H64.8564C65.9498 4.89252 66.4855 5.39798 66.4855 6.39434V6.65252C67.121 5.50579 68.3178 4.78075 69.6306 4.74707C69.8016 4.74859 69.9722 4.76318 70.1409 4.79071L70.3267 4.8198V7.84889L70.0753 7.80889C69.8723 7.78186 69.6678 7.7685 69.463 7.76889C68.2035 7.76426 67.1016 8.61355 66.788 9.83071C66.6395 10.3696 66.5659 10.9263 66.5693 11.4853V15.8853H63.5189Z" fill="currentColor"/> <path d="M75.6221 10.2489C75.6221 7.00163 77.9144 4.71436 80.6915 4.71436C83.2244 4.71436 84.9154 6.53254 85.3965 8.68526H83.9387C83.454 7.23072 82.2477 6.13981 80.6806 6.13981C78.749 6.13981 77.0616 7.82345 77.0616 10.2307C77.0616 12.638 78.749 14.3253 80.6806 14.3253C82.2477 14.3253 83.454 13.2344 83.9387 11.798H85.3965C84.9154 13.9798 83.2098 15.7689 80.6915 15.7689C77.9144 15.7725 75.6221 13.4998 75.6221 10.2489Z" fill="currentColor"/> <path d="M86.9639 10.2489C86.9639 7.00163 89.2562 4.71436 92.0333 4.71436C94.8104 4.71436 97.0991 7.00163 97.0991 10.2489C97.0991 13.4962 94.814 15.7725 92.0333 15.7725C89.2526 15.7725 86.9639 13.4998 86.9639 10.2489ZM95.6522 10.2489C95.6522 7.84163 93.9612 6.15799 92.0333 6.15799C90.1054 6.15799 88.4144 7.84163 88.4144 10.2489C88.4144 12.6562 90.1017 14.3434 92.0333 14.3434C93.9648 14.3434 95.6522 12.6562 95.6522 10.2489Z" fill="currentColor"/> <path d="M99.6318 0.5H101.09V15.6673H99.6318V0.5Z" fill="currentColor"/> <path d="M104.461 0.5H105.919V15.6673H104.461V0.5Z" fill="currentColor"/> <path d="M108.44 10.2489C108.44 7.00163 110.733 4.71436 113.506 4.71436C116.28 4.71436 118.335 7.00163 118.335 10.0089C118.329 10.3337 118.288 10.6568 118.211 10.9725H109.935C110.226 12.9944 111.757 14.3434 113.506 14.3434C114.661 14.4023 115.762 13.8496 116.404 12.8889H117.971C117.199 14.6588 115.44 15.795 113.506 15.7725C110.733 15.7725 108.44 13.4998 108.44 10.2489ZM116.885 9.6489C116.885 8.19436 115.427 6.15799 113.506 6.15799C111.746 6.15799 110.179 7.57617 109.913 9.6489H116.885Z" fill="currentColor"/> <path d="M120.022 10.2489C120.022 7.00163 122.315 4.71436 125.088 4.71436C127.639 4.71436 129.312 6.53254 129.793 8.68526H128.335C127.854 7.23072 126.648 6.13981 125.077 6.13981C123.149 6.13981 121.458 7.82345 121.458 10.2307C121.458 12.638 123.149 14.3253 125.077 14.3253C126.648 14.3253 127.854 13.2344 128.335 11.798H129.793C129.312 13.9798 127.607 15.7689 125.088 15.7689C122.315 15.7725 120.022 13.4998 120.022 10.2489Z" fill="currentColor"/> <path d="M132.932 12.4164V6.27823H131.004V4.82368H131.846C132.208 4.86193 132.568 4.73483 132.826 4.47783C133.083 4.22083 133.211 3.86147 133.172 3.50004V1.95459H134.379V4.86368H136.93V6.31823H134.379V12.4164C134.379 13.62 135.108 14.3437 136.31 14.3437C136.518 14.3463 136.724 14.3054 136.915 14.2237V15.5473C136.621 15.7127 136.287 15.7957 135.949 15.7873C134.258 15.7728 132.932 14.4637 132.932 12.4164Z" fill="currentColor"/> <path d="M139.207 1.7037C139.207 1.10121 139.697 0.612793 140.3 0.612793C140.904 0.612793 141.394 1.10121 141.394 1.7037C141.394 2.30619 140.904 2.79461 140.3 2.79461C139.697 2.79461 139.207 2.30619 139.207 1.7037ZM139.571 4.83461H141.029V15.6673H139.571V4.83461Z" fill="currentColor"/> <path d="M142.826 4.83447H144.379L147.877 13.6199L151.376 4.83447H152.947L148.544 15.6672H147.24L142.826 4.83447Z" fill="currentColor"/> <path d="M154.043 10.2489C154.043 7.00163 156.335 4.71436 159.112 4.71436C161.889 4.71436 163.938 7.00163 163.938 10.0089C163.932 10.3335 163.892 10.6565 163.817 10.9725H155.541C155.829 12.9944 157.363 14.3434 159.112 14.3434C160.266 14.401 161.366 13.8485 162.006 12.8889H163.577C162.805 14.6581 161.046 15.7941 159.112 15.7725C156.335 15.7725 154.043 13.4998 154.043 10.2489ZM162.491 9.6489C162.491 8.19436 161.033 6.15799 159.112 6.15799C157.348 6.15799 155.781 7.57617 155.515 9.6489H162.491Z" fill="currentColor"/> </g> <defs> <clipPath id="clip0_5076_307"> <rect width="164" height="16" fill="white" transform="translate(0 0.5)"/> </clipPath> </defs> </svg>
+</header>
+
+<main class="shell" id="app" aria-live="polite">
+  <section class="card"><p class="lead">Loading results…</p></section>
+</main>
+
+<footer class="foot">
+  <div class="shell">
+    <span>Sonder Collective · anonymised results of the members' survey</span>
+    <a href="https://www.sonderdesign.org/" target="_blank" rel="noopener">sonderdesign.org</a>
+  </div>
+</footer>
+
+<script src="../config.js"></script>
+<script src="../survey-data.js"></script>
+<script>
+{
+const { DIMS, MULTI, BUCKETS, GROUPS } = window.SURVEY;
+const DIM = Object.fromEntries(DIMS.map(d => [d.id, d]));
+const SCEN = [
+  { key: 'A', name: 'One Sonder', line: 'A unified company', row: 'top' },
+  { key: 'B', name: 'Shared platform', line: 'Sonder as back office for independent experts', row: 'top' },
+  { key: 'C', name: 'Core and mission circles', line: 'A small core plus time-bound circles', row: 'bottom' },
+  { key: 'D', name: 'Satellite network', line: 'Autonomous hubs, loosely federated', row: 'bottom' }
+];
+const OPTION_LABEL = { needs: Object.fromEntries(MULTI.needs.map(o => [o.id, o.t])), offers: Object.fromEntries(MULTI.offers.map(o => [o.id, o.t])) };
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
+const pct = v => ((v - 1) / 6 * 100).toFixed(2) + '%';
+const num = v => typeof v === 'number' && v >= 1 && v <= 7;
+
+// Where someone sits on the scenario map: average of their identity (x) and work-and-money (y) answers.
+function position(scores) {
+  const xs = DIMS.filter(d => (d.axis === 'x' || (d.map || []).includes('x')) && num(scores[d.id])).map(d => scores[d.id]);
+  const ys = DIMS.filter(d => (d.axis === 'y' || (d.map || []).includes('y')) && num(scores[d.id])).map(d => scores[d.id]);
+  return xs.length && ys.length ? { x: mean(xs), y: mean(ys) } : null;
+}
+function quadrant(p) {
+  if (Math.abs(p.x - 4) < 0.25 && Math.abs(p.y - 4) < 0.25) return 'M';
+  return p.y <= 4 ? (p.x <= 4 ? 'A' : 'B') : (p.x <= 4 ? 'C' : 'D');
+}
+
+function emptyState(title, text) {
+  $('app').innerHTML = '<section class="card empty"><div class="head"><span class="section-name">Members’ survey results</span><h1>' + esc(title) + '</h1><p class="lead">' + esc(text) + '</p></div>' +
+    '<img src="../assets/collage-bulb.webp" width="438" height="640" alt=""></section>';
+}
+
+function render(data) {
+  const rows = (data.responses || []).map(r => ({ scores: r.scores || {}, budget: r.budget || {}, needs: Array.isArray(r.needs) ? r.needs : [], offers: Array.isArray(r.offers) ? r.offers : [] }));
+  const n = rows.length;
+  const placed = rows.map(r => position(r.scores)).filter(Boolean);
+  const avg = placed.length ? { x: mean(placed.map(p => p.x)), y: mean(placed.map(p => p.y)) } : null;
+  const counts = { A: 0, B: 0, C: 0, D: 0, M: 0 };
+  placed.forEach(p => counts[quadrant(p)]++);
+  const lead = avg ? SCEN.find(s => s.key === quadrant(avg)) : null;
+
+  // 1. Scenario map
+  const quads = SCEN.map(s => '<div class="quad ' + s.row + '"><b>' + esc(s.name) + '</b><span>' + esc(s.line) + '</span></div>').join('');
+  // y runs top (pooled, 1) to bottom (own work, 7); spread dots that share a spot so each stays visible
+  const seen = {};
+  const dots = placed.map(p => {
+    const k = p.x.toFixed(1) + ',' + p.y.toFixed(1), i = seen[k] = (seen[k] || 0) + 1;
+    const a = i * 2.4, off = i > 1 ? 2.2 : 0;
+    const left = Math.min(98, Math.max(2, (p.x - 1) / 6 * 100 + Math.cos(a) * off)), top = Math.min(98, Math.max(2, (p.y - 1) / 6 * 100 + Math.sin(a) * off));
+    return '<span class="pt" style="left:' + left.toFixed(2) + '%;top:' + top.toFixed(2) + '%" title="A member"></span>';
+  }).join('');
+  const avgDot = avg ? '<span class="avg" style="left:' + pct(avg.x) + ';top:' + pct(avg.y) + '" title="Group average"></span>' : '';
+  const countCards = SCEN.map(s => '<div class="count"><strong>' + counts[s.key] + '</strong><span>' + esc(s.name) + '</span></div>').join('') +
+    (counts.M ? '<div class="count"><strong>' + counts.M + '</strong><span>In the middle</span></div>' : '');
+
+  // 2. Budget
+  const bavg = Object.fromEntries(BUCKETS.map(k => [k.id, mean(rows.map(r => Number(r.budget[k.id]) || 0))]));
+  const top = BUCKETS.slice().sort((a, b) => bavg[b.id] - bavg[a.id])[0];
+  const stack = BUCKETS.map(k => { const v = bavg[k.id]; return v > 0 ? '<span style="width:' + v + '%;background:' + k.color + '" title="' + esc(k.name) + ': ' + Math.round(v) + '">' + (v >= 7 ? Math.round(v) : '') + '</span>' : ''; }).join('');
+  const brows = BUCKETS.slice().sort((a, b) => bavg[b.id] - bavg[a.id]).map(k => '<div class="brow"><span class="nm"><i style="background:' + k.color + '"></i>' + esc(k.name) + '</span><div class="track"><span style="width:' + bavg[k.id] + '%;background:' + k.color + '"></span></div><span class="val">' + Math.round(bavg[k.id]) + '</span></div>').join('');
+
+  // 3. Each question
+  const groups = GROUPS.map(([group, ids]) => '<div class="group"><h3>' + esc(group) + '</h3>' + ids.map(id => {
+    const d = DIM[id], vals = rows.map(r => r.scores[id]).filter(num);
+    const m = mean(vals), sd = vals.length > 1 ? Math.sqrt(mean(vals.map(v => (v - m) ** 2))) : null;
+    const tag = sd == null ? '' : sd < 0.9 ? '<span class="tag agree">Broad agreement</span>' : sd < 1.6 ? '<span class="tag some">Some difference</span>' : '<span class="tag wide">Wide difference</span>';
+    const cols = [1, 3, 5, 7].map(v => { const c = vals.filter(x => x === v).length; return '<div class="col">' + (c > 10 ? '<em>' + c + '</em>' + '<i></i>'.repeat(10) : '<i></i>'.repeat(c)) + '</div>'; }).join('');
+    // The four points sit at the centres of four equal columns (12.5%, 37.5%, 62.5%, 87.5%).
+    const meanLeft = m == null ? '' : '<span class="meanline" style="left:calc(' + (12.5 + (m - 1) / 6 * 75).toFixed(2) + '% - 1px)" title="Average"></span>';
+    return '<div class="q"><div class="qtop"><b>' + esc(d.q) + '</b>' + tag + '</div>' +
+      '<div class="strip" aria-label="' + esc(vals.length + ' answers') + '">' + cols + meanLeft + '</div>' +
+      '<div class="ticks" aria-hidden="true"><span>Fully</span><span>Mostly</span><span>Mostly</span><span>Fully</span></div>' +
+      '<div class="poles"><span>' + esc(d.l) + '</span><span>' + esc(d.r) + '</span></div></div>';
+  }).join('') + '</div>').join('');
+
+  // 4. Giving and receiving
+  const bars = key => {
+    const tally = {}; rows.forEach(r => r[key].forEach(id => { tally[id] = (tally[id] || 0) + 1; }));
+    const ids = MULTI[key].map(o => o.id).concat(['other']);
+    return ids.map(id => ({ id, c: tally[id] || 0 })).sort((a, b) => b.c - a.c).map(o => {
+      const share = n ? Math.round(o.c / n * 100) : 0;
+      return '<div class="bar"><div class="lab"><span>' + esc(OPTION_LABEL[key][o.id] || 'Other') + '</span><b>' + o.c + ' · ' + share + '%</b></div><div class="track"><span style="width:' + share + '%"></span></div></div>';
+    }).join('');
+  };
+
+  $('app').innerHTML =
+    '<section class="card"><div class="head"><span class="section-name">Members’ survey results</span><h1>Where members want Sonder to go</h1>' +
+      '<p class="lead">Anonymised answers from everyone who took part. No names or written answers are shown here.</p></div>' +
+      '<div class="stats"><div><strong>' + n + '</strong>members responded</div>' + (lead ? '<div><strong>' + esc(lead.name) + '</strong>where the group average sits</div>' : '') + '</div></section>' +
+
+    '<section class="card"><div class="head"><span class="section-name">Scenario map</span><h2>Where everyone sits</h2>' +
+      '<p class="lead">Each dot is one member, placed by their answers on Sonder’s identity (left to right) and on work and money (top to bottom).</p></div>' +
+      '<div class="mapwrap"><div class="yaxis"><span>Own work</span><span>Pooled</span></div><div class="map">' + quads + dots + avgDot + '</div>' +
+      '<div class="xaxis"><span>Sonder’s identity leads</span><span>The individual’s identity leads</span></div></div>' +
+      '<div class="legend"><span><i></i>A member</span><span><i class="d"></i>Group average</span></div>' +
+      '<div class="counts">' + countCards + '</div></section>' +
+
+    '<section class="card"><div class="head"><span class="section-name">Shared money</span><h2>How members would split the budget</h2>' +
+      '<p class="lead">Average of everyone’s 100 points. The largest share goes to ' + esc(top.name.toLowerCase()) + '.</p></div>' +
+      '<div class="stack" aria-hidden="true">' + stack + '</div><div class="brows">' + brows + '</div></section>' +
+
+    '<section class="card"><div class="head"><span class="section-name">Question by question</span><h2>How members answered each scale</h2>' +
+      '<p class="lead">Each dot is one answer. The dark line marks the average.</p></div>' + groups + '</section>' +
+
+    '<section class="card"><div class="head"><span class="section-name">Giving and receiving</span><h2>What members need and want to give</h2>' +
+      '<p class="lead">How many members ticked each option, and the share of all respondents.</p></div>' +
+      '<div class="two"><div class="bars"><h3>What members need from others</h3>' + bars('needs') + '</div><div class="bars"><h3>What members want to give</h3>' + bars('offers') + '</div></div></section>';
+}
+
+async function load() {
+  const CFG = window.SONDER_CONFIG || {};
+  if (window.SONDER_DEMO) return render(window.SONDER_DEMO); // preview only
+  if (!CFG.supabaseUrl || !CFG.supabaseKey || /YOUR-/.test(CFG.supabaseUrl + CFG.supabaseKey)) return emptyState('Results aren’t available yet', 'The survey isn’t connected to its database.');
+  try {
+    const headers = { 'Content-Type': 'application/json', apikey: CFG.supabaseKey };
+    if (!CFG.supabaseKey.startsWith('sb_')) headers.Authorization = 'Bearer ' + CFG.supabaseKey;
+    const res = await fetch(CFG.supabaseUrl.replace(/\/+$/, '') + '/rest/v1/rpc/get_results', { method: 'POST', headers, body: '{}' });
+    if (!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    if (!data || !data.open) return emptyState('Results are on their way', 'Anonymised results will be shared with members before the end of the year. Check back then.');
+    if (!data.enough) return emptyState('Not enough responses yet', 'Results appear once at least ' + data.min + ' members have responded, so no one can be identified from them.');
+    render(data);
+  } catch (e) {
+    emptyState('Results couldn’t load', 'Please check your connection and reload the page.');
+  }
+}
+load();
+}
+</script>
+</body>
+</html>
