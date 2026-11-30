@@ -67,7 +67,7 @@ main.shell { flex: 1; padding-bottom: 48px; }
 .poles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 20px; font-size: 0.9rem; line-height: 1.4; color: var(--muted); }
 .poles span { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--field); }
 .poles span:last-child { text-align: right; }
-.choice { font-size: 0.95rem; color: var(--accent-ink); font-weight: 600; min-height: 1.5em; }
+.ticks { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: -6px; font-size: 0.82rem; color: var(--muted); text-align: center; }
 
 label, legend { font-weight: 600; font-size: 1rem; }
 .field { display: grid; gap: 6px; }
@@ -333,8 +333,8 @@ function buildScales() {
       '<div class="scale" role="group" aria-labelledby="lbl-' + id + '">' +
       PTS.map((pt, j) => '<button type="button" id="' + id + '-' + j + '" data-dim="' + id + '" data-v="' + pt.v + '" aria-pressed="false" aria-label="' + esc(ptLabel(d, pt)) + '"><span class="pip"></span></button>').join('') +
       '</div>' +
+      '<div class="ticks" aria-hidden="true"><span>Fully</span><span>Mostly</span><span>Mostly</span><span>Fully</span></div>' +
       '<div class="poles"><span>' + esc(d.l) + '</span><span>' + esc(d.r) + '</span></div>' +
-      '<div class="choice" id="choice-' + id + '" aria-live="polite"></div>' +
       '</div></section>';
   }).join('')).join('');
   document.querySelector('.step[data-step="needs"]').insertAdjacentHTML('beforebegin', html);
@@ -347,8 +347,6 @@ function buildScales() {
 function syncButtons() {
   DIMS.forEach(d => {
     PTS.forEach((pt, i) => $(d.id + '-' + i).setAttribute('aria-pressed', state.mine[d.id] === pt.v ? 'true' : 'false'));
-    const pt = PTS.find(p => p.v === state.mine[d.id]);
-    $('choice-' + d.id).textContent = pt ? ptLabel(d, pt) : '';
   });
 }
 
