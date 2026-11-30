@@ -64,8 +64,11 @@ main.shell { flex: 1; padding-bottom: 48px; }
 .scale .pip { width: 16px; height: 16px; border-radius: 50%; background: var(--surface); border: 2px solid var(--dot); }
 .scale button:hover .pip { border-color: var(--accent); transform: scale(1.2); }
 .scale button[aria-pressed="true"] .pip { width: 26px; height: 26px; background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-.poles { display: flex; justify-content: space-between; gap: 16px; font-size: 0.88rem; color: var(--muted); }
+/* The two end statements: equal boxes with a clear gap, so they never run together. */
+.poles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 20px; font-size: 0.9rem; line-height: 1.4; color: var(--muted); }
+.poles span { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--field); }
 .poles span:last-child { text-align: right; }
+.poles[data-lean="l"] span:first-child, .poles[data-lean="r"] span:last-child { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
 .dim-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; min-height: 1.6em; }
 .choice { font-size: 0.92rem; color: var(--accent-ink); font-weight: 600; }
 .skip { font: inherit; font-size: 0.88rem; color: var(--muted); background: none; border: 0; padding: 4px 0; margin-left: auto; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
@@ -347,9 +350,9 @@ function buildScales() {
       return '<div class="dim" id="dim-' + id + '"' + (i ? ' hidden' : '') + '>' +
         '<h3 id="lbl-' + id + '">' + esc(d.q) + '</h3>' +
         '<div class="scale" role="group" aria-labelledby="lbl-' + id + '">' +
-        PTS.map((pt, j) => '<button type="button" id="' + id + '-' + j + '" data-dim="' + id + '" data-v="' + pt.v + '" aria-pressed="false" aria-label="' + esc(ptLabel(d, pt)) + '" title="' + esc(ptLabel(d, pt)) + '"><span class="pip"></span></button>').join('') +
+        PTS.map((pt, j) => '<button type="button" id="' + id + '-' + j + '" data-dim="' + id + '" data-v="' + pt.v + '" aria-pressed="false" aria-label="' + esc(ptLabel(d, pt)) + '"><span class="pip"></span></button>').join('') +
         '</div>' +
-        '<div class="poles"><span>' + esc(d.l) + '</span><span>' + esc(d.r) + '</span></div>' +
+        '<div class="poles" id="poles-' + id + '"><span>' + esc(d.l) + '</span><span>' + esc(d.r) + '</span></div>' +
         '<div class="dim-foot"><span class="choice" id="choice-' + id + '"></span><button type="button" class="skip" data-skip="' + id + '">Skip this one</button></div>' +
         '</div>';
     }).join('');
@@ -369,6 +372,7 @@ function syncButtons() {
     const pt = PTS.find(p => p.v === state.mine[d.id]);
     $('choice-' + d.id).textContent = pt ? ptLabel(d, pt) : '';
     document.querySelector('[data-skip="' + d.id + '"]').hidden = !!pt;
+    if (pt) $('poles-' + d.id).dataset.lean = pt.side; else delete $('poles-' + d.id).dataset.lean;
   });
 }
 function stepDims(stepId) { const h = stepEl(stepId).querySelector('.dims'); return h ? h.dataset.dims.split(' ') : null; }
