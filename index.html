@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonder Ingredients Compass</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f4f5f2;
+  --surface: #ffffff;
+  --ink: #1e2430;
+  --muted: #5d6573;
+  --line: #d8dbe0;
+  --accent: #2f5bd3;
+  --accent-soft: rgba(47, 91, 211, 0.10);
+  --dot: #8a93a3;
+  --error: #b4232c;
+  --b1: #2f5bd3; --b2: #0f8a7a; --b3: #8a6d1f; --b4: #9b3f8f; --b5: #b4232c;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14171c; --surface: #1c2027; --ink: #e8eaee; --muted: #a3aab6; --line: #333944;
+    --accent: #7b9cf5; --accent-soft: rgba(123, 156, 245, 0.16); --dot: #8a93a3; --error: #f07178;
+    --b1: #7b9cf5; --b2: #3cc2ae; --b3: #d4b25a; --b4: #d47fc8; --b5: #f07178;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14171c; --surface: #1c2027; --ink: #e8eaee; --muted: #a3aab6; --line: #333944;
+  --accent: #7b9cf5; --accent-soft: rgba(123, 156, 245, 0.16); --dot: #8a93a3; --error: #f07178;
+  --b1: #7b9cf5; --b2: #3cc2ae; --b3: #d4b25a; --b4: #d47fc8; --b5: #f07178;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
+main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; display: grid; gap: 28px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+h1 { font-size: 2rem; font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.35rem; font-weight: 700; }
+h3 { font-size: 1rem; font-weight: 600; font-family: var(--font-body); }
+p { margin: 0; max-width: 65ch; }
+.lead { color: var(--muted); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; display: grid; gap: 18px; }
+.dim { display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+.dim:first-of-type { border-top: 0; padding-top: 0; }
+.dim .q { color: var(--muted); font-size: 0.92rem; }
+.scale { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); padding: 4px 0; }
+.choice { font-size: 0.9rem; color: var(--accent); font-weight: 600; min-height: 1.4em; }
+.scale::before { content: ""; position: absolute; left: calc(100% / 8); right: calc(100% / 8); top: 50%; height: 2px; background: var(--line); transform: translateY(-50%); }
+.scale button { position: relative; height: 40px; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; border-radius: 8px; }
+.scale .pip { width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 2px solid var(--dot); }
+.scale button:hover .pip { border-color: var(--accent); transform: scale(1.2); }
+.scale button[aria-pressed="true"] .pip { width: 24px; height: 24px; background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.scale button:focus-visible, .btn:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.poles { display: flex; justify-content: space-between; gap: 16px; font-size: 0.85rem; color: var(--muted); }
+.poles span:last-child { text-align: right; }
+label { font-weight: 600; font-size: 0.95rem; }
+textarea, .text-input { width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+textarea { min-height: 64px; resize: vertical; }
+.text-input[aria-invalid="true"] { border-color: var(--error); }
+.hint { font-size: 0.88rem; color: var(--muted); font-weight: 400; }
+.field { display: grid; gap: 6px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.btn { font: inherit; font-weight: 600; border-radius: 8px; padding: 10px 18px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.status { font-size: 0.9rem; color: var(--muted); }
+.status.error { color: var(--error); }
+.editlink { display: grid; gap: 8px; padding: 14px 16px; border-radius: 10px; background: var(--accent-soft); }
+.editlink .row input { flex: 1; min-width: 200px; background: var(--surface); }
+.choices { display: grid; gap: 8px; }
+.choice-item { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); cursor: pointer; }
+.choice-item:hover { border-color: var(--accent); }
+.choice-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+.choice-item input[type="text"] { flex: 1; min-width: 120px; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
+.choice-item:has(input[type="checkbox"]:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.bucket { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; padding-top: 14px; border-top: 1px solid var(--line); }
+.bucket:first-child { border-top: 0; padding-top: 0; }
+.bucket .desc { color: var(--muted); font-size: 0.9rem; grid-column: 1; }
+.bucket .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; vertical-align: middle; }
+.stepper { grid-column: 2; grid-row: 1 / span 2; display: flex; align-items: center; gap: 6px; }
+.stepper button { font: inherit; width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; font-size: 1.1rem; }
+.stepper button:hover:not(:disabled) { border-color: var(--accent); }
+.stepper button:disabled { opacity: 0.35; cursor: default; }
+.stepper output { min-width: 3ch; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 1.1rem; }
+.stack { display: flex; height: 28px; border-radius: 6px; overflow: hidden; background: var(--bg); border: 1px solid var(--line); }
+.stack span { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 0.8rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
+.left { font-variant-numeric: tabular-nums; font-weight: 600; }
+@media (max-width: 480px) { .scale button { height: 36px; } h1 { font-size: 1.6rem; } .card { padding: 18px; } }
+@media (prefers-reduced-motion: no-preference) { .scale .pip { transition: width 0.12s, height 0.12s, background 0.12s, transform 0.12s; } }
+</style>
+</head>
+<body>
+<main>
+  <header style="display:grid;gap:10px">
+    <h1>Where do you want Sonder to go?</h1>
+    <p class="lead">Place yourself on eighteen scales between two statements, answer two multiple-choice questions, split a budget, and answer two open questions. There are no right answers. Your answers are saved for the board and members to discuss together once everyone has responded.</p>
+  </header>
+
+  <section class="card" aria-labelledby="h-you">
+    <h2 id="h-you">About you</h2>
+    <div class="field">
+      <label for="name">Your name</label>
+      <input class="text-input" id="name" type="text" maxlength="120" autocomplete="name" required aria-describedby="name-hint">
+      <span class="hint" id="name-hint">So the board knows whose answers are whose.</span>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-identity">
+    <div style="display:grid;gap:6px">
+      <h2 id="h-identity">Sonder's identity</h2>
+      <p class="lead">How Sonder presents itself, what it offers, how it works and makes decisions, how work comes in and what happens to any profit.</p>
+    </div>
+    <div id="group-x"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-work">
+    <div style="display:grid;gap:6px">
+      <h2 id="h-work">How I want to work</h2>
+      <p class="lead">Your own working preferences.</p>
+    </div>
+    <div id="group-w"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-belong">
+    <div style="display:grid;gap:6px">
+      <h2 id="h-belong">Sense of belonging</h2>
+      <p class="lead">What makes Sonder feel like yours, and who it is for.</p>
+    </div>
+    <div id="group-b"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-exchange">
+    <div style="display:grid;gap:6px">
+      <h2 id="h-exchange">Giving and receiving</h2>
+      <p class="lead">Tick as many as apply.</p>
+    </div>
+    <fieldset class="field" style="border:0;padding:0;margin:0"><legend><label>As a consultant, what do you need from others in the co-operative?</label></legend><div class="choices" id="choices-needs" style="margin-top:8px"></div></fieldset>
+    <fieldset class="field" style="border:0;padding:0;margin:0"><legend><label>As a consultant, what do you want to give to others in the co-operative?</label></legend><div class="choices" id="choices-offers" style="margin-top:8px"></div></fieldset>
+  </section>
+
+  <section class="card" aria-labelledby="h-budget">
+    <div style="display:grid;gap:6px">
+      <h2 id="h-budget">Where should our shared money go?</h2>
+      <p class="lead">Imagine Sonder's shared budget as 100 points. Split them across these five areas in steps of 5.</p>
+    </div>
+    <div id="buckets" style="display:grid;gap:14px"></div>
+    <div class="row"><div class="stack" id="mystack" style="flex:1;min-width:200px" aria-hidden="true"></div><span class="left" id="left" role="status"></span><button class="btn ghost" id="resetbudget" type="button">Clear</button></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-give">
+    <h2 id="h-give">In your own words</h2>
+    <div class="field"><label for="note">Anything else the scales miss?</label><textarea id="note" maxlength="2000"></textarea></div>
+    <div class="field"><label for="proud">What would make you proud of working through Sonder?</label><textarea id="proud" maxlength="2000"></textarea></div>
+    <div class="row">
+      <button class="btn" id="save" type="button">Save my answers</button>
+      <button class="btn ghost" id="remove" type="button" hidden>Remove my answers</button>
+      <span class="status" id="status" role="status"></span>
+    </div>
+    <div class="editlink" id="editlink" hidden>
+      <strong>Want to change your answers later?</strong>
+      <p class="hint">This browser remembers your answers. To edit them on another device, keep this private link. Anyone with it can see and change your answers, so don't share it.</p>
+      <div class="row">
+        <input class="text-input" id="editurl" type="text" readonly aria-label="Your private edit link">
+        <button class="btn ghost" id="copylink" type="button">Copy link</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script>
+// ---------- Survey content ----------
+// Scale answers are stored on a 1 to 7 scale (1 = fully left statement, 7 = fully right).
+// The axis / map fields are kept so a future results page can place people on the scenario map.
+const DIMS = [
+  { id: 'd1', axis: 'x', name: 'Identity and brand', q: 'How would you like to present yourself to clients?', l: 'As part of the Sonder team, under one Sonder brand with one shared pitch', r: 'As an independent expert, backed by Sonder' },
+  { id: 'd2', axis: 'x', name: 'Offering', q: 'What do we offer?', l: '3 to 4 defined service lines', r: 'Whatever members bring' },
+  { id: 'd3', axis: 'x', name: 'Way of working', q: 'How should Sonder members work?', l: 'Unified Sonder values and training', r: "Each member's own style and practice" },
+  { id: 'd9', axis: 'x', name: 'Community form', q: 'How do we come together?', l: 'One community, one rhythm', r: 'Hubs or circles with their own rhythm' },
+  { id: 't1', axis: 'x', name: 'Thought leadership', q: 'Whose voice does the world hear?', l: 'Sonder speaks with one voice: shared field insights and lessons learned', r: 'Members build their own profiles, and Sonder amplifies them' },
+  { id: 'd8', axis: 'x', name: 'Decision-making', q: 'How should decisions be made?', l: 'Board and lead team decide', r: 'Circles and hubs decide their own matters' },
+  { id: 'd4', axis: 'y', name: 'Business development', q: 'How should business development be organised?', l: 'Sonder coordinates and funds it', r: 'Members drive it themselves and are rewarded for the work they bring in' },
+  { id: 'p1', axis: 'y', name: 'Profit', q: 'If Sonder makes a profit, what should happen to it?', l: 'It stays in Sonder for shared purposes, such as business development, learning and a reserve', r: 'It is paid out to members as a yearly dividend' },
+  { id: 'e1', axis: 'y', name: 'Equality or equity', q: 'How should the benefits of being part of Sonder be shared?', l: 'Equally: everyone gets the same, whatever they put in', r: 'Fairly to each: what people get back reflects what they put in' },
+  { id: 'w1', axis: 'w', name: 'Work preference', q: 'How do you want to deliver your work?', l: 'I want to collaborate with others', r: 'I can deliver work on my own' },
+  { id: 'w2', axis: 'w', name: 'Type of work', q: 'What kind of work do you want to do?', l: 'I want to work multidisciplinarily', r: 'I want to work in my area of expertise' },
+  { id: 'w3', axis: 'w', map: ['x', 'y'], name: 'Role', q: 'How do you want to be set up?', l: 'I want to work within a team or leadership structure', r: 'I want to work autonomously' },
+  { id: 'w4', axis: 'w', map: ['y'], name: 'Involvement', q: 'What place would you like Sonder to have in your working life?', l: 'My main professional home', r: 'One of several places I work' },
+  { id: 'w5', axis: 'w', name: 'Where my team is', q: 'Who would you like to build project teams with?', l: 'People close to me, in my region or time zone, so we can also meet in person', r: 'Anyone, wherever they are: working remotely across time zones works well for me' },
+  { id: 'b0', axis: 'b', name: 'What I need Sonder for', q: 'What do you most need from Sonder?', l: 'A sense of community and belonging', r: 'Access to work opportunities' },
+  { id: 'b1', axis: 'b', name: 'What we share', q: 'What should hold Sonder together?', l: 'A shared mission, such as health equity', r: 'A shared craft or discipline' },
+  { id: 'b2', axis: 'b', name: 'How we belong', q: 'What makes you feel part of Sonder?', l: 'Working together on shared projects', r: 'Shared values and purpose, even when we work apart' },
+  { id: 'b3', axis: 'b', name: 'Who membership is for', q: 'Who should be a member of Sonder?', l: 'A mix of seniorities, with room to grow and learn from each other', r: 'Senior consultants who can work independently' }
+];
+const PTS = [{ v: 1, t: 'Fully', side: 'l' }, { v: 3, t: 'Mostly', side: 'l' }, { v: 5, t: 'Mostly', side: 'r' }, { v: 7, t: 'Fully', side: 'r' }];
+const MULTI = {
+  needs: [
+    { id: 'mentorship', t: 'Mentorship and advice' },
+    { id: 'methods', t: 'Learning methods and processes from others' },
+    { id: 'emotional', t: 'Emotional support' },
+    { id: 'confidence', t: 'Encouragement and confidence' },
+    { id: 'challenge', t: 'Challenging my own perspectives and assumptions' },
+    { id: 'collaboration', t: 'Collaboration' },
+    { id: 'bdshare', t: 'Sharing business development opportunities' }
+  ],
+  offers: [
+    { id: 'expertise', t: 'Share my own expertise and experiences' },
+    { id: 'help', t: 'Help others succeed' },
+    { id: 'influence', t: 'Have an influence on how things are done collectively' },
+    { id: 'difference', t: 'Feel that my contribution makes a difference to others' },
+    { id: 'bdshare', t: 'Share business opportunities with others' }
+  ]
+};
+const BUCKETS = [
+  { id: 'bd', name: 'Getting work', desc: 'Bid writing, member profiles, rewards for bringing in work', color: 'var(--b1)' },
+  { id: 'cl', name: 'Community and learning', desc: 'Circles, learning sessions, meeting in person now and then', color: 'var(--b2)' },
+  { id: 'ss', name: 'Shared services', desc: 'Finance and operations, contracting, admin support', color: 'var(--b3)' },
+  { id: 'tl', name: 'Thought leadership', desc: 'Field insights, lessons learned, publications', color: 'var(--b4)' },
+  { id: 'fi', name: 'Financial incentives', desc: 'Dividends paid back to members based on their contributions to Sonder', color: 'var(--b5)' }
+];
+
+// ---------- Helpers ----------
+const $ = id => document.getElementById(id);
+const state = { budget: { bd: 0, cl: 0, ss: 0, tl: 0, fi: 0 }, mine: {}, token: null };
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
+function ptLabel(d, pt) { return pt.t + ': ' + (pt.side === 'l' ? d.l : d.r); }
+function snapToPoint(v) { return PTS.reduce((b, p) => Math.abs(p.v - v) < Math.abs(b.v - v) ? p : b).v; }
+function setStatus(t, isError) { $('status').textContent = t; $('status').classList.toggle('error', !!isError); }
+
+// ---------- Private edit key (kept in this browser, or passed in a private link) ----------
+const TOKEN_KEY = 'sonder-compass-token';
+const TOKEN_RE = /^[A-Za-z0-9-]{32,64}$/;
+function storeGet() { try { return localStorage.getItem(TOKEN_KEY); } catch (e) { return null; } }
+function storeSet(v) { try { localStorage.setItem(TOKEN_KEY, v); } catch (e) {} }
+function storeDel() { try { localStorage.removeItem(TOKEN_KEY); } catch (e) {} }
+function newToken() {
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return Array.from(crypto.getRandomValues(new Uint8Array(20)), b => b.toString(16).padStart(2, '0')).join('');
+}
+function editUrl(token) { const u = new URL(location.href); u.search = ''; u.hash = ''; u.searchParams.set('k', token); return u.toString(); }
+function readTokenFromUrl() {
+  const u = new URL(location.href); const k = u.searchParams.get('k');
+  if (!k) return null;
+  // Take the key out of the address bar so it isn't shared by accident.
+  u.searchParams.delete('k'); history.replaceState(null, '', u.pathname + u.search + u.hash);
+  return TOKEN_RE.test(k) ? k : null;
+}
+
+// ---------- Supabase (plain REST calls to the three functions in supabase/schema.sql) ----------
+const CFG = window.SONDER_CONFIG || {};
+function configured() { return !!(CFG.supabaseUrl && CFG.supabaseKey && !/YOUR-/.test(CFG.supabaseUrl + CFG.supabaseKey)); }
+async function rpc(fn, body) {
+  const headers = { 'Content-Type': 'application/json', apikey: CFG.supabaseKey };
+  // Legacy anon keys are JWTs and go in Authorization too; new sb_publishable_ keys only go in apikey.
+  if (!CFG.supabaseKey.startsWith('sb_')) headers.Authorization = 'Bearer ' + CFG.supabaseKey;
+  const res = await fetch(CFG.supabaseUrl.replace(/\/+$/, '') + '/rest/v1/rpc/' + fn, { method: 'POST', headers, body: JSON.stringify(body) });
+  if (!res.ok) { const e = new Error(fn + ' failed: ' + res.status); e.status = res.status; throw e; }
+  const text = await res.text();
+  return text ? JSON.parse(text) : null;
+}
+
+// ---------- Form building ----------
+function buildForm() {
+  ['x', 'w', 'b'].forEach(ax => {
+    const host = $('group-' + ax);
+    host.style.display = 'grid'; host.style.gap = '16px';
+    DIMS.filter(d => (d.axis === 'y' ? 'x' : d.axis) === ax).forEach(d => {
+      const wrap = document.createElement('div');
+      wrap.className = 'dim';
+      wrap.innerHTML = '<h3 id="lbl-' + d.id + '">' + esc(d.name) + '</h3><p class="q">' + esc(d.q) + '</p>' +
+        '<div class="scale" role="group" aria-labelledby="lbl-' + d.id + '">' +
+        PTS.map((pt, i) => '<button type="button" id="' + d.id + '-' + i + '" data-dim="' + d.id + '" data-v="' + pt.v + '" aria-pressed="false" aria-label="' + esc(ptLabel(d, pt)) + '" title="' + esc(ptLabel(d, pt)) + '"><span class="pip"></span></button>').join('') +
+        '</div>' +
+        '<div class="poles"><span>' + esc(d.l) + '</span><span>' + esc(d.r) + '</span></div>' +
+        '<div class="choice" id="choice-' + d.id + '"></div>';
+      host.appendChild(wrap);
+    });
+  });
+  document.querySelectorAll('.scale button').forEach(b => b.addEventListener('click', () => {
+    const d = b.dataset.dim, v = Number(b.dataset.v);
+    if (state.mine[d] === v) delete state.mine[d]; else state.mine[d] = v;
+    syncButtons();
+  }));
+}
+
+function syncButtons() {
+  DIMS.forEach(d => {
+    PTS.forEach((pt, i) => $(d.id + '-' + i).setAttribute('aria-pressed', state.mine[d.id] === pt.v ? 'true' : 'false'));
+    const pt = PTS.find(p => p.v === state.mine[d.id]);
+    $('choice-' + d.id).textContent = pt ? ptLabel(d, pt) : '';
+  });
+}
+
+function buildMulti() {
+  Object.keys(MULTI).forEach(key => {
+    $('choices-' + key).innerHTML = MULTI[key].map(o => '<label class="choice-item" for="' + key + '-' + o.id + '"><input type="checkbox" id="' + key + '-' + o.id + '" value="' + o.id + '"><span>' + esc(o.t) + '</span></label>').join('') +
+      '<label class="choice-item" for="' + key + '-other"><input type="checkbox" id="' + key + '-other" value="other"><span>Other:</span><input type="text" id="' + key + '-othertext" maxlength="300" aria-label="Other, please describe"></label>';
+    $(key + '-othertext').addEventListener('input', e => { if (e.target.value.trim()) $(key + '-other').checked = true; });
+  });
+}
+function readMulti(key) { return [...document.querySelectorAll('#choices-' + key + ' input[type="checkbox"]:checked')].map(c => c.value); }
+function fillMulti(key, picked, other) {
+  const set = new Set(Array.isArray(picked) ? picked : []);
+  document.querySelectorAll('#choices-' + key + ' input[type="checkbox"]').forEach(c => { c.checked = set.has(c.value); });
+  $(key + '-othertext').value = typeof other === 'string' ? other : '';
+}
+
+function budgetTotal(b) { return BUCKETS.reduce((t, k) => t + (Number(b && b[k.id]) || 0), 0); }
+function stackHtml(b) {
+  return BUCKETS.map(k => { const v = Number(b[k.id]) || 0; return v > 0 ? '<span style="width:' + v + '%;background:' + k.color + '" title="' + esc(k.name + ': ' + Math.round(v)) + '">' + (v >= 8 ? Math.round(v) : '') + '</span>' : ''; }).join('');
+}
+function buildBuckets() {
+  $('buckets').innerHTML = BUCKETS.map(k => '<div class="bucket"><strong><span class="swatch" style="background:' + k.color + '"></span>' + esc(k.name) + '</strong>' +
+    '<div class="stepper"><button type="button" id="minus-' + k.id + '" aria-label="5 fewer points for ' + esc(k.name) + '">−</button><output id="val-' + k.id + '">0</output><button type="button" id="plus-' + k.id + '" aria-label="5 more points for ' + esc(k.name) + '">+</button></div>' +
+    '<span class="desc">' + esc(k.desc) + '</span></div>').join('');
+  BUCKETS.forEach(k => {
+    $('minus-' + k.id).addEventListener('click', () => { state.budget[k.id] = Math.max(0, state.budget[k.id] - 5); syncBudget(); });
+    $('plus-' + k.id).addEventListener('click', () => { if (budgetTotal(state.budget) < 100) { state.budget[k.id] += 5; syncBudget(); } });
+  });
+  $('resetbudget').addEventListener('click', () => { BUCKETS.forEach(k => state.budget[k.id] = 0); syncBudget(); });
+}
+function syncBudget() {
+  const t = budgetTotal(state.budget);
+  BUCKETS.forEach(k => { $('val-' + k.id).textContent = state.budget[k.id]; $('minus-' + k.id).disabled = state.budget[k.id] <= 0; $('plus-' + k.id).disabled = t >= 100; });
+  $('mystack').innerHTML = stackHtml(state.budget);
+  $('left').textContent = t === 100 ? 'All 100 points placed' : (100 - t) + ' points left';
+}
+
+// ---------- Load, save, remove ----------
+function showEditLink(show) {
+  $('editlink').hidden = !show;
+  if (show) $('editurl').value = editUrl(state.token);
+}
+
+function prefill(row) {
+  const a = row.answers || {};
+  $('name').value = row.name || '';
+  state.mine = {};
+  DIMS.forEach(d => { const v = a.scores && a.scores[d.id]; if (typeof v === 'number' && v >= 1 && v <= 7) state.mine[d.id] = snapToPoint(v); });
+  BUCKETS.forEach(k => { state.budget[k.id] = 0; });
+  if (a.budget) BUCKETS.forEach(k => { const v = Math.round((Number(a.budget[k.id]) || 0) / 5) * 5; state.budget[k.id] = Math.max(0, Math.min(100, v)); });
+  if (budgetTotal(state.budget) > 100) BUCKETS.forEach(k => state.budget[k.id] = 0);
+  $('note').value = a.note || ''; $('proud').value = a.proud || '';
+  fillMulti('needs', a.needs, a.needsOther); fillMulti('offers', a.offers, a.offersOther);
+  syncButtons(); syncBudget();
+}
+
+function collect() {
+  return {
+    needs: readMulti('needs'), needsOther: $('needs-othertext').value.trim().slice(0, 300),
+    offers: readMulti('offers'), offersOther: $('offers-othertext').value.trim().slice(0, 300),
+    scores: Object.assign({}, state.mine),
+    budget: Object.assign({}, state.budget),
+    note: $('note').value.trim().slice(0, 2000),
+    proud: $('proud').value.trim().slice(0, 2000)
+  };
+}
+
+async function save() {
+  if (!configured()) { setStatus('Saving isn’t set up yet: the survey needs its Supabase details in config.js.', true); return; }
+  const name = $('name').value.trim();
+  if (!name) {
+    $('name').setAttribute('aria-invalid', 'true');
+    $('name').focus();
+    setStatus('Please add your name at the top before saving.', true);
+    return;
+  }
+  $('name').removeAttribute('aria-invalid');
+  if (!state.token) { state.token = newToken(); }
+  storeSet(state.token);
+  $('save').disabled = true; setStatus('Saving…');
+  try {
+    await rpc('submit_response', { p_token: state.token, p_name: name.slice(0, 120), p_answers: collect() });
+    setStatus('Saved. Thank you! You can come back and change your answers until the survey closes.');
+    $('remove').hidden = false;
+    showEditLink(true);
+  } catch (e) {
+    setStatus('Couldn’t save just now. Check your connection and try again.', true);
+  } finally { $('save').disabled = false; }
+}
+
+async function removeMine() {
+  if (!state.token) return;
+  if (!confirm('Remove your saved answers? This can’t be undone.')) return;
+  $('remove').disabled = true; setStatus('Removing…');
+  try {
+    await rpc('delete_response', { p_token: state.token });
+    storeDel(); state.token = null;
+    $('remove').hidden = true; showEditLink(false);
+    setStatus('Your saved answers were removed. Anything still on this page has not been saved.');
+  } catch (e) {
+    setStatus('Couldn’t remove them just now. Try again in a moment.', true);
+  } finally { $('remove').disabled = false; }
+}
+
+async function init() {
+  buildForm(); buildMulti(); buildBuckets(); syncBudget();
+  $('save').addEventListener('click', save);
+  $('remove').addEventListener('click', removeMine);
+  $('name').addEventListener('input', () => $('name').removeAttribute('aria-invalid'));
+  $('copylink').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText($('editurl').value); $('copylink').textContent = 'Copied'; }
+    catch (e) { $('editurl').select(); $('copylink').textContent = 'Press Ctrl+C to copy'; }
+    setTimeout(() => { $('copylink').textContent = 'Copy link'; }, 2500);
+  });
+
+  const fromUrl = readTokenFromUrl();
+  if (fromUrl) storeSet(fromUrl);
+  const stored = storeGet();
+  state.token = fromUrl || (stored && TOKEN_RE.test(stored) ? stored : null);
+
+  if (!configured()) { setStatus('Saving isn’t set up yet: the survey needs its Supabase details in config.js.', true); return; }
+  if (!state.token) return;
+
+  setStatus('Loading your earlier answers…');
+  try {
+    const rows = await rpc('get_response', { p_token: state.token });
+    if (Array.isArray(rows) && rows[0]) {
+      prefill(rows[0]);
+      $('remove').hidden = false;
+      showEditLink(true);
+      setStatus('Your earlier answers are loaded. Change anything and save again.');
+    } else {
+      setStatus('');
+    }
+  } catch (e) {
+    setStatus('Couldn’t load your earlier answers just now. Reload the page to try again.', true);
+  }
+}
+init();
+</script>
+</body>
+</html>
