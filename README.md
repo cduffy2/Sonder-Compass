@@ -18,14 +18,14 @@ A survey for Sonder Collective members that anyone with the link can fill in. It
 2. **22 questions, one per page**: 18 scales, two tick-box questions, a budget split and two open questions. Each page has Back and Next; on a scale, Next reads "Skip" until it's answered. Scales work with the mouse or keyboard (arrow keys, Home, End).
 3. **Budget**: all 100 points must be placed before moving on.
 4. **Review**: every answer on one page, editable in place, then Submit.
-5. **Thank you**: with a private edit link for changing answers on another device.
+5. **Thank you**: thanks the respondent and says anonymised results will be shared with members before the end of the year.
 
-Progress is kept in the browser as people go, so closing the tab doesn't lose answers. Returning visitors go straight to the review page, where they can change or remove their answers. Removing takes two clicks.
+Progress is kept in the browser as people go, so closing the tab doesn't lose answers. Once submitted, answers can't be changed from the survey: anyone returning on the same browser just sees the thank-you screen. If someone needs a change, edit or delete their row in the Supabase dashboard.
 
 ## Privacy and security
 
 - The respondent's browser creates a random private key on first save. Answers are stored against a hash of that key.
-- The public key in `config.js` can **only** save, load or delete the single response matching a private key. Nobody can list or read other people's answers through the website or the API.
+- The public key in `config.js` can **only** save, load or delete the single response matching a private key (the survey itself no longer offers editing or deleting after submission). Nobody can list or read other people's answers through the website or the API.
 - Only people with access to the Supabase dashboard can see all responses.
 - The welcome page tells respondents that results will be shared with members anonymously.
 
@@ -59,7 +59,7 @@ One row per person, one column per question. Scales run from 1 (fully the left s
 
 ## Good to know
 
-- If someone clears their browser data and hasn't kept their edit link, saving again creates a second response. Spot and delete duplicates by name in the dashboard.
+- If someone takes the survey again on another browser or after clearing their browser data, it creates a second response. Spot and delete duplicates by name in the dashboard.
 - Anyone with the link can submit, so keep it within the group.
 - Supabase's free tier pauses projects after a week of no activity. Reopen it from the dashboard if that happens.
 - To publish results later, add a function that returns only aggregates (averages and counts, no names or free text), grant it to `anon`, and build a results page that calls it.

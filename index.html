@@ -139,29 +139,33 @@ input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline
 .status { font-size: 0.92rem; color: var(--muted); flex-basis: 100%; }
 .status:empty { display: none; }
 .status.error { color: var(--error); }
+/* Inline alert inside the card, right under what needs fixing. */
+.alert { display: flex; align-items: flex-start; gap: 10px; margin: 0; max-width: none; padding: 14px 16px; border-radius: 12px; background: #fbeceb; border: 1px solid #ecc0bd; color: var(--error); font-weight: 600; font-size: 1.05rem; line-height: 1.4; }
+.alert svg { flex: none; margin-top: 1px; }
 .note { padding: 12px 14px; border-radius: 10px; background: var(--accent-soft); }
-.editlink { display: grid; gap: 8px; padding: 16px; border-radius: 10px; background: var(--accent-soft); }
-.editlink .row input { flex: 1; min-width: 200px; background: var(--surface); }
 
 /* Review page */
 .review { display: grid; gap: 0; }
-.rv-block { display: grid; gap: 16px; padding: 22px 0; border-top: 1px solid var(--line); }
+.rv-block { display: grid; gap: 16px; padding: 40px 0 36px; border-top: 1px solid var(--line); }
 .rv-block:first-child { border-top: 0; padding-top: 0; }
-.rv-block h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; }
-.rv-q { display: grid; gap: 4px; }
-.rv-qt { font-weight: 600; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.rv-block h3 { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; line-height: 1.2; margin-bottom: 6px; }
+/* Each question in its own soft panel so the list scans easily. */
+.rv-q { display: grid; gap: 8px; padding: 20px 24px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--field); }
+.rv-qt { font-weight: 600; font-size: 1.08rem; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 0 8px; }
+.rv-num { color: var(--accent-ink); font-weight: 700; }
+.rv-qt .rv-missing { display: inline-block; margin-left: 8px; vertical-align: 0.1em; }
 .rv-missing { font-size: 0.8rem; font-weight: 600; color: var(--accent-ink); background: var(--accent-soft); border-radius: 99px; padding: 1px 9px; }
 .scale.mini button { height: 34px; }
 .scale.mini .pip { width: 14px; height: 14px; }
 .scale.mini button[aria-checked="true"] .pip { width: 20px; height: 20px; box-shadow: 0 0 0 3px var(--accent-soft); }
-.rv-poles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; font-size: 0.84rem; line-height: 1.35; color: var(--muted); }
+.rv-poles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; font-size: 0.9rem; line-height: 1.4; color: var(--muted); }
 .rv-poles span:last-child { text-align: right; }
 .rv-sub { font-weight: 600; }
 .foot { font-size: 0.88rem; color: var(--muted); }
 .foot .shell { padding-top: 20px; padding-bottom: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; border-top: 1px solid rgba(41, 48, 39, 0.12); }
 .foot a { color: var(--ink); }
 
-@media (max-width: 480px) { .scale button { height: 48px; } #stepnav .btn { flex: 1; } #stepnav .push { margin-left: 0; } }
+@media (max-width: 480px) { .rv-q { padding: 16px; } .scale button { height: 48px; } #stepnav .btn { flex: 1; } #stepnav .push { margin-left: 0; } }
 @media (prefers-reduced-motion: no-preference) {
   .scale .pip { transition: width 0.12s, height 0.12s, background 0.12s, transform 0.12s; }
   .progress span { transition: width 0.35s ease; }
@@ -196,7 +200,6 @@ input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline
     </div>
     <div class="nav">
       <button class="btn" id="start" type="button">Start</button>
-      <button class="btn quiet remove-btn push" type="button" hidden>Remove my answers</button>
       <span class="status" role="status"></span>
     </div>
   </section>
@@ -215,6 +218,7 @@ input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline
     <div class="step-head"><span class="section-name">Shared money</span><h2 tabindex="-1">Where should our shared money go?</h2><p class="lead">Imagine Sonder’s shared budget as 100 points. Split them across these five areas in steps of 5. Place all 100 points to continue.</p></div>
     <div id="buckets" style="display:grid;gap:14px"></div>
     <div class="row"><div class="stack" id="mystack" style="flex:1;min-width:200px" aria-hidden="true"></div><span class="left" id="left" role="status"></span><button class="btn quiet" id="resetbudget" type="button">Clear</button></div>
+    <p class="alert" id="budget-alert" role="alert" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6"/><path d="M12 16.5v.5"/></svg><span></span></p>
   </section>
 
   <section class="card step" data-step="words" hidden>
@@ -229,20 +233,7 @@ input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline
   </section>
 
   <section class="card step" data-step="done" hidden>
-    <div class="step-head"><h2 tabindex="-1" id="done-title">Thank you</h2><p class="lead">Your answers are saved. You can come back and change them until the survey closes.</p></div>
-    <div class="editlink">
-      <strong>Want to change your answers later?</strong>
-      <p class="hint">This browser remembers your answers. To edit them on another device, keep this private link. Anyone with it can see and change your answers, so don’t share it.</p>
-      <div class="row">
-        <input class="text-input" id="editurl" type="text" readonly aria-label="Your private edit link">
-        <button class="btn ghost" id="copylink" type="button">Copy link</button>
-      </div>
-    </div>
-    <div class="nav">
-      <button class="btn ghost" id="review" type="button">Change my answers</button>
-      <button class="btn quiet remove-btn push" type="button">Remove my answers</button>
-      <span class="status" role="status"></span>
-    </div>
+    <div class="step-head"><h2 tabindex="-1" id="done-title">Thanks for participating</h2><p class="lead">Anonymised results will be shared with members before the end of the year.</p></div>
   </section>
 
   <!-- Shared Back / Next bar for the question steps -->
@@ -325,7 +316,9 @@ function snapToPoint(v) { return PTS.reduce((b, p) => Math.abs(p.v - v) < Math.a
 function stepEl(id) { return document.querySelector('.step[data-step="' + id + '"]'); }
 function statusEl() { return QUESTION_STEPS.includes(state.step) || state.step === 'review' ? $('navstatus') : stepEl(state.step).querySelector('.status'); }
 function setStatus(t, isError) { const el = statusEl(); el.textContent = t; el.classList.toggle('error', !!isError); }
-function clearStatuses() { document.querySelectorAll('.status').forEach(s => { s.textContent = ''; s.classList.remove('error'); }); }
+function clearStatuses() { document.querySelectorAll('.status').forEach(s => { s.textContent = ''; s.classList.remove('error'); }); document.querySelectorAll('.alert').forEach(a => { a.hidden = true; }); }
+function budgetAlertText() { const left = 100 - budgetTotal(state.budget); return 'Place all 100 points to continue. ' + left + (left === 1 ? ' point' : ' points') + ' left.'; }
+function showBudgetAlert(id) { const a = $(id); a.querySelector('span').textContent = budgetAlertText(); a.hidden = false; }
 function firstName(n) { return String(n || '').trim().split(/\s+/)[0]; }
 
 // ---------- Private edit key and local draft ----------
@@ -339,7 +332,6 @@ function newToken() {
   if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
   return Array.from(crypto.getRandomValues(new Uint8Array(20)), b => b.toString(16).padStart(2, '0')).join('');
 }
-function editUrl(token) { const u = new URL(location.href); u.search = ''; u.hash = ''; u.searchParams.set('k', token); return u.toString(); }
 function readTokenFromUrl() {
   const u = new URL(location.href); const k = u.searchParams.get('k');
   if (!k) return null;
@@ -451,7 +443,11 @@ function bump(id, delta) {
   if (delta > 0 && budgetTotal(state.budget) >= 100) return;
   state.budget[id] = Math.max(0, Math.min(100, state.budget[id] + delta));
   syncBudget(); saveDraftSoon();
-  if (budgetTotal(state.budget) === 100) clearStatuses();
+  // Keep a visible budget alert current, and hide it once all 100 points are placed.
+  document.querySelectorAll('#budget-alert, #rv-budget-alert').forEach(a => {
+    if (a.hidden) return;
+    if (budgetTotal(state.budget) === 100) a.hidden = true; else a.querySelector('span').textContent = budgetAlertText();
+  });
 }
 function syncBudget() {
   const t = budgetTotal(state.budget);
@@ -465,9 +461,10 @@ function syncBudget() {
 
 // ---------- Review page: every answer, editable in place ----------
 function renderReview() {
+  let qn = 0; // number the scales 1 to 18, as in the survey
   const groups = GROUPS.map(([group, ids]) => '<div class="rv-block"><h3>' + esc(group) + '</h3>' + ids.map(id => {
     const d = DIM[id];
-    return '<div class="rv-q"><p class="rv-qt" id="rv-lbl-' + id + '">' + esc(d.q) + ' <span class="rv-missing" data-missing="' + id + '">Not answered</span></p>' +
+    return '<div class="rv-q"><p class="rv-qt" id="rv-lbl-' + id + '"><span class="rv-num">' + (++qn) + '.</span><span>' + esc(d.q) + '<span class="rv-missing" data-missing="' + id + '">Not answered</span></span></p>' +
       '<div class="scale mini" role="radiogroup" aria-labelledby="rv-lbl-' + id + '">' +
       PTS.map(pt => '<button type="button" data-dim="' + id + '" data-v="' + pt.v + '" role="radio" aria-checked="false" tabindex="-1" aria-label="' + esc(ptLabel(d, pt)) + '"><span class="pip"></span></button>').join('') + '</div>' +
       '<div class="rv-poles"><span>' + esc(d.l) + '</span><span>' + esc(d.r) + '</span></div></div>';
@@ -478,7 +475,8 @@ function renderReview() {
   const budget = '<div class="rv-block" id="rv-budget"><h3>Shared money</h3><div style="display:grid;gap:14px">' + BUCKETS.map(k => '<div class="bucket"><strong><span class="swatch" style="background:' + k.color + '"></span>' + esc(k.name) + '</strong>' +
     '<div class="stepper"><button type="button" id="rv-minus-' + k.id + '" data-bump="' + k.id + '" data-d="-5" aria-label="5 fewer points for ' + esc(k.name) + '">\u2212</button><output id="rv-val-' + k.id + '">0</output><button type="button" id="rv-plus-' + k.id + '" data-bump="' + k.id + '" data-d="5" aria-label="5 more points for ' + esc(k.name) + '">+</button></div>' +
     '<span class="desc">' + esc(k.desc) + '</span></div>').join('') + '</div>' +
-    '<div class="row"><div class="stack" id="rv-stack" style="flex:1;min-width:200px" aria-hidden="true"></div><span class="left" id="rv-left" role="status"></span></div></div>';
+    '<div class="row"><div class="stack" id="rv-stack" style="flex:1;min-width:200px" aria-hidden="true"></div><span class="left" id="rv-left" role="status"></span></div>' +
+    '<p class="alert" id="rv-budget-alert" role="alert" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 7v6"/><path d="M12 16.5v.5"/></svg><span></span></p></div>';
   $('review-body').innerHTML =
     '<div class="rv-block"><div class="field"><label for="rv-name">Your name</label><input class="text-input" id="rv-name" type="text" maxlength="120" data-mirror="name"></div></div>' +
     groups +
@@ -540,7 +538,8 @@ function syncNav() {
 }
 function go(stepId, push) {
   if (!STEPS.includes(stepId)) stepId = 'welcome';
-  if (stepId !== 'welcome' && !$('name').value.trim()) stepId = 'welcome';
+  if (state.submitted) stepId = 'done';
+  else if (stepId !== 'welcome' && !$('name').value.trim()) stepId = 'welcome';
   state.step = stepId;
   if (stepId === 'review') renderReview();
   document.querySelectorAll('.step').forEach(el => { el.hidden = el.dataset.step !== stepId; });
@@ -565,49 +564,29 @@ async function submit() {
   try {
     await rpc('submit_response', { p_token: state.token, p_name: $('name').value.trim().slice(0, 120), p_answers: collect() });
     clearTimeout(draftTimer); lsDel(DRAFT_KEY);
-    $('done-title').textContent = 'Thank you, ' + firstName($('name').value);
-    $('editurl').value = editUrl(state.token);
-    showWelcome('saved');
-    go('done');
+    showDone($('name').value);
   } catch (e) {
     setStatus('Couldn’t save just now. Check your connection and try again.', true);
   } finally { $('next').disabled = false; }
 }
 
-let removeArmed = null;
-async function removeMine(btn) {
-  if (!state.token) return;
-  if (removeArmed !== btn) { // two clicks, so nobody removes their answers by accident
-    removeArmed = btn; btn.textContent = 'Click again to remove'; btn.classList.add('danger');
-    setTimeout(() => { if (removeArmed === btn) { removeArmed = null; btn.textContent = 'Remove my answers'; btn.classList.remove('danger'); } }, 4000);
-    return;
-  }
-  removeArmed = null; btn.disabled = true; setStatus('Removing…');
-  try {
-    await rpc('delete_response', { p_token: state.token });
-    clearTimeout(draftTimer); lsDel(TOKEN_KEY); lsDel(DRAFT_KEY); state.token = null;
-    prefill($('name').value, {});
-    showWelcome('fresh');
-    go('welcome');
-    setStatus('Your saved answers were removed.');
-  } catch (e) {
-    setStatus('Couldn’t remove them just now. Try again in a moment.', true);
-  } finally { btn.disabled = false; btn.textContent = 'Remove my answers'; btn.classList.remove('danger'); }
+// Once submitted, the survey only shows the thank-you screen (no editing or removing).
+function showDone(name) {
+  state.submitted = true;
+  const first = firstName(name);
+  $('done-title').textContent = first ? 'Thanks for participating, ' + first : 'Thanks for participating';
+  go('done', false);
+  history.replaceState({ step: 'done' }, '', location.pathname + '#done');
 }
 
 // ---------- Welcome variants ----------
 let resumeStep = null;
-function showWelcome(mode, unsavedOverSaved) {
-  const note = $('welcome-note'), startBtn = $('start'), removeBtn = stepEl('welcome').querySelector('.remove-btn');
-  note.hidden = true; removeBtn.hidden = true; resumeStep = null; startBtn.textContent = 'Start';
-  if (mode === 'saved') {
-    note.hidden = false; note.textContent = 'Welcome back. Your answers are saved. You can review and change them, or remove them.';
-    startBtn.textContent = 'Review my answers'; removeBtn.hidden = false; resumeStep = 'review';
-  } else if (mode === 'draft') {
-    note.hidden = false;
-    note.textContent = unsavedOverSaved ? 'Welcome back. You have changes from last time that aren’t submitted yet, kept in this browser.' : 'Welcome back. We kept your progress from last time in this browser.';
+function showWelcome(mode) {
+  const note = $('welcome-note'), startBtn = $('start');
+  note.hidden = true; resumeStep = null; startBtn.textContent = 'Start';
+  if (mode === 'draft') {
+    note.hidden = false; note.textContent = 'Welcome back. We kept your progress from last time in this browser.';
     startBtn.textContent = 'Continue where I left off'; resumeStep = state.draftStep;
-    removeBtn.hidden = !unsavedOverSaved;
   }
 }
 
@@ -625,24 +604,17 @@ async function init() {
   $('name').addEventListener('input', () => { $('name').removeAttribute('aria-invalid'); saveDraftSoon(); });
   $('next').addEventListener('click', () => {
     const left = 100 - budgetTotal(state.budget);
-    if (state.step === 'budget' && left) { setStatus('Please place all 100 points before continuing. ' + left + ' points left.', true); return; }
+    if (state.step === 'budget' && left) { showBudgetAlert('budget-alert'); return; }
     if (state.step === 'review') {
       if (!$('name').value.trim()) { setStatus('Please add your name at the top of this page.', true); $('rv-name').focus(); return; }
-      if (left) { setStatus('Please place all 100 points in the budget before submitting. ' + left + ' points left.', true); $('rv-budget').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }); return; }
+      if (left) { showBudgetAlert('rv-budget-alert'); $('rv-budget-alert').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }); return; }
       submit(); return;
     }
     go(stepAfter(state.step));
   });
   $('back').addEventListener('click', () => go(stepBefore(state.step)));
-  $('review').addEventListener('click', () => go('review'));
-  document.querySelectorAll('.remove-btn').forEach(b => b.addEventListener('click', () => removeMine(b)));
   ['note', 'proud'].forEach(id => $(id).addEventListener('input', saveDraftSoon));
   document.querySelectorAll('.choices').forEach(c => { c.addEventListener('change', saveDraftSoon); c.addEventListener('input', saveDraftSoon); });
-  $('copylink').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText($('editurl').value); $('copylink').textContent = 'Copied'; }
-    catch (e) { $('editurl').select(); $('copylink').textContent = 'Press Ctrl+C to copy'; }
-    setTimeout(() => { $('copylink').textContent = 'Copy link'; }, 2500);
-  });
   window.addEventListener('popstate', e => go(e.state && e.state.step ? e.state.step : 'welcome', false));
 
   const fromUrl = readTokenFromUrl();
@@ -656,18 +628,15 @@ async function init() {
 
   let row = null;
   if (configured() && state.token) {
-    setStatus('Loading your earlier answers…');
+    setStatus('Loading…');
     try { const rows = await rpc('get_response', { p_token: state.token }); row = Array.isArray(rows) && rows[0] ? rows[0] : null; setStatus(''); }
-    catch (e) { setStatus('Couldn’t load your earlier answers just now. Reload the page to try again.', true); }
+    catch (e) { setStatus('Couldn’t check for earlier answers just now. Reload the page to try again.', true); }
   }
-  if (row && draft && draft.savedAt && new Date(draft.savedAt) > new Date(row.updated_at)) {
-    prefill(draft.name, draft.answers); showWelcome('draft', true);
-  } else if (row) {
-    prefill(row.name, row.answers); showWelcome('saved');
-    $('done-title').textContent = 'Thank you, ' + firstName(row.name);
-    $('editurl').value = editUrl(state.token);
+  if (row) {
+    // Already taken part: just say thanks.
+    lsDel(DRAFT_KEY); prefill(row.name, row.answers); showDone(row.name);
   } else if (draft && (draft.name || QUESTION_STEPS.includes(draft.step))) {
-    prefill(draft.name, draft.answers); showWelcome('draft', false);
+    prefill(draft.name, draft.answers); showWelcome('draft');
   }
   if (!configured()) setStatus('Saving isn’t set up yet: the survey needs its Supabase details in config.js.', true);
 }
