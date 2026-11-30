@@ -23,10 +23,14 @@
 <meta name="twitter:title" content="Where do you want Sonder to go?">
 <meta name="twitter:description" content="A short survey for Sonder Collective members. 22 questions, mostly multiple choice.">
 <meta name="twitter:image" content="https://sonder-compass.vercel.app/og-image.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/museo-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/tt-commons-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Sonder brand fonts, self-hosted (Latin subset, woff2). */
+@font-face { font-family: "Museo"; src: url("assets/fonts/museo-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "TT Commons"; src: url("assets/fonts/tt-commons-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "TT Commons"; src: url("assets/fonts/tt-commons-600.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "TT Commons"; src: url("assets/fonts/tt-commons-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 /* Sonder Collective brand, light only: paper ground, deep green ink, Sonder purple. */
 :root {
   --bg: #f3ebe7;
@@ -41,8 +45,8 @@
   --dot: #8c9184;
   --error: #b4232c;
   --b1: #6f73b8; --b2: #2f7a68; --b3: #a6721d; --b4: #a8486f; --b5: #293027;
-  --font-display: "Source Serif 4", Georgia, serif;
-  --font-body: "Source Sans 3", "Source Sans Pro", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Museo", "Source Serif 4", Georgia, serif;
+  --font-body: "TT Commons", "Segoe UI", system-ui, sans-serif;
   color-scheme: light;
 }
 * { box-sizing: border-box; min-width: 0; }
@@ -56,8 +60,8 @@ body { background: #fff; color: var(--ink); font-family: var(--font-body); font-
 /* Paper texture, fixed so it does not stretch on a long page (works on phones too). */
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url("assets/texture-paper.webp") center / cover no-repeat; opacity: 0.5; }
 h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
-h1 { font-size: clamp(2.1rem, 5vw, 3rem); font-weight: 500; line-height: 1.12; letter-spacing: -0.01em; }
-h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); font-weight: 500; line-height: 1.15; }
+h1 { font-size: clamp(2.1rem, 5vw, 3rem); font-weight: 700; line-height: 1.15; }
+h2 { font-size: clamp(1.75rem, 4vw, 2.4rem); font-weight: 700; line-height: 1.2; }
 h3 { font-size: 1.05rem; font-weight: 600; font-family: var(--font-body); }
 h1:focus, h2:focus { outline: none; }
 p { margin: 0; max-width: 65ch; }
@@ -143,7 +147,7 @@ input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline
 .review { display: grid; gap: 0; }
 .rv-block { display: grid; gap: 16px; padding: 22px 0; border-top: 1px solid var(--line); }
 .rv-block:first-child { border-top: 0; padding-top: 0; }
-.rv-block h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 600; }
+.rv-block h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; }
 .rv-q { display: grid; gap: 4px; }
 .rv-qt { font-weight: 600; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .rv-missing { font-size: 0.8rem; font-weight: 600; color: var(--accent-ink); background: var(--accent-soft); border-radius: 99px; padding: 1px 9px; }
