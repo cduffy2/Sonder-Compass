@@ -56,8 +56,7 @@ main.shell { flex: 1; padding-bottom: 48px; }
 .step-head { display: grid; gap: 8px; }
 .section-name { font-size: 0.92rem; font-weight: 600; color: var(--accent-ink); }
 
-.dim { display: grid; gap: 8px; padding-top: 20px; border-top: 1px solid var(--line); }
-.dims .dim:first-child { border-top: 0; padding-top: 0; }
+.dim { display: grid; gap: 12px; }
 .scale { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); padding: 4px 0; }
 .scale::before { content: ""; position: absolute; left: calc(100% / 8); right: calc(100% / 8); top: 50%; height: 2px; background: var(--line); transform: translateY(-50%); }
 .scale button { position: relative; height: 44px; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; border-radius: 8px; }
@@ -68,11 +67,7 @@ main.shell { flex: 1; padding-bottom: 48px; }
 .poles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 20px; font-size: 0.9rem; line-height: 1.4; color: var(--muted); }
 .poles span { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--field); }
 .poles span:last-child { text-align: right; }
-.poles[data-lean="l"] span:first-child, .poles[data-lean="r"] span:last-child { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); }
-.dim-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; min-height: 1.6em; }
-.choice { font-size: 0.92rem; color: var(--accent-ink); font-weight: 600; }
-.skip { font: inherit; font-size: 0.88rem; color: var(--muted); background: none; border: 0; padding: 4px 0; margin-left: auto; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-.skip:hover { color: var(--ink); }
+.choice { font-size: 0.95rem; color: var(--accent-ink); font-weight: 600; min-height: 1.5em; }
 
 label, legend { font-weight: 600; font-size: 1rem; }
 .field { display: grid; gap: 6px; }
@@ -110,7 +105,7 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
 .btn.quiet { border-color: var(--line); background: var(--surface); color: var(--muted); }
 .btn.danger { border-color: var(--error); background: var(--error); color: #fff; }
 .btn:disabled { opacity: 0.5; cursor: default; }
-.scale button:focus-visible, .btn:focus-visible, .skip:focus-visible, textarea:focus-visible, input:focus-visible, .stepper button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.scale button:focus-visible, .btn:focus-visible, textarea:focus-visible, input:focus-visible, .stepper button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .status { font-size: 0.92rem; color: var(--muted); flex-basis: 100%; }
 .status:empty { display: none; }
 .status.error { color: var(--error); }
@@ -126,7 +121,7 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
 @media (prefers-reduced-motion: no-preference) {
   .scale .pip { transition: width 0.12s, height 0.12s, background 0.12s, transform 0.12s; }
   .progress span { transition: width 0.35s ease; }
-  .reveal { animation: rise 0.35s ease both; }
+  .step.reveal { animation: rise 0.3s ease both; }
   @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 }
 </style>
@@ -162,42 +157,24 @@ fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
     </div>
   </section>
 
-  <!-- Scale steps: each question appears once the one before is answered or skipped -->
-  <section class="card step" data-step="brand" hidden>
-    <div class="step-head"><span class="section-name">Sonder’s identity, part 1 of 3</span><h2 tabindex="-1">How Sonder shows up</h2><p class="lead">How Sonder presents itself, what it offers and whose voice the world hears.</p></div>
-    <div class="dims" data-dims="d1 d2 t1"></div>
+  <!-- One page per scale question is generated here by the script -->
+  <section class="card step" data-step="needs" hidden>
+    <div class="step-head"><span class="section-name">Giving and receiving</span><h2 tabindex="-1" id="lbl-needs">As a consultant, what do you need from others in the co-operative?</h2><p class="lead">Tick as many as apply.</p></div>
+    <div class="choices" id="choices-needs" role="group" aria-labelledby="lbl-needs"></div>
   </section>
-  <section class="card step" data-step="together" hidden>
-    <div class="step-head"><span class="section-name">Sonder’s identity, part 2 of 3</span><h2 tabindex="-1">How we work and decide</h2><p class="lead">How members work, how we come together and how decisions are made.</p></div>
-    <div class="dims" data-dims="d3 d9 d8"></div>
-  </section>
-  <section class="card step" data-step="money" hidden>
-    <div class="step-head"><span class="section-name">Sonder’s identity, part 3 of 3</span><h2 tabindex="-1">Work and money</h2><p class="lead">How work comes in, what happens to any profit and how benefits are shared.</p></div>
-    <div class="dims" data-dims="d4 p1 e1"></div>
-  </section>
-  <section class="card step" data-step="me" hidden>
-    <div class="step-head"><h2 tabindex="-1">How I want to work</h2><p class="lead">Your own working preferences.</p></div>
-    <div class="dims" data-dims="w1 w2 w3 w4 w5"></div>
-  </section>
-  <section class="card step" data-step="belong" hidden>
-    <div class="step-head"><h2 tabindex="-1">Sense of belonging</h2><p class="lead">What makes Sonder feel like yours, and who it is for.</p></div>
-    <div class="dims" data-dims="b0 b1 b2 b3"></div>
-  </section>
-
-  <section class="card step" data-step="exchange" hidden>
-    <div class="step-head"><h2 tabindex="-1">Giving and receiving</h2><p class="lead">Tick as many as apply.</p></div>
-    <fieldset><legend>As a consultant, what do you need from others in the co-operative?</legend><div class="choices" id="choices-needs"></div></fieldset>
-    <fieldset><legend>As a consultant, what do you want to give to others in the co-operative?</legend><div class="choices" id="choices-offers"></div></fieldset>
+  <section class="card step" data-step="offers" hidden>
+    <div class="step-head"><span class="section-name">Giving and receiving</span><h2 tabindex="-1" id="lbl-offers">As a consultant, what do you want to give to others in the co-operative?</h2><p class="lead">Tick as many as apply.</p></div>
+    <div class="choices" id="choices-offers" role="group" aria-labelledby="lbl-offers"></div>
   </section>
 
   <section class="card step" data-step="budget" hidden>
-    <div class="step-head"><h2 tabindex="-1">Where should our shared money go?</h2><p class="lead">Imagine Sonder’s shared budget as 100 points. Split them across these five areas in steps of 5.</p></div>
+    <div class="step-head"><span class="section-name">Shared money</span><h2 tabindex="-1">Where should our shared money go?</h2><p class="lead">Imagine Sonder’s shared budget as 100 points. Split them across these five areas in steps of 5.</p></div>
     <div id="buckets" style="display:grid;gap:14px"></div>
     <div class="row"><div class="stack" id="mystack" style="flex:1;min-width:200px" aria-hidden="true"></div><span class="left" id="left" role="status"></span><button class="btn quiet" id="resetbudget" type="button">Clear</button></div>
   </section>
 
   <section class="card step" data-step="words" hidden>
-    <div class="step-head"><h2 tabindex="-1">In your own words</h2><p class="lead">Both optional, but they help the board understand the numbers.</p></div>
+    <div class="step-head"><span class="section-name">Last step</span><h2 tabindex="-1">In your own words</h2><p class="lead">Both optional, but they help the board understand the numbers.</p></div>
     <div class="field"><label for="note">Anything else the scales miss?</label><textarea id="note" maxlength="2000"></textarea></div>
     <div class="field"><label for="proud">What would make you proud of working through Sonder?</label><textarea id="proud" maxlength="2000"></textarea></div>
   </section>
@@ -290,9 +267,8 @@ const BUCKETS = [
 // ---------- Helpers ----------
 const $ = id => document.getElementById(id);
 const DIM = Object.fromEntries(DIMS.map(d => [d.id, d]));
-const STEPS = [...document.querySelectorAll('.step')].map(el => el.dataset.step);
-const QUESTION_STEPS = STEPS.filter(s => s !== 'welcome' && s !== 'done');
-const state = { budget: { bd: 0, cl: 0, ss: 0, tl: 0, fi: 0 }, mine: {}, token: null, step: 'welcome', visible: {}, draftStep: null };
+let STEPS = [], QUESTION_STEPS = []; // filled in once the question pages are built
+const state = { budget: { bd: 0, cl: 0, ss: 0, tl: 0, fi: 0 }, mine: {}, token: null, step: 'welcome', draftStep: null };
 const reduceMotion = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
 function ptLabel(d, pt) { return pt.t + ': ' + (pt.side === 'l' ? d.l : d.r); }
@@ -340,55 +316,45 @@ async function rpc(fn, body) {
   return text ? JSON.parse(text) : null;
 }
 
-// ---------- Scales, revealed one at a time within a step ----------
+// ---------- Scale questions, one per page ----------
+const GROUPS = [
+  ['How Sonder shows up', ['d1', 'd2', 't1']],
+  ['How we work and decide', ['d3', 'd9', 'd8']],
+  ['Work and money', ['d4', 'p1', 'e1']],
+  ['How I want to work', ['w1', 'w2', 'w3', 'w4', 'w5']],
+  ['Sense of belonging', ['b0', 'b1', 'b2', 'b3']]
+];
+let advanceTimer = null;
 function buildScales() {
-  document.querySelectorAll('.dims').forEach(host => {
-    const ids = host.dataset.dims.split(' ');
-    state.visible[host.closest('.step').dataset.step] = 1;
-    host.innerHTML = ids.map((id, i) => {
-      const d = DIM[id];
-      return '<div class="dim" id="dim-' + id + '"' + (i ? ' hidden' : '') + '>' +
-        '<h3 id="lbl-' + id + '">' + esc(d.q) + '</h3>' +
-        '<div class="scale" role="group" aria-labelledby="lbl-' + id + '">' +
-        PTS.map((pt, j) => '<button type="button" id="' + id + '-' + j + '" data-dim="' + id + '" data-v="' + pt.v + '" aria-pressed="false" aria-label="' + esc(ptLabel(d, pt)) + '"><span class="pip"></span></button>').join('') +
-        '</div>' +
-        '<div class="poles" id="poles-' + id + '"><span>' + esc(d.l) + '</span><span>' + esc(d.r) + '</span></div>' +
-        '<div class="dim-foot"><span class="choice" id="choice-' + id + '"></span><button type="button" class="skip" data-skip="' + id + '">Skip this one</button></div>' +
-        '</div>';
-    }).join('');
-  });
+  const html = GROUPS.map(([group, ids]) => ids.map(id => {
+    const d = DIM[id];
+    return '<section class="card step" data-step="q-' + id + '" hidden>' +
+      '<div class="step-head"><span class="section-name">' + esc(group) + '</span><h2 tabindex="-1" id="lbl-' + id + '">' + esc(d.q) + '</h2></div>' +
+      '<div class="dim">' +
+      '<div class="scale" role="group" aria-labelledby="lbl-' + id + '">' +
+      PTS.map((pt, j) => '<button type="button" id="' + id + '-' + j + '" data-dim="' + id + '" data-v="' + pt.v + '" aria-pressed="false" aria-label="' + esc(ptLabel(d, pt)) + '"><span class="pip"></span></button>').join('') +
+      '</div>' +
+      '<div class="poles"><span>' + esc(d.l) + '</span><span>' + esc(d.r) + '</span></div>' +
+      '<div class="choice" id="choice-' + id + '" aria-live="polite"></div>' +
+      '</div></section>';
+  }).join('')).join('');
+  document.querySelector('.step[data-step="needs"]').insertAdjacentHTML('beforebegin', html);
   document.querySelectorAll('.scale button').forEach(b => b.addEventListener('click', () => {
     const id = b.dataset.dim, v = Number(b.dataset.v);
     if (state.mine[id] === v) delete state.mine[id]; else state.mine[id] = v;
-    syncButtons();
-    if (state.mine[id] !== undefined) advanceFrom(id);
-    saveDraftSoon();
+    syncButtons(); syncNav(); saveDraftSoon();
+    clearTimeout(advanceTimer);
+    // Answering moves on by itself after a short pause, long enough to see the choice land.
+    if (state.mine[id] !== undefined) advanceTimer = setTimeout(() => { if (state.step === 'q-' + id) go(stepAfter(state.step)); }, reduceMotion ? 200 : 550);
   }));
-  document.querySelectorAll('.skip').forEach(b => b.addEventListener('click', () => { delete state.mine[b.dataset.skip]; syncButtons(); advanceFrom(b.dataset.skip); saveDraftSoon(); }));
 }
 function syncButtons() {
   DIMS.forEach(d => {
     PTS.forEach((pt, i) => $(d.id + '-' + i).setAttribute('aria-pressed', state.mine[d.id] === pt.v ? 'true' : 'false'));
     const pt = PTS.find(p => p.v === state.mine[d.id]);
     $('choice-' + d.id).textContent = pt ? ptLabel(d, pt) : '';
-    document.querySelector('[data-skip="' + d.id + '"]').hidden = !!pt;
-    if (pt) $('poles-' + d.id).dataset.lean = pt.side; else delete $('poles-' + d.id).dataset.lean;
   });
 }
-function stepDims(stepId) { const h = stepEl(stepId).querySelector('.dims'); return h ? h.dataset.dims.split(' ') : null; }
-function stepComplete(stepId) { const ids = stepDims(stepId); return !ids || state.visible[stepId] > ids.length; }
-function renderReveal(stepId) { stepDims(stepId).forEach((id, i) => { $('dim-' + id).hidden = i >= state.visible[stepId]; }); }
-function advanceFrom(id) {
-  const stepId = $('dim-' + id).closest('.step').dataset.step;
-  const ids = stepDims(stepId), i = ids.indexOf(id);
-  if (state.visible[stepId] > i + 1) return; // an earlier answer changed; nothing new to show
-  state.visible[stepId] = i + 2;
-  renderReveal(stepId); syncNav();
-  const target = i + 1 < ids.length ? $('dim-' + ids[i + 1]) : $('next');
-  if (i + 1 < ids.length) target.classList.add('reveal');
-  setTimeout(() => target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }), 60);
-}
-function setAllRevealed(on) { Object.keys(state.visible).forEach(s => { state.visible[s] = on ? stepDims(s).length + 1 : 1; renderReveal(s); }); }
 
 // ---------- Tick boxes ----------
 function buildMulti() {
@@ -455,23 +421,28 @@ function syncNav() {
   const q = QUESTION_STEPS.indexOf(state.step);
   $('stepnav').hidden = q < 0;
   if (q >= 0) {
-    $('next').hidden = !stepComplete(state.step);
-    $('next').textContent = state.step === 'words' ? 'Submit my answers' : 'Next';
+    const isScale = state.step.startsWith('q-');
+    const unanswered = isScale && state.mine[state.step.slice(2)] === undefined;
+    $('next').textContent = state.step === 'words' ? 'Submit my answers' : unanswered ? 'Skip' : 'Next';
+    $('next').classList.toggle('quiet', unanswered);
   }
   const pct = state.step === 'done' ? 100 : q < 0 ? 0 : Math.round(q / QUESTION_STEPS.length * 100);
   $('progress-fill').style.width = pct + '%';
   $('progress').setAttribute('aria-valuenow', pct);
-  $('progress-label').textContent = state.step === 'done' ? 'Complete' : q < 0 ? '' : 'Step ' + (q + 1) + ' of ' + QUESTION_STEPS.length;
+  $('progress-label').textContent = state.step === 'done' ? 'Complete' : q < 0 ? '' : 'Question ' + (q + 1) + ' of ' + QUESTION_STEPS.length;
 }
 function go(stepId, push) {
   if (!STEPS.includes(stepId)) stepId = 'welcome';
   if (stepId !== 'welcome' && !$('name').value.trim()) stepId = 'welcome';
+  clearTimeout(advanceTimer);
   state.step = stepId;
   document.querySelectorAll('.step').forEach(el => { el.hidden = el.dataset.step !== stepId; });
+  const el = stepEl(stepId);
+  el.classList.remove('reveal'); void el.offsetWidth; el.classList.add('reveal');
   clearStatuses(); syncNav();
   if (push !== false) history.pushState({ step: stepId }, '', '#' + stepId);
   window.scrollTo(0, 0);
-  const h = stepEl(stepId).querySelector('h1, h2');
+  const h = el.querySelector('h1, h2');
   if (h) h.focus({ preventScroll: true });
   if (QUESTION_STEPS.includes(stepId)) saveDraftSoon();
 }
@@ -508,7 +479,7 @@ async function removeMine(btn) {
   try {
     await rpc('delete_response', { p_token: state.token });
     clearTimeout(draftTimer); lsDel(TOKEN_KEY); lsDel(DRAFT_KEY); state.token = null;
-    prefill($('name').value, {}); setAllRevealed(false);
+    prefill($('name').value, {});
     showWelcome('fresh');
     go('welcome');
     setStatus('Your saved answers were removed.');
@@ -535,7 +506,10 @@ function showWelcome(mode, unsavedOverSaved) {
 
 // ---------- Start up ----------
 async function init() {
-  buildScales(); buildMulti(); buildBuckets(); syncBudget(); syncButtons();
+  buildScales();
+  STEPS = [...document.querySelectorAll('.step')].map(el => el.dataset.step);
+  QUESTION_STEPS = STEPS.filter(s => s !== 'welcome' && s !== 'done');
+  buildMulti(); buildBuckets(); syncBudget(); syncButtons();
   $('start').addEventListener('click', () => {
     if (!$('name').value.trim()) { $('name').setAttribute('aria-invalid', 'true'); $('name').focus(); setStatus('Please add your name to start.', true); return; }
     go(resumeStep && QUESTION_STEPS.includes(resumeStep) ? resumeStep : QUESTION_STEPS[0]);
@@ -571,13 +545,13 @@ async function init() {
     catch (e) { setStatus('Couldn’t load your earlier answers just now. Reload the page to try again.', true); }
   }
   if (row && draft && draft.savedAt && new Date(draft.savedAt) > new Date(row.updated_at)) {
-    prefill(draft.name, draft.answers); setAllRevealed(true); showWelcome('draft', true);
+    prefill(draft.name, draft.answers); showWelcome('draft', true);
   } else if (row) {
-    prefill(row.name, row.answers); setAllRevealed(true); showWelcome('saved');
+    prefill(row.name, row.answers); showWelcome('saved');
     $('done-title').textContent = 'Thank you, ' + firstName(row.name);
     $('editurl').value = editUrl(state.token);
   } else if (draft && (draft.name || QUESTION_STEPS.includes(draft.step))) {
-    prefill(draft.name, draft.answers); setAllRevealed(true); showWelcome('draft', false);
+    prefill(draft.name, draft.answers); showWelcome('draft', false);
   }
   if (!configured()) setStatus('Saving isn’t set up yet: the survey needs its Supabase details in config.js.', true);
 }
