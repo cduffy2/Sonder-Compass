@@ -14,7 +14,8 @@
   /* Sonder Collective brand: deep green-black, warm cream, Sonder purple. */
   --brand-dark: #293027;
   --brand-cream: #F0F0E9;
-  --bg: #F0F0E9;
+  --bg: #f3ebe7;
+  --texture: url("assets/texture-paper.webp");
   --surface: #ffffff;
   --ink: #293027;
   --muted: #59604f;
@@ -31,6 +32,7 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
+    --texture: linear-gradient(rgba(18, 22, 17, 0.55), rgba(18, 22, 17, 0.55)), url("assets/texture-dark.webp");
     --bg: #1b201a; --surface: #252b24; --ink: #F0F0E9; --muted: #b3b8aa; --line: #3a4238;
     --accent: #9599dd; --accent-ink: #b0b3ea; --accent-soft: rgba(149, 153, 221, 0.18); --dot: #8c9184; --error: #f07178;
     --b1: #7f83c8; --b2: #3d9a84; --b3: #b98428; --b4: #c05a83; --b5: #5d6a58;
@@ -38,6 +40,7 @@
   }
 }
 :root[data-theme="dark"] {
+  --texture: linear-gradient(rgba(18, 22, 17, 0.55), rgba(18, 22, 17, 0.55)), url("assets/texture-dark.webp");
   --bg: #1b201a; --surface: #252b24; --ink: #F0F0E9; --muted: #b3b8aa; --line: #3a4238;
   --accent: #9599dd; --accent-ink: #b0b3ea; --accent-soft: rgba(149, 153, 221, 0.18); --dot: #8c9184; --error: #f07178;
   --b1: #7f83c8; --b2: #3d9a84; --b3: #b98428; --b4: #c05a83; --b5: #5d6a58;
@@ -48,7 +51,9 @@
 html, body { margin: 0; }
 body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
 main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; display: grid; gap: 28px; }
-.masthead { background: var(--brand-dark); color: var(--brand-cream); }
+/* Paper texture behind the page, fixed so it does not stretch on long pages (works on phones too). */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--texture) center / cover no-repeat; }
+.masthead { background: var(--brand-dark) url("assets/texture-dark.webp") center / cover; color: var(--brand-cream); }
 .masthead-inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 44px; display: grid; gap: 36px; }
 .masthead .logo { width: 170px; height: auto; display: block; color: var(--brand-cream); }
 .masthead-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
@@ -59,7 +64,7 @@ main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; display: grid;
 .masthead .eyebrow { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #b9bdea; }
 .masthead p.lead { color: rgba(240, 240, 233, 0.82); font-size: 1.08rem; }
 .masthead h1 em { font-style: italic; color: #c3c6f0; }
-.foot { background: var(--brand-dark); color: rgba(240, 240, 233, 0.75); font-size: 0.9rem; }
+.foot { background: var(--brand-dark) url("assets/texture-dark.webp") center 70% / cover; color: rgba(240, 240, 233, 0.75); font-size: 0.9rem; }
 .foot-inner { max-width: 860px; margin: 0 auto; padding: 24px 16px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
 .foot a { color: var(--brand-cream); text-decoration: none; box-shadow: inset 0 -1px 0 0 currentColor; }
 h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
