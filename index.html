@@ -64,6 +64,9 @@ h1 { font-size: clamp(2.1rem, 5vw, 3rem); font-weight: 700; line-height: 1.15; }
 h2 { font-size: clamp(1.75rem, 4vw, 2.4rem); font-weight: 700; line-height: 1.2; }
 h3 { font-size: 1.05rem; font-weight: 600; font-family: var(--font-body); }
 h1:focus, h2:focus { outline: none; }
+/* Welcome title: natural wrapping, keeping "Sonder to go?" together. */
+h1 { text-wrap: wrap; margin-bottom: 10px; font-size: clamp(1.55rem, 7.4vw, 3rem); }
+.nobr { white-space: nowrap; }
 p { margin: 0; max-width: 65ch; }
 .lead { color: var(--muted); font-size: 1.1rem; }
 
@@ -191,7 +194,7 @@ input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline
   <!-- Welcome -->
   <section class="card step" data-step="welcome">
     <div class="step-head">
-      <h1 tabindex="-1">Where do you want Sonder to go?</h1>
+      <h1 tabindex="-1"><span class="nobr">Where do you want</span> <span class="nobr">Sonder to go?</span></h1>
       <p class="lead">Hi there, thanks for taking the time to fill out this survey. Your answers will help us shape Sonder for the future.</p>
       <p class="lead">There are 22 questions. Most are multiple choice, so it won’t take too much of your time.</p>
       <p class="lead">Thank you for your input, and for helping make Sonder a platform for impactful work.</p>
