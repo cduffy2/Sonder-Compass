@@ -8,7 +8,7 @@ A survey for Sonder Collective members that anyone with the link can fill in. It
 - `config.js`: Supabase project URL and public key
 - `supabase/schema.sql`: database table, functions and security rules
 - `assets/texture-paper.webp`: paper background
-- `og-image.jpg`: link preview image (1200 × 630)
+- `og-image.jpg`: link preview image (1200 × 630, Lato type with the speech-bubble illustration)
 - `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`: browser and home-screen icons
 
 ## How the survey works
@@ -44,7 +44,7 @@ Progress is kept in the browser as people go, so closing the tab doesn't lose an
 
 ### 3. Link previews
 
-In `index.html`, replace each `SITE-URL` in the `og:` and `twitter:` tags with the live address (for example `https://sonder-compass.vercel.app`). Link previews in Slack, WhatsApp, LinkedIn and email need the full address to show the image.
+The `og:` and `twitter:` tags in `index.html` point at `https://sonder-compass.vercel.app`. If the site moves to another address, update those URLs: link previews in Slack, WhatsApp, LinkedIn and email need the full address to show the image.
 
 ## Reading the answers
 
