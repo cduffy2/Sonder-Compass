@@ -144,6 +144,10 @@ input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline
 .alert svg { flex: none; margin-top: 1px; }
 .note { padding: 12px 14px; border-radius: 10px; background: var(--accent-soft); }
 
+/* Thank-you: message beside the collage; collage on top on phones. */
+.done { grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 40px; }
+.done-art { width: clamp(150px, 22vw, 230px); height: auto; display: block; }
+@media (max-width: 640px) { .done { grid-template-columns: 1fr; } .done-art { order: -1; width: 140px; } }
 /* Review page */
 .review { display: grid; gap: 0; }
 .rv-block { display: grid; gap: 16px; padding: 40px 0 36px; border-top: 1px solid var(--line); }
@@ -232,8 +236,9 @@ input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline
     <div class="review" id="review-body"></div>
   </section>
 
-  <section class="card step" data-step="done" hidden>
+  <section class="card step done" data-step="done" hidden>
     <div class="step-head"><h2 tabindex="-1" id="done-title">Thanks for participating</h2><p class="lead">Anonymised results will be shared with members before the end of the year.</p></div>
+    <img class="done-art" src="assets/collage-bulb.webp" width="438" height="640" alt="">
   </section>
 
   <!-- Shared Back / Next bar for the question steps -->

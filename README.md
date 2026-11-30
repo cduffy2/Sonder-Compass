@@ -8,6 +8,7 @@ A survey for Sonder Collective members that anyone with the link can fill in. It
 - `config.js`: Supabase project URL and public key
 - `supabase/schema.sql`: database table, functions and security rules
 - `assets/texture-paper.webp`: paper background
+- `assets/collage-bulb.webp`: light-bulb collage on the thank-you screen
 - `assets/fonts/`: Sonder brand fonts as web fonts (Museo 700 for headings; TT Commons 400/600/700 for text), Latin subset
 - `og-image.jpg`: link preview image (1200 × 630, from the "OG Image – Survey" frame in the Sonder Website v.2 Figma file)
 - `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`: browser and home-screen icons
