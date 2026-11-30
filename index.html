@@ -324,7 +324,6 @@ const GROUPS = [
   ['How I want to work', ['w1', 'w2', 'w3', 'w4', 'w5']],
   ['Sense of belonging', ['b0', 'b1', 'b2', 'b3']]
 ];
-let advanceTimer = null;
 function buildScales() {
   const html = GROUPS.map(([group, ids]) => ids.map(id => {
     const d = DIM[id];
@@ -343,9 +342,6 @@ function buildScales() {
     const id = b.dataset.dim, v = Number(b.dataset.v);
     if (state.mine[id] === v) delete state.mine[id]; else state.mine[id] = v;
     syncButtons(); syncNav(); saveDraftSoon();
-    clearTimeout(advanceTimer);
-    // Answering moves on by itself after a short pause, long enough to see the choice land.
-    if (state.mine[id] !== undefined) advanceTimer = setTimeout(() => { if (state.step === 'q-' + id) go(stepAfter(state.step)); }, reduceMotion ? 200 : 550);
   }));
 }
 function syncButtons() {
@@ -434,7 +430,6 @@ function syncNav() {
 function go(stepId, push) {
   if (!STEPS.includes(stepId)) stepId = 'welcome';
   if (stepId !== 'welcome' && !$('name').value.trim()) stepId = 'welcome';
-  clearTimeout(advanceTimer);
   state.step = stepId;
   document.querySelectorAll('.step').forEach(el => { el.hidden = el.dataset.step !== stepId; });
   const el = stepEl(stepId);
