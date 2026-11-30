@@ -10,16 +10,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
 <style>
+/* Sonder Collective brand, light only: paper ground, deep green ink, Sonder purple. */
 :root {
-  /* Sonder Collective brand: deep green-black, warm cream, Sonder purple. */
-  --brand-dark: #293027;
-  --brand-cream: #F0F0E9;
   --bg: #f3ebe7;
-  --texture: url("assets/texture-paper.webp");
   --surface: #ffffff;
+  --field: #faf6f4;
   --ink: #293027;
   --muted: #59604f;
-  --line: #d9dacd;
+  --line: #ddd5cf;
   --accent: #6f73b8;
   --accent-ink: #50549a;
   --accent-soft: rgba(111, 115, 184, 0.13);
@@ -30,193 +28,202 @@
   --font-body: "Source Sans 3", "Source Sans Pro", "Segoe UI", system-ui, sans-serif;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --texture: linear-gradient(rgba(18, 22, 17, 0.55), rgba(18, 22, 17, 0.55)), url("assets/texture-dark.webp");
-    --bg: #1b201a; --surface: #252b24; --ink: #F0F0E9; --muted: #b3b8aa; --line: #3a4238;
-    --accent: #9599dd; --accent-ink: #b0b3ea; --accent-soft: rgba(149, 153, 221, 0.18); --dot: #8c9184; --error: #f07178;
-    --b1: #7f83c8; --b2: #3d9a84; --b3: #b98428; --b4: #c05a83; --b5: #5d6a58;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --texture: linear-gradient(rgba(18, 22, 17, 0.55), rgba(18, 22, 17, 0.55)), url("assets/texture-dark.webp");
-  --bg: #1b201a; --surface: #252b24; --ink: #F0F0E9; --muted: #b3b8aa; --line: #3a4238;
-  --accent: #9599dd; --accent-ink: #b0b3ea; --accent-soft: rgba(149, 153, 221, 0.18); --dot: #8c9184; --error: #f07178;
-  --b1: #7f83c8; --b2: #3d9a84; --b3: #b98428; --b4: #c05a83; --b5: #5d6a58;
-  color-scheme: dark;
-}
-* { box-sizing: border-box; }
+* { box-sizing: border-box; min-width: 0; }
 [hidden] { display: none !important; }
 html, body { margin: 0; }
-body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
-main { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; display: grid; gap: 28px; }
-/* Paper texture behind the page, fixed so it does not stretch on long pages (works on phones too). */
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--texture) center / cover no-repeat; }
-.masthead { background: var(--brand-dark) url("assets/texture-dark.webp") center / cover; color: var(--brand-cream); }
-.masthead-inner { max-width: 860px; margin: 0 auto; padding: 22px 16px 44px; display: grid; gap: 36px; }
-.masthead .logo { width: 170px; height: auto; display: block; color: var(--brand-cream); }
-.masthead-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.theme-toggle { font: inherit; font-size: 0.9rem; font-weight: 600; display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(240, 240, 233, 0.35); background: transparent; color: var(--brand-cream); cursor: pointer; }
-.theme-toggle:hover { border-color: var(--brand-cream); background: rgba(240, 240, 233, 0.08); }
-.theme-toggle:focus-visible { outline: 2px solid var(--brand-cream); outline-offset: 2px; }
-.theme-toggle svg { width: 16px; height: 16px; }
-.masthead .eyebrow { font-size: 0.85rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #b9bdea; }
-.masthead p.lead { color: rgba(240, 240, 233, 0.82); font-size: 1.08rem; }
-.masthead h1 em { font-style: italic; color: #c3c6f0; }
-.foot { background: var(--brand-dark) url("assets/texture-dark.webp") center 70% / cover; color: rgba(240, 240, 233, 0.75); font-size: 0.9rem; }
-.foot-inner { max-width: 860px; margin: 0 auto; padding: 24px 16px; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
-.foot a { color: var(--brand-cream); text-decoration: none; box-shadow: inset 0 -1px 0 0 currentColor; }
+html { overflow-x: clip; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip; }
+/* Paper texture, fixed so it does not stretch on a long page (works on phones too). */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url("assets/texture-paper.webp") center / cover no-repeat; }
 h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
-h1 { font-size: 2.5rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1.15; }
-h2 { font-size: 1.5rem; font-weight: 600; }
-h3 { font-size: 1rem; font-weight: 600; font-family: var(--font-body); }
+h1 { font-size: clamp(2rem, 5vw, 2.6rem); font-weight: 500; line-height: 1.12; letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.6rem, 4vw, 2rem); font-weight: 500; line-height: 1.15; }
+h3 { font-size: 1.05rem; font-weight: 600; font-family: var(--font-body); }
+h1:focus, h2:focus { outline: none; }
 p { margin: 0; max-width: 65ch; }
-.lead { color: var(--muted); }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: grid; gap: 18px; }
-.dim { display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line); }
-.dim:first-of-type { border-top: 0; padding-top: 0; }
-.dim .q { color: var(--muted); font-size: 0.92rem; }
+.lead { color: var(--muted); font-size: 1.05rem; }
+
+.shell { width: 100%; max-width: 720px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+.topbar { padding-top: 22px; padding-bottom: 18px; display: grid; gap: 14px; }
+.topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.logo { width: 160px; height: auto; display: block; color: var(--ink); }
+.progress-label { font-size: 0.92rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.progress { height: 6px; border-radius: 99px; background: rgba(41, 48, 39, 0.12); overflow: hidden; }
+.progress span { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; }
+main.shell { flex: 1; padding-bottom: 48px; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: clamp(20px, 4vw, 32px); display: grid; gap: 22px; box-shadow: 0 1px 2px rgba(41, 48, 39, 0.05); }
+.step-head { display: grid; gap: 8px; }
+.section-name { font-size: 0.92rem; font-weight: 600; color: var(--accent-ink); }
+
+.dim { display: grid; gap: 8px; padding-top: 20px; border-top: 1px solid var(--line); }
+.dims .dim:first-child { border-top: 0; padding-top: 0; }
 .scale { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); padding: 4px 0; }
-.choice { font-size: 0.9rem; color: var(--accent-ink); font-weight: 600; min-height: 1.4em; }
 .scale::before { content: ""; position: absolute; left: calc(100% / 8); right: calc(100% / 8); top: 50%; height: 2px; background: var(--line); transform: translateY(-50%); }
-.scale button { position: relative; height: 40px; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; border-radius: 8px; }
-.scale .pip { width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 2px solid var(--dot); }
+.scale button { position: relative; height: 44px; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; border-radius: 8px; }
+.scale .pip { width: 16px; height: 16px; border-radius: 50%; background: var(--surface); border: 2px solid var(--dot); }
 .scale button:hover .pip { border-color: var(--accent); transform: scale(1.2); }
-.scale button[aria-pressed="true"] .pip { width: 24px; height: 24px; background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
-.scale button:focus-visible, .btn:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.poles { display: flex; justify-content: space-between; gap: 16px; font-size: 0.85rem; color: var(--muted); }
+.scale button[aria-pressed="true"] .pip { width: 26px; height: 26px; background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.poles { display: flex; justify-content: space-between; gap: 16px; font-size: 0.88rem; color: var(--muted); }
 .poles span:last-child { text-align: right; }
-label { font-weight: 600; font-size: 0.95rem; }
-textarea, .text-input { width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
-textarea { min-height: 64px; resize: vertical; }
-.text-input[aria-invalid="true"] { border-color: var(--error); }
-.hint { font-size: 0.88rem; color: var(--muted); font-weight: 400; }
+.dim-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; min-height: 1.6em; }
+.choice { font-size: 0.92rem; color: var(--accent-ink); font-weight: 600; }
+.skip { font: inherit; font-size: 0.88rem; color: var(--muted); background: none; border: 0; padding: 4px 0; margin-left: auto; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.skip:hover { color: var(--ink); }
+
+label, legend { font-weight: 600; font-size: 1rem; }
 .field { display: grid; gap: 6px; }
-.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-.btn { font: inherit; font-weight: 700; border-radius: 999px; padding: 11px 24px; border: 2px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
-.btn:hover:not(:disabled) { filter: brightness(0.92); }
-.btn.ghost { background: transparent; color: var(--accent-ink); }
-.btn:disabled { opacity: 0.5; cursor: default; }
-.status { font-size: 0.9rem; color: var(--muted); }
-.status.error { color: var(--error); }
-.editlink { display: grid; gap: 8px; padding: 14px 16px; border-radius: 10px; background: var(--accent-soft); }
-.editlink .row input { flex: 1; min-width: 200px; background: var(--surface); }
+textarea, .text-input { width: 100%; font: inherit; font-size: 16px; color: var(--ink); background: var(--field); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+textarea { min-height: 96px; resize: vertical; }
+.text-input[aria-invalid="true"] { border-color: var(--error); }
+.hint { font-size: 0.9rem; color: var(--muted); font-weight: 400; }
+fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
 .choices { display: grid; gap: 8px; }
-.choice-item { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); cursor: pointer; }
+.choice-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--field); cursor: pointer; font-weight: 400; }
 .choice-item:hover { border-color: var(--accent); }
 .choice-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
 .choice-item input[type="text"] { flex: 1; min-width: 120px; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
 .choice-item:has(input[type="checkbox"]:checked) { border-color: var(--accent); background: var(--accent-soft); }
+
 .bucket { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; padding-top: 14px; border-top: 1px solid var(--line); }
 .bucket:first-child { border-top: 0; padding-top: 0; }
-.bucket .desc { color: var(--muted); font-size: 0.9rem; grid-column: 1; }
+.bucket .desc { color: var(--muted); font-size: 0.92rem; grid-column: 1; }
 .bucket .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; vertical-align: middle; }
 .stepper { grid-column: 2; grid-row: 1 / span 2; display: flex; align-items: center; gap: 6px; }
-.stepper button { font: inherit; width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; font-size: 1.1rem; }
+.stepper button { font: inherit; width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--line); background: var(--field); color: var(--ink); cursor: pointer; font-size: 1.1rem; }
 .stepper button:hover:not(:disabled) { border-color: var(--accent); }
 .stepper button:disabled { opacity: 0.35; cursor: default; }
 .stepper output { min-width: 3ch; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; font-size: 1.1rem; }
-.stack { display: flex; height: 28px; border-radius: 6px; overflow: hidden; background: var(--bg); border: 1px solid var(--line); }
+.stack { display: flex; height: 28px; border-radius: 6px; overflow: hidden; background: var(--field); border: 1px solid var(--line); }
 .stack span { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 0.8rem; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
-.left { font-variant-numeric: tabular-nums; font-weight: 600; }
-@media (max-width: 480px) { .scale button { height: 36px; } h1 { font-size: 1.9rem; } .card { padding: 18px; } }
-@media (prefers-reduced-motion: no-preference) { .scale .pip { transition: width 0.12s, height 0.12s, background 0.12s, transform 0.12s; } }
+.left { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+.nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.nav .push { margin-left: auto; }
+.btn { font: inherit; font-weight: 700; border-radius: 999px; padding: 11px 26px; border: 2px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+.btn:hover:not(:disabled) { filter: brightness(0.92); }
+.btn.ghost { background: transparent; color: var(--accent-ink); }
+.btn.quiet { border-color: var(--line); background: var(--surface); color: var(--muted); }
+.btn.danger { border-color: var(--error); background: var(--error); color: #fff; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.scale button:focus-visible, .btn:focus-visible, .skip:focus-visible, textarea:focus-visible, input:focus-visible, .stepper button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.status { font-size: 0.92rem; color: var(--muted); flex-basis: 100%; }
+.status:empty { display: none; }
+.status.error { color: var(--error); }
+.note { padding: 12px 14px; border-radius: 10px; background: var(--accent-soft); }
+.editlink { display: grid; gap: 8px; padding: 16px; border-radius: 10px; background: var(--accent-soft); }
+.editlink .row input { flex: 1; min-width: 200px; background: var(--surface); }
+
+.foot { font-size: 0.88rem; color: var(--muted); }
+.foot .shell { padding-top: 20px; padding-bottom: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; border-top: 1px solid rgba(41, 48, 39, 0.12); }
+.foot a { color: var(--ink); }
+
+@media (max-width: 480px) { .scale button { height: 40px; } #stepnav .btn { flex: 1; } #stepnav .push { margin-left: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .scale .pip { transition: width 0.12s, height 0.12s, background 0.12s, transform 0.12s; }
+  .progress span { transition: width 0.35s ease; }
+  .reveal { animation: rise 0.35s ease both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+}
 </style>
-<script>
-  try { const t = localStorage.getItem('sonder-compass-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
-</script>
 </head>
 <body>
-<header class="masthead">
-  <div class="masthead-inner">
-    <div class="masthead-top">
-      <svg class="logo" role="img" aria-label="Sonder Collective" viewBox="0 0 164 17" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip0_5076_307)"> <path d="M4.67218 16.1361C2.93545 16.174 1.26783 15.4575 0.102044 14.1725L0 14.0416L1.51609 11.9616L1.69467 12.1689C1.69467 12.1689 3.00302 13.6489 4.68311 13.6489C5.04755 13.6489 5.89671 13.5689 5.89671 12.8307C5.89671 12.3871 5.0184 12.0343 4.07449 11.6598C2.48551 11.0234 0.306133 10.1507 0.306133 7.94706C0.306133 5.93978 2.00444 4.6416 4.63209 4.6416C6.08987 4.6416 8.56444 5.15069 8.56444 7.05615V8.36887H5.80195V7.6416C5.80195 7.33251 5.21884 7.11433 4.70862 7.11433C4.39156 7.11433 3.34924 7.16887 3.34924 7.8416C3.34924 8.36524 4.22756 8.68887 5.24436 9.06706C6.90622 9.6816 8.97262 10.4489 8.97262 12.7034C8.95804 14.718 7.19778 16.1361 4.67218 16.1361Z" fill="currentColor"/> <path d="M16.2833 16.1361C12.8575 16.1361 10.2627 13.6634 10.2627 10.3871C10.2627 7.11069 12.843 4.6416 16.2687 4.6416C19.6945 4.6416 22.2967 7.11433 22.2967 10.3871C22.2967 13.6598 19.7383 16.1361 16.2833 16.1361ZM16.2833 7.31797C14.6215 7.31797 13.3678 8.6416 13.3678 10.3907C13.3678 12.1398 14.6215 13.4671 16.2833 13.4671C17.9452 13.4671 19.1989 12.1434 19.1989 10.3907C19.1989 8.63797 17.9561 7.31433 16.2833 7.31433V7.31797Z" fill="currentColor"/> <path d="M33.587 15.8856C32.4937 15.8856 31.958 15.3692 31.958 14.2602V9.41652C31.958 8.02379 31.5534 7.48197 30.5002 7.48197C29.2658 7.46203 28.1775 8.28652 27.8653 9.47833C27.7284 9.91353 27.662 10.3677 27.6685 10.8238V15.8856H24.6217V7.80197C24.6217 7.62015 24.567 7.56197 24.3848 7.56197H23.3389V4.89288H25.9847C27.0052 4.89288 27.5919 5.40197 27.5919 6.28924V6.31833C28.4278 5.23061 29.7356 4.60859 31.1088 4.64561C33.7037 4.64561 35.0193 6.07106 35.0193 8.88197V12.9983C35.0193 13.1656 35.0886 13.2347 35.2562 13.2347H36.3058V15.8856H33.587Z" fill="currentColor"/> <path d="M42.1988 16.1364C39.2504 16.1364 37.2715 13.8273 37.2715 10.391C37.2715 6.95461 39.3379 4.64552 42.3008 4.64552C43.8242 4.64552 44.7062 5.1837 45.1544 5.59098V3.66007C45.1544 3.48189 45.0961 3.4237 44.9175 3.4237H43.8679V0.750977H46.5976C47.691 0.750977 48.2267 1.28189 48.2267 2.37643V12.9982C48.2267 13.1655 48.2959 13.2346 48.4636 13.2346H49.4913V15.8855H46.8454C45.7011 15.8855 45.3877 15.2819 45.333 14.7946C44.5427 15.6881 43.3923 16.1806 42.1988 16.1364ZM42.822 7.34007C41.3642 7.34007 40.3838 8.56552 40.3838 10.391C40.3838 12.2164 41.3241 13.4855 42.7782 13.4855C43.959 13.4855 45.2164 12.6673 45.2164 10.3728C45.2164 8.8637 44.4766 7.33643 42.822 7.33643V7.34007Z" fill="currentColor"/> <path d="M56.4414 16.1364C53.0229 16.1364 50.541 13.7219 50.541 10.391C50.541 7.06005 52.8407 4.64551 56.1316 4.64551C59.069 4.64551 61.0407 6.74733 61.0407 9.8746C61.0407 10.191 60.9787 10.8419 60.9751 10.8673L60.9568 11.0673H53.708C53.9212 12.4939 55.1794 13.5296 56.6236 13.4673C57.6707 13.4236 58.6718 13.0261 59.4626 12.3401L59.6594 12.1582L60.986 14.3401L60.8657 14.4601C59.6482 15.5436 58.0728 16.1405 56.4414 16.1364ZM57.8991 8.80914C57.8379 7.87682 57.0784 7.1426 56.1425 7.11096C55.0664 7.05948 54.1018 7.76845 53.832 8.80914H57.8991Z" fill="currentColor"/> <path d="M63.5189 15.8853V7.80162C63.5189 7.6198 63.4606 7.56162 63.282 7.56162H62.2324V4.89252H64.8564C65.9498 4.89252 66.4855 5.39798 66.4855 6.39434V6.65252C67.121 5.50579 68.3178 4.78075 69.6306 4.74707C69.8016 4.74859 69.9722 4.76318 70.1409 4.79071L70.3267 4.8198V7.84889L70.0753 7.80889C69.8723 7.78186 69.6678 7.7685 69.463 7.76889C68.2035 7.76426 67.1016 8.61355 66.788 9.83071C66.6395 10.3696 66.5659 10.9263 66.5693 11.4853V15.8853H63.5189Z" fill="currentColor"/> <path d="M75.6221 10.2489C75.6221 7.00163 77.9144 4.71436 80.6915 4.71436C83.2244 4.71436 84.9154 6.53254 85.3965 8.68526H83.9387C83.454 7.23072 82.2477 6.13981 80.6806 6.13981C78.749 6.13981 77.0616 7.82345 77.0616 10.2307C77.0616 12.638 78.749 14.3253 80.6806 14.3253C82.2477 14.3253 83.454 13.2344 83.9387 11.798H85.3965C84.9154 13.9798 83.2098 15.7689 80.6915 15.7689C77.9144 15.7725 75.6221 13.4998 75.6221 10.2489Z" fill="currentColor"/> <path d="M86.9639 10.2489C86.9639 7.00163 89.2562 4.71436 92.0333 4.71436C94.8104 4.71436 97.0991 7.00163 97.0991 10.2489C97.0991 13.4962 94.814 15.7725 92.0333 15.7725C89.2526 15.7725 86.9639 13.4998 86.9639 10.2489ZM95.6522 10.2489C95.6522 7.84163 93.9612 6.15799 92.0333 6.15799C90.1054 6.15799 88.4144 7.84163 88.4144 10.2489C88.4144 12.6562 90.1017 14.3434 92.0333 14.3434C93.9648 14.3434 95.6522 12.6562 95.6522 10.2489Z" fill="currentColor"/> <path d="M99.6318 0.5H101.09V15.6673H99.6318V0.5Z" fill="currentColor"/> <path d="M104.461 0.5H105.919V15.6673H104.461V0.5Z" fill="currentColor"/> <path d="M108.44 10.2489C108.44 7.00163 110.733 4.71436 113.506 4.71436C116.28 4.71436 118.335 7.00163 118.335 10.0089C118.329 10.3337 118.288 10.6568 118.211 10.9725H109.935C110.226 12.9944 111.757 14.3434 113.506 14.3434C114.661 14.4023 115.762 13.8496 116.404 12.8889H117.971C117.199 14.6588 115.44 15.795 113.506 15.7725C110.733 15.7725 108.44 13.4998 108.44 10.2489ZM116.885 9.6489C116.885 8.19436 115.427 6.15799 113.506 6.15799C111.746 6.15799 110.179 7.57617 109.913 9.6489H116.885Z" fill="currentColor"/> <path d="M120.022 10.2489C120.022 7.00163 122.315 4.71436 125.088 4.71436C127.639 4.71436 129.312 6.53254 129.793 8.68526H128.335C127.854 7.23072 126.648 6.13981 125.077 6.13981C123.149 6.13981 121.458 7.82345 121.458 10.2307C121.458 12.638 123.149 14.3253 125.077 14.3253C126.648 14.3253 127.854 13.2344 128.335 11.798H129.793C129.312 13.9798 127.607 15.7689 125.088 15.7689C122.315 15.7725 120.022 13.4998 120.022 10.2489Z" fill="currentColor"/> <path d="M132.932 12.4164V6.27823H131.004V4.82368H131.846C132.208 4.86193 132.568 4.73483 132.826 4.47783C133.083 4.22083 133.211 3.86147 133.172 3.50004V1.95459H134.379V4.86368H136.93V6.31823H134.379V12.4164C134.379 13.62 135.108 14.3437 136.31 14.3437C136.518 14.3463 136.724 14.3054 136.915 14.2237V15.5473C136.621 15.7127 136.287 15.7957 135.949 15.7873C134.258 15.7728 132.932 14.4637 132.932 12.4164Z" fill="currentColor"/> <path d="M139.207 1.7037C139.207 1.10121 139.697 0.612793 140.3 0.612793C140.904 0.612793 141.394 1.10121 141.394 1.7037C141.394 2.30619 140.904 2.79461 140.3 2.79461C139.697 2.79461 139.207 2.30619 139.207 1.7037ZM139.571 4.83461H141.029V15.6673H139.571V4.83461Z" fill="currentColor"/> <path d="M142.826 4.83447H144.379L147.877 13.6199L151.376 4.83447H152.947L148.544 15.6672H147.24L142.826 4.83447Z" fill="currentColor"/> <path d="M154.043 10.2489C154.043 7.00163 156.335 4.71436 159.112 4.71436C161.889 4.71436 163.938 7.00163 163.938 10.0089C163.932 10.3335 163.892 10.6565 163.817 10.9725H155.541C155.829 12.9944 157.363 14.3434 159.112 14.3434C160.266 14.401 161.366 13.8485 162.006 12.8889H163.577C162.805 14.6581 161.046 15.7941 159.112 15.7725C156.335 15.7725 154.043 13.4998 154.043 10.2489ZM162.491 9.6489C162.491 8.19436 161.033 6.15799 159.112 6.15799C157.348 6.15799 155.781 7.57617 155.515 9.6489H162.491Z" fill="currentColor"/> </g> <defs> <clipPath id="clip0_5076_307"> <rect width="164" height="16" fill="white" transform="translate(0 0.5)"/> </clipPath> </defs> </svg>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path id="theme-icon" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <span id="theme-label">Dark mode</span>
-      </button>
-    </div>
-    <div style="display:grid;gap:14px">
-      <span class="eyebrow">Ingredients Compass</span>
-      <h1>Where do you want <em>Sonder</em> to go?</h1>
-      <p class="lead">Place yourself on eighteen scales between two statements, answer two multiple-choice questions, split a budget, and answer two open questions. There are no right answers. Your answers are saved for the board and members to discuss together once everyone has responded.</p>
-    </div>
+<header class="shell topbar">
+  <div class="topbar-row">
+    <svg class="logo" role="img" aria-label="Sonder Collective" viewBox="0 0 164 17" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip0_5076_307)"> <path d="M4.67218 16.1361C2.93545 16.174 1.26783 15.4575 0.102044 14.1725L0 14.0416L1.51609 11.9616L1.69467 12.1689C1.69467 12.1689 3.00302 13.6489 4.68311 13.6489C5.04755 13.6489 5.89671 13.5689 5.89671 12.8307C5.89671 12.3871 5.0184 12.0343 4.07449 11.6598C2.48551 11.0234 0.306133 10.1507 0.306133 7.94706C0.306133 5.93978 2.00444 4.6416 4.63209 4.6416C6.08987 4.6416 8.56444 5.15069 8.56444 7.05615V8.36887H5.80195V7.6416C5.80195 7.33251 5.21884 7.11433 4.70862 7.11433C4.39156 7.11433 3.34924 7.16887 3.34924 7.8416C3.34924 8.36524 4.22756 8.68887 5.24436 9.06706C6.90622 9.6816 8.97262 10.4489 8.97262 12.7034C8.95804 14.718 7.19778 16.1361 4.67218 16.1361Z" fill="currentColor"/> <path d="M16.2833 16.1361C12.8575 16.1361 10.2627 13.6634 10.2627 10.3871C10.2627 7.11069 12.843 4.6416 16.2687 4.6416C19.6945 4.6416 22.2967 7.11433 22.2967 10.3871C22.2967 13.6598 19.7383 16.1361 16.2833 16.1361ZM16.2833 7.31797C14.6215 7.31797 13.3678 8.6416 13.3678 10.3907C13.3678 12.1398 14.6215 13.4671 16.2833 13.4671C17.9452 13.4671 19.1989 12.1434 19.1989 10.3907C19.1989 8.63797 17.9561 7.31433 16.2833 7.31433V7.31797Z" fill="currentColor"/> <path d="M33.587 15.8856C32.4937 15.8856 31.958 15.3692 31.958 14.2602V9.41652C31.958 8.02379 31.5534 7.48197 30.5002 7.48197C29.2658 7.46203 28.1775 8.28652 27.8653 9.47833C27.7284 9.91353 27.662 10.3677 27.6685 10.8238V15.8856H24.6217V7.80197C24.6217 7.62015 24.567 7.56197 24.3848 7.56197H23.3389V4.89288H25.9847C27.0052 4.89288 27.5919 5.40197 27.5919 6.28924V6.31833C28.4278 5.23061 29.7356 4.60859 31.1088 4.64561C33.7037 4.64561 35.0193 6.07106 35.0193 8.88197V12.9983C35.0193 13.1656 35.0886 13.2347 35.2562 13.2347H36.3058V15.8856H33.587Z" fill="currentColor"/> <path d="M42.1988 16.1364C39.2504 16.1364 37.2715 13.8273 37.2715 10.391C37.2715 6.95461 39.3379 4.64552 42.3008 4.64552C43.8242 4.64552 44.7062 5.1837 45.1544 5.59098V3.66007C45.1544 3.48189 45.0961 3.4237 44.9175 3.4237H43.8679V0.750977H46.5976C47.691 0.750977 48.2267 1.28189 48.2267 2.37643V12.9982C48.2267 13.1655 48.2959 13.2346 48.4636 13.2346H49.4913V15.8855H46.8454C45.7011 15.8855 45.3877 15.2819 45.333 14.7946C44.5427 15.6881 43.3923 16.1806 42.1988 16.1364ZM42.822 7.34007C41.3642 7.34007 40.3838 8.56552 40.3838 10.391C40.3838 12.2164 41.3241 13.4855 42.7782 13.4855C43.959 13.4855 45.2164 12.6673 45.2164 10.3728C45.2164 8.8637 44.4766 7.33643 42.822 7.33643V7.34007Z" fill="currentColor"/> <path d="M56.4414 16.1364C53.0229 16.1364 50.541 13.7219 50.541 10.391C50.541 7.06005 52.8407 4.64551 56.1316 4.64551C59.069 4.64551 61.0407 6.74733 61.0407 9.8746C61.0407 10.191 60.9787 10.8419 60.9751 10.8673L60.9568 11.0673H53.708C53.9212 12.4939 55.1794 13.5296 56.6236 13.4673C57.6707 13.4236 58.6718 13.0261 59.4626 12.3401L59.6594 12.1582L60.986 14.3401L60.8657 14.4601C59.6482 15.5436 58.0728 16.1405 56.4414 16.1364ZM57.8991 8.80914C57.8379 7.87682 57.0784 7.1426 56.1425 7.11096C55.0664 7.05948 54.1018 7.76845 53.832 8.80914H57.8991Z" fill="currentColor"/> <path d="M63.5189 15.8853V7.80162C63.5189 7.6198 63.4606 7.56162 63.282 7.56162H62.2324V4.89252H64.8564C65.9498 4.89252 66.4855 5.39798 66.4855 6.39434V6.65252C67.121 5.50579 68.3178 4.78075 69.6306 4.74707C69.8016 4.74859 69.9722 4.76318 70.1409 4.79071L70.3267 4.8198V7.84889L70.0753 7.80889C69.8723 7.78186 69.6678 7.7685 69.463 7.76889C68.2035 7.76426 67.1016 8.61355 66.788 9.83071C66.6395 10.3696 66.5659 10.9263 66.5693 11.4853V15.8853H63.5189Z" fill="currentColor"/> <path d="M75.6221 10.2489C75.6221 7.00163 77.9144 4.71436 80.6915 4.71436C83.2244 4.71436 84.9154 6.53254 85.3965 8.68526H83.9387C83.454 7.23072 82.2477 6.13981 80.6806 6.13981C78.749 6.13981 77.0616 7.82345 77.0616 10.2307C77.0616 12.638 78.749 14.3253 80.6806 14.3253C82.2477 14.3253 83.454 13.2344 83.9387 11.798H85.3965C84.9154 13.9798 83.2098 15.7689 80.6915 15.7689C77.9144 15.7725 75.6221 13.4998 75.6221 10.2489Z" fill="currentColor"/> <path d="M86.9639 10.2489C86.9639 7.00163 89.2562 4.71436 92.0333 4.71436C94.8104 4.71436 97.0991 7.00163 97.0991 10.2489C97.0991 13.4962 94.814 15.7725 92.0333 15.7725C89.2526 15.7725 86.9639 13.4998 86.9639 10.2489ZM95.6522 10.2489C95.6522 7.84163 93.9612 6.15799 92.0333 6.15799C90.1054 6.15799 88.4144 7.84163 88.4144 10.2489C88.4144 12.6562 90.1017 14.3434 92.0333 14.3434C93.9648 14.3434 95.6522 12.6562 95.6522 10.2489Z" fill="currentColor"/> <path d="M99.6318 0.5H101.09V15.6673H99.6318V0.5Z" fill="currentColor"/> <path d="M104.461 0.5H105.919V15.6673H104.461V0.5Z" fill="currentColor"/> <path d="M108.44 10.2489C108.44 7.00163 110.733 4.71436 113.506 4.71436C116.28 4.71436 118.335 7.00163 118.335 10.0089C118.329 10.3337 118.288 10.6568 118.211 10.9725H109.935C110.226 12.9944 111.757 14.3434 113.506 14.3434C114.661 14.4023 115.762 13.8496 116.404 12.8889H117.971C117.199 14.6588 115.44 15.795 113.506 15.7725C110.733 15.7725 108.44 13.4998 108.44 10.2489ZM116.885 9.6489C116.885 8.19436 115.427 6.15799 113.506 6.15799C111.746 6.15799 110.179 7.57617 109.913 9.6489H116.885Z" fill="currentColor"/> <path d="M120.022 10.2489C120.022 7.00163 122.315 4.71436 125.088 4.71436C127.639 4.71436 129.312 6.53254 129.793 8.68526H128.335C127.854 7.23072 126.648 6.13981 125.077 6.13981C123.149 6.13981 121.458 7.82345 121.458 10.2307C121.458 12.638 123.149 14.3253 125.077 14.3253C126.648 14.3253 127.854 13.2344 128.335 11.798H129.793C129.312 13.9798 127.607 15.7689 125.088 15.7689C122.315 15.7725 120.022 13.4998 120.022 10.2489Z" fill="currentColor"/> <path d="M132.932 12.4164V6.27823H131.004V4.82368H131.846C132.208 4.86193 132.568 4.73483 132.826 4.47783C133.083 4.22083 133.211 3.86147 133.172 3.50004V1.95459H134.379V4.86368H136.93V6.31823H134.379V12.4164C134.379 13.62 135.108 14.3437 136.31 14.3437C136.518 14.3463 136.724 14.3054 136.915 14.2237V15.5473C136.621 15.7127 136.287 15.7957 135.949 15.7873C134.258 15.7728 132.932 14.4637 132.932 12.4164Z" fill="currentColor"/> <path d="M139.207 1.7037C139.207 1.10121 139.697 0.612793 140.3 0.612793C140.904 0.612793 141.394 1.10121 141.394 1.7037C141.394 2.30619 140.904 2.79461 140.3 2.79461C139.697 2.79461 139.207 2.30619 139.207 1.7037ZM139.571 4.83461H141.029V15.6673H139.571V4.83461Z" fill="currentColor"/> <path d="M142.826 4.83447H144.379L147.877 13.6199L151.376 4.83447H152.947L148.544 15.6672H147.24L142.826 4.83447Z" fill="currentColor"/> <path d="M154.043 10.2489C154.043 7.00163 156.335 4.71436 159.112 4.71436C161.889 4.71436 163.938 7.00163 163.938 10.0089C163.932 10.3335 163.892 10.6565 163.817 10.9725H155.541C155.829 12.9944 157.363 14.3434 159.112 14.3434C160.266 14.401 161.366 13.8485 162.006 12.8889H163.577C162.805 14.6581 161.046 15.7941 159.112 15.7725C156.335 15.7725 154.043 13.4998 154.043 10.2489ZM162.491 9.6489C162.491 8.19436 161.033 6.15799 159.112 6.15799C157.348 6.15799 155.781 7.57617 155.515 9.6489H162.491Z" fill="currentColor"/> </g> <defs> <clipPath id="clip0_5076_307"> <rect width="164" height="16" fill="white" transform="translate(0 0.5)"/> </clipPath> </defs> </svg>
+    <span class="progress-label" id="progress-label" aria-live="polite"></span>
   </div>
+  <div class="progress" id="progress" role="progressbar" aria-label="Survey progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progress-fill"></span></div>
 </header>
-<main>
-  <section class="card" aria-labelledby="h-you">
-    <h2 id="h-you">About you</h2>
+
+<main class="shell">
+  <!-- Welcome -->
+  <section class="card step" data-step="welcome">
+    <div class="step-head">
+      <h1 tabindex="-1">Where do you want Sonder to go?</h1>
+      <p class="lead">Eight short steps: scales between two statements, two tick-box questions, a budget to split and two open questions. There are no right answers, and it takes about 10 minutes. Your answers are saved for the board and members to discuss together once everyone has responded.</p>
+    </div>
+    <p class="note" id="welcome-note" hidden></p>
     <div class="field">
       <label for="name">Your name</label>
       <input class="text-input" id="name" type="text" maxlength="120" autocomplete="name" required aria-describedby="name-hint">
       <span class="hint" id="name-hint">So the board knows whose answers are whose.</span>
     </div>
+    <div class="nav">
+      <button class="btn" id="start" type="button">Start</button>
+      <button class="btn quiet remove-btn push" type="button" hidden>Remove my answers</button>
+      <span class="status" role="status"></span>
+    </div>
   </section>
 
-  <section class="card" aria-labelledby="h-identity">
-    <div style="display:grid;gap:6px">
-      <h2 id="h-identity">Sonder's identity</h2>
-      <p class="lead">How Sonder presents itself, what it offers, how it works and makes decisions, how work comes in and what happens to any profit.</p>
-    </div>
-    <div id="group-x"></div>
+  <!-- Scale steps: each question appears once the one before is answered or skipped -->
+  <section class="card step" data-step="brand" hidden>
+    <div class="step-head"><span class="section-name">Sonder’s identity, part 1 of 3</span><h2 tabindex="-1">How Sonder shows up</h2><p class="lead">How Sonder presents itself, what it offers and whose voice the world hears.</p></div>
+    <div class="dims" data-dims="d1 d2 t1"></div>
+  </section>
+  <section class="card step" data-step="together" hidden>
+    <div class="step-head"><span class="section-name">Sonder’s identity, part 2 of 3</span><h2 tabindex="-1">How we work and decide</h2><p class="lead">How members work, how we come together and how decisions are made.</p></div>
+    <div class="dims" data-dims="d3 d9 d8"></div>
+  </section>
+  <section class="card step" data-step="money" hidden>
+    <div class="step-head"><span class="section-name">Sonder’s identity, part 3 of 3</span><h2 tabindex="-1">Work and money</h2><p class="lead">How work comes in, what happens to any profit and how benefits are shared.</p></div>
+    <div class="dims" data-dims="d4 p1 e1"></div>
+  </section>
+  <section class="card step" data-step="me" hidden>
+    <div class="step-head"><h2 tabindex="-1">How I want to work</h2><p class="lead">Your own working preferences.</p></div>
+    <div class="dims" data-dims="w1 w2 w3 w4 w5"></div>
+  </section>
+  <section class="card step" data-step="belong" hidden>
+    <div class="step-head"><h2 tabindex="-1">Sense of belonging</h2><p class="lead">What makes Sonder feel like yours, and who it is for.</p></div>
+    <div class="dims" data-dims="b0 b1 b2 b3"></div>
   </section>
 
-  <section class="card" aria-labelledby="h-work">
-    <div style="display:grid;gap:6px">
-      <h2 id="h-work">How I want to work</h2>
-      <p class="lead">Your own working preferences.</p>
-    </div>
-    <div id="group-w"></div>
+  <section class="card step" data-step="exchange" hidden>
+    <div class="step-head"><h2 tabindex="-1">Giving and receiving</h2><p class="lead">Tick as many as apply.</p></div>
+    <fieldset><legend>As a consultant, what do you need from others in the co-operative?</legend><div class="choices" id="choices-needs"></div></fieldset>
+    <fieldset><legend>As a consultant, what do you want to give to others in the co-operative?</legend><div class="choices" id="choices-offers"></div></fieldset>
   </section>
 
-  <section class="card" aria-labelledby="h-belong">
-    <div style="display:grid;gap:6px">
-      <h2 id="h-belong">Sense of belonging</h2>
-      <p class="lead">What makes Sonder feel like yours, and who it is for.</p>
-    </div>
-    <div id="group-b"></div>
-  </section>
-
-  <section class="card" aria-labelledby="h-exchange">
-    <div style="display:grid;gap:6px">
-      <h2 id="h-exchange">Giving and receiving</h2>
-      <p class="lead">Tick as many as apply.</p>
-    </div>
-    <fieldset class="field" style="border:0;padding:0;margin:0"><legend><label>As a consultant, what do you need from others in the co-operative?</label></legend><div class="choices" id="choices-needs" style="margin-top:8px"></div></fieldset>
-    <fieldset class="field" style="border:0;padding:0;margin:0"><legend><label>As a consultant, what do you want to give to others in the co-operative?</label></legend><div class="choices" id="choices-offers" style="margin-top:8px"></div></fieldset>
-  </section>
-
-  <section class="card" aria-labelledby="h-budget">
-    <div style="display:grid;gap:6px">
-      <h2 id="h-budget">Where should our shared money go?</h2>
-      <p class="lead">Imagine Sonder's shared budget as 100 points. Split them across these five areas in steps of 5.</p>
-    </div>
+  <section class="card step" data-step="budget" hidden>
+    <div class="step-head"><h2 tabindex="-1">Where should our shared money go?</h2><p class="lead">Imagine Sonder’s shared budget as 100 points. Split them across these five areas in steps of 5.</p></div>
     <div id="buckets" style="display:grid;gap:14px"></div>
-    <div class="row"><div class="stack" id="mystack" style="flex:1;min-width:200px" aria-hidden="true"></div><span class="left" id="left" role="status"></span><button class="btn ghost" id="resetbudget" type="button">Clear</button></div>
+    <div class="row"><div class="stack" id="mystack" style="flex:1;min-width:200px" aria-hidden="true"></div><span class="left" id="left" role="status"></span><button class="btn quiet" id="resetbudget" type="button">Clear</button></div>
   </section>
 
-  <section class="card" aria-labelledby="h-give">
-    <h2 id="h-give">In your own words</h2>
+  <section class="card step" data-step="words" hidden>
+    <div class="step-head"><h2 tabindex="-1">In your own words</h2><p class="lead">Both optional, but they help the board understand the numbers.</p></div>
     <div class="field"><label for="note">Anything else the scales miss?</label><textarea id="note" maxlength="2000"></textarea></div>
     <div class="field"><label for="proud">What would make you proud of working through Sonder?</label><textarea id="proud" maxlength="2000"></textarea></div>
-    <div class="row">
-      <button class="btn" id="save" type="button">Save my answers</button>
-      <button class="btn ghost" id="remove" type="button" hidden>Remove my answers</button>
-      <span class="status" id="status" role="status"></span>
-    </div>
-    <div class="editlink" id="editlink" hidden>
+  </section>
+
+  <section class="card step" data-step="done" hidden>
+    <div class="step-head"><h2 tabindex="-1" id="done-title">Thank you</h2><p class="lead">Your answers are saved. You can come back and change them until the survey closes.</p></div>
+    <div class="editlink">
       <strong>Want to change your answers later?</strong>
-      <p class="hint">This browser remembers your answers. To edit them on another device, keep this private link. Anyone with it can see and change your answers, so don't share it.</p>
+      <p class="hint">This browser remembers your answers. To edit them on another device, keep this private link. Anyone with it can see and change your answers, so don’t share it.</p>
       <div class="row">
         <input class="text-input" id="editurl" type="text" readonly aria-label="Your private edit link">
         <button class="btn ghost" id="copylink" type="button">Copy link</button>
       </div>
     </div>
+    <div class="nav">
+      <button class="btn ghost" id="review" type="button">Change my answers</button>
+      <button class="btn quiet remove-btn push" type="button">Remove my answers</button>
+      <span class="status" role="status"></span>
+    </div>
   </section>
+
+  <!-- Shared Back / Next bar for the question steps -->
+  <div class="nav" id="stepnav" hidden style="margin-top:18px">
+    <button class="btn quiet" id="back" type="button">Back</button>
+    <button class="btn push" id="next" type="button">Next</button>
+    <span class="status" id="navstatus" role="status"></span>
+  </div>
 </main>
+
 <footer class="foot">
-  <div class="foot-inner">
+  <div class="shell">
     <span>Sonder Collective · a global collective passionate about creating social change</span>
     <a href="https://www.sonderdesign.org/" target="_blank" rel="noopener">sonderdesign.org</a>
   </div>
@@ -224,9 +231,10 @@ textarea { min-height: 64px; resize: vertical; }
 
 <script src="config.js"></script>
 <script>
+{
 // ---------- Survey content ----------
 // Scale answers are stored on a 1 to 7 scale (1 = fully left statement, 7 = fully right).
-// The axis / map fields are kept so a future results page can place people on the scenario map.
+// axis / map are kept so a future results page can place people on the scenario map.
 const DIMS = [
   { id: 'd1', axis: 'x', name: 'Identity and brand', q: 'How would you like to present yourself to clients?', l: 'As part of the Sonder team, under one Sonder brand with one shared pitch', r: 'As an independent expert, backed by Sonder' },
   { id: 'd2', axis: 'x', name: 'Offering', q: 'What do we offer?', l: '3 to 4 defined service lines', r: 'Whatever members bring' },
@@ -276,18 +284,27 @@ const BUCKETS = [
 
 // ---------- Helpers ----------
 const $ = id => document.getElementById(id);
-const state = { budget: { bd: 0, cl: 0, ss: 0, tl: 0, fi: 0 }, mine: {}, token: null };
+const DIM = Object.fromEntries(DIMS.map(d => [d.id, d]));
+const STEPS = [...document.querySelectorAll('.step')].map(el => el.dataset.step);
+const QUESTION_STEPS = STEPS.filter(s => s !== 'welcome' && s !== 'done');
+const state = { budget: { bd: 0, cl: 0, ss: 0, tl: 0, fi: 0 }, mine: {}, token: null, step: 'welcome', visible: {}, draftStep: null };
+const reduceMotion = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
 function ptLabel(d, pt) { return pt.t + ': ' + (pt.side === 'l' ? d.l : d.r); }
 function snapToPoint(v) { return PTS.reduce((b, p) => Math.abs(p.v - v) < Math.abs(b.v - v) ? p : b).v; }
-function setStatus(t, isError) { $('status').textContent = t; $('status').classList.toggle('error', !!isError); }
+function stepEl(id) { return document.querySelector('.step[data-step="' + id + '"]'); }
+function statusEl() { return QUESTION_STEPS.includes(state.step) ? $('navstatus') : stepEl(state.step).querySelector('.status'); }
+function setStatus(t, isError) { const el = statusEl(); el.textContent = t; el.classList.toggle('error', !!isError); }
+function clearStatuses() { document.querySelectorAll('.status').forEach(s => { s.textContent = ''; s.classList.remove('error'); }); }
+function firstName(n) { return String(n || '').trim().split(/\s+/)[0]; }
 
-// ---------- Private edit key (kept in this browser, or passed in a private link) ----------
+// ---------- Private edit key and local draft ----------
 const TOKEN_KEY = 'sonder-compass-token';
+const DRAFT_KEY = 'sonder-compass-draft';
 const TOKEN_RE = /^[A-Za-z0-9-]{32,64}$/;
-function storeGet() { try { return localStorage.getItem(TOKEN_KEY); } catch (e) { return null; } }
-function storeSet(v) { try { localStorage.setItem(TOKEN_KEY, v); } catch (e) {} }
-function storeDel() { try { localStorage.removeItem(TOKEN_KEY); } catch (e) {} }
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
 function newToken() {
   if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
   return Array.from(crypto.getRandomValues(new Uint8Array(20)), b => b.toString(16).padStart(2, '0')).join('');
@@ -296,17 +313,21 @@ function editUrl(token) { const u = new URL(location.href); u.search = ''; u.has
 function readTokenFromUrl() {
   const u = new URL(location.href); const k = u.searchParams.get('k');
   if (!k) return null;
-  // Take the key out of the address bar so it isn't shared by accident.
   u.searchParams.delete('k'); history.replaceState(null, '', u.pathname + u.search + u.hash);
   return TOKEN_RE.test(k) ? k : null;
 }
+function loadDraft() { try { const d = JSON.parse(lsGet(DRAFT_KEY) || 'null'); return d && typeof d === 'object' ? d : null; } catch (e) { return null; } }
+let draftTimer = null;
+function saveDraftSoon() {
+  clearTimeout(draftTimer);
+  draftTimer = setTimeout(() => lsSet(DRAFT_KEY, JSON.stringify({ name: $('name').value, answers: collect(), step: state.step, savedAt: new Date().toISOString() })), 300);
+}
 
-// ---------- Supabase (plain REST calls to the three functions in supabase/schema.sql) ----------
+// ---------- Supabase (plain REST calls to the functions in supabase/schema.sql) ----------
 const CFG = window.SONDER_CONFIG || {};
 function configured() { return !!(CFG.supabaseUrl && CFG.supabaseKey && !/YOUR-/.test(CFG.supabaseUrl + CFG.supabaseKey)); }
 async function rpc(fn, body) {
   const headers = { 'Content-Type': 'application/json', apikey: CFG.supabaseKey };
-  // Legacy anon keys are JWTs and go in Authorization too; new sb_publishable_ keys only go in apikey.
   if (!CFG.supabaseKey.startsWith('sb_')) headers.Authorization = 'Bearer ' + CFG.supabaseKey;
   const res = await fetch(CFG.supabaseUrl.replace(/\/+$/, '') + '/rest/v1/rpc/' + fn, { method: 'POST', headers, body: JSON.stringify(body) });
   if (!res.ok) { const e = new Error(fn + ' failed: ' + res.status); e.status = res.status; throw e; }
@@ -314,38 +335,56 @@ async function rpc(fn, body) {
   return text ? JSON.parse(text) : null;
 }
 
-// ---------- Form building ----------
-function buildForm() {
-  ['x', 'w', 'b'].forEach(ax => {
-    const host = $('group-' + ax);
-    host.style.display = 'grid'; host.style.gap = '16px';
-    DIMS.filter(d => (d.axis === 'y' ? 'x' : d.axis) === ax).forEach(d => {
-      const wrap = document.createElement('div');
-      wrap.className = 'dim';
-      wrap.innerHTML = '<h3 id="lbl-' + d.id + '">' + esc(d.name) + '</h3><p class="q">' + esc(d.q) + '</p>' +
-        '<div class="scale" role="group" aria-labelledby="lbl-' + d.id + '">' +
-        PTS.map((pt, i) => '<button type="button" id="' + d.id + '-' + i + '" data-dim="' + d.id + '" data-v="' + pt.v + '" aria-pressed="false" aria-label="' + esc(ptLabel(d, pt)) + '" title="' + esc(ptLabel(d, pt)) + '"><span class="pip"></span></button>').join('') +
+// ---------- Scales, revealed one at a time within a step ----------
+function buildScales() {
+  document.querySelectorAll('.dims').forEach(host => {
+    const ids = host.dataset.dims.split(' ');
+    state.visible[host.closest('.step').dataset.step] = 1;
+    host.innerHTML = ids.map((id, i) => {
+      const d = DIM[id];
+      return '<div class="dim" id="dim-' + id + '"' + (i ? ' hidden' : '') + '>' +
+        '<h3 id="lbl-' + id + '">' + esc(d.q) + '</h3>' +
+        '<div class="scale" role="group" aria-labelledby="lbl-' + id + '">' +
+        PTS.map((pt, j) => '<button type="button" id="' + id + '-' + j + '" data-dim="' + id + '" data-v="' + pt.v + '" aria-pressed="false" aria-label="' + esc(ptLabel(d, pt)) + '" title="' + esc(ptLabel(d, pt)) + '"><span class="pip"></span></button>').join('') +
         '</div>' +
         '<div class="poles"><span>' + esc(d.l) + '</span><span>' + esc(d.r) + '</span></div>' +
-        '<div class="choice" id="choice-' + d.id + '"></div>';
-      host.appendChild(wrap);
-    });
+        '<div class="dim-foot"><span class="choice" id="choice-' + id + '"></span><button type="button" class="skip" data-skip="' + id + '">Skip this one</button></div>' +
+        '</div>';
+    }).join('');
   });
   document.querySelectorAll('.scale button').forEach(b => b.addEventListener('click', () => {
-    const d = b.dataset.dim, v = Number(b.dataset.v);
-    if (state.mine[d] === v) delete state.mine[d]; else state.mine[d] = v;
+    const id = b.dataset.dim, v = Number(b.dataset.v);
+    if (state.mine[id] === v) delete state.mine[id]; else state.mine[id] = v;
     syncButtons();
+    if (state.mine[id] !== undefined) advanceFrom(id);
+    saveDraftSoon();
   }));
+  document.querySelectorAll('.skip').forEach(b => b.addEventListener('click', () => { delete state.mine[b.dataset.skip]; syncButtons(); advanceFrom(b.dataset.skip); saveDraftSoon(); }));
 }
-
 function syncButtons() {
   DIMS.forEach(d => {
     PTS.forEach((pt, i) => $(d.id + '-' + i).setAttribute('aria-pressed', state.mine[d.id] === pt.v ? 'true' : 'false'));
     const pt = PTS.find(p => p.v === state.mine[d.id]);
     $('choice-' + d.id).textContent = pt ? ptLabel(d, pt) : '';
+    document.querySelector('[data-skip="' + d.id + '"]').hidden = !!pt;
   });
 }
+function stepDims(stepId) { const h = stepEl(stepId).querySelector('.dims'); return h ? h.dataset.dims.split(' ') : null; }
+function stepComplete(stepId) { const ids = stepDims(stepId); return !ids || state.visible[stepId] > ids.length; }
+function renderReveal(stepId) { stepDims(stepId).forEach((id, i) => { $('dim-' + id).hidden = i >= state.visible[stepId]; }); }
+function advanceFrom(id) {
+  const stepId = $('dim-' + id).closest('.step').dataset.step;
+  const ids = stepDims(stepId), i = ids.indexOf(id);
+  if (state.visible[stepId] > i + 1) return; // an earlier answer changed; nothing new to show
+  state.visible[stepId] = i + 2;
+  renderReveal(stepId); syncNav();
+  const target = i + 1 < ids.length ? $('dim-' + ids[i + 1]) : $('next');
+  if (i + 1 < ids.length) target.classList.add('reveal');
+  setTimeout(() => target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' }), 60);
+}
+function setAllRevealed(on) { Object.keys(state.visible).forEach(s => { state.visible[s] = on ? stepDims(s).length + 1 : 1; renderReveal(s); }); }
 
+// ---------- Tick boxes ----------
 function buildMulti() {
   Object.keys(MULTI).forEach(key => {
     $('choices-' + key).innerHTML = MULTI[key].map(o => '<label class="choice-item" for="' + key + '-' + o.id + '"><input type="checkbox" id="' + key + '-' + o.id + '" value="' + o.id + '"><span>' + esc(o.t) + '</span></label>').join('') +
@@ -360,19 +399,20 @@ function fillMulti(key, picked, other) {
   $(key + '-othertext').value = typeof other === 'string' ? other : '';
 }
 
+// ---------- Budget ----------
 function budgetTotal(b) { return BUCKETS.reduce((t, k) => t + (Number(b && b[k.id]) || 0), 0); }
 function stackHtml(b) {
-  return BUCKETS.map(k => { const v = Number(b[k.id]) || 0; return v > 0 ? '<span style="width:' + v + '%;background:' + k.color + '" title="' + esc(k.name + ': ' + Math.round(v)) + '">' + (v >= 8 ? Math.round(v) : '') + '</span>' : ''; }).join('');
+  return BUCKETS.map(k => { const v = Number(b[k.id]) || 0; return v > 0 ? '<span style="width:' + v + '%;background:' + k.color + '" title="' + esc(k.name + ': ' + v) + '">' + (v >= 8 ? v : '') + '</span>' : ''; }).join('');
 }
 function buildBuckets() {
   $('buckets').innerHTML = BUCKETS.map(k => '<div class="bucket"><strong><span class="swatch" style="background:' + k.color + '"></span>' + esc(k.name) + '</strong>' +
     '<div class="stepper"><button type="button" id="minus-' + k.id + '" aria-label="5 fewer points for ' + esc(k.name) + '">−</button><output id="val-' + k.id + '">0</output><button type="button" id="plus-' + k.id + '" aria-label="5 more points for ' + esc(k.name) + '">+</button></div>' +
     '<span class="desc">' + esc(k.desc) + '</span></div>').join('');
   BUCKETS.forEach(k => {
-    $('minus-' + k.id).addEventListener('click', () => { state.budget[k.id] = Math.max(0, state.budget[k.id] - 5); syncBudget(); });
-    $('plus-' + k.id).addEventListener('click', () => { if (budgetTotal(state.budget) < 100) { state.budget[k.id] += 5; syncBudget(); } });
+    $('minus-' + k.id).addEventListener('click', () => { state.budget[k.id] = Math.max(0, state.budget[k.id] - 5); syncBudget(); saveDraftSoon(); });
+    $('plus-' + k.id).addEventListener('click', () => { if (budgetTotal(state.budget) < 100) { state.budget[k.id] += 5; syncBudget(); saveDraftSoon(); } });
   });
-  $('resetbudget').addEventListener('click', () => { BUCKETS.forEach(k => state.budget[k.id] = 0); syncBudget(); });
+  $('resetbudget').addEventListener('click', () => { BUCKETS.forEach(k => state.budget[k.id] = 0); syncBudget(); saveDraftSoon(); });
 }
 function syncBudget() {
   const t = budgetTotal(state.budget);
@@ -381,25 +421,7 @@ function syncBudget() {
   $('left').textContent = t === 100 ? 'All 100 points placed' : (100 - t) + ' points left';
 }
 
-// ---------- Load, save, remove ----------
-function showEditLink(show) {
-  $('editlink').hidden = !show;
-  if (show) $('editurl').value = editUrl(state.token);
-}
-
-function prefill(row) {
-  const a = row.answers || {};
-  $('name').value = row.name || '';
-  state.mine = {};
-  DIMS.forEach(d => { const v = a.scores && a.scores[d.id]; if (typeof v === 'number' && v >= 1 && v <= 7) state.mine[d.id] = snapToPoint(v); });
-  BUCKETS.forEach(k => { state.budget[k.id] = 0; });
-  if (a.budget) BUCKETS.forEach(k => { const v = Math.round((Number(a.budget[k.id]) || 0) / 5) * 5; state.budget[k.id] = Math.max(0, Math.min(100, v)); });
-  if (budgetTotal(state.budget) > 100) BUCKETS.forEach(k => state.budget[k.id] = 0);
-  $('note').value = a.note || ''; $('proud').value = a.proud || '';
-  fillMulti('needs', a.needs, a.needsOther); fillMulti('offers', a.offers, a.offersOther);
-  syncButtons(); syncBudget();
-}
-
+// ---------- Collect and fill ----------
 function collect() {
   return {
     needs: readMulti('needs'), needsOther: $('needs-othertext').value.trim().slice(0, 300),
@@ -410,107 +432,151 @@ function collect() {
     proud: $('proud').value.trim().slice(0, 2000)
   };
 }
+function prefill(name, a) {
+  a = a || {};
+  $('name').value = name || '';
+  state.mine = {};
+  DIMS.forEach(d => { const v = a.scores && a.scores[d.id]; if (typeof v === 'number' && v >= 1 && v <= 7) state.mine[d.id] = snapToPoint(v); });
+  BUCKETS.forEach(k => { const v = Math.round((Number(a.budget && a.budget[k.id]) || 0) / 5) * 5; state.budget[k.id] = Math.max(0, Math.min(100, v)); });
+  if (budgetTotal(state.budget) > 100) BUCKETS.forEach(k => state.budget[k.id] = 0);
+  $('note').value = a.note || ''; $('proud').value = a.proud || '';
+  fillMulti('needs', a.needs, a.needsOther); fillMulti('offers', a.offers, a.offersOther);
+  syncButtons(); syncBudget();
+}
 
-async function save() {
-  if (!configured()) { setStatus('Saving isn’t set up yet: the survey needs its Supabase details in config.js.', true); return; }
-  const name = $('name').value.trim();
-  if (!name) {
-    $('name').setAttribute('aria-invalid', 'true');
-    $('name').focus();
-    setStatus('Please add your name at the top before saving.', true);
-    return;
+// ---------- Steps and navigation ----------
+function syncNav() {
+  const q = QUESTION_STEPS.indexOf(state.step);
+  $('stepnav').hidden = q < 0;
+  if (q >= 0) {
+    $('next').hidden = !stepComplete(state.step);
+    $('next').textContent = state.step === 'words' ? 'Submit my answers' : 'Next';
   }
-  $('name').removeAttribute('aria-invalid');
-  if (!state.token) { state.token = newToken(); }
-  storeSet(state.token);
-  $('save').disabled = true; setStatus('Saving…');
+  const pct = state.step === 'done' ? 100 : q < 0 ? 0 : Math.round(q / QUESTION_STEPS.length * 100);
+  $('progress-fill').style.width = pct + '%';
+  $('progress').setAttribute('aria-valuenow', pct);
+  $('progress-label').textContent = state.step === 'done' ? 'Complete' : q < 0 ? '' : 'Step ' + (q + 1) + ' of ' + QUESTION_STEPS.length;
+}
+function go(stepId, push) {
+  if (!STEPS.includes(stepId)) stepId = 'welcome';
+  if (stepId !== 'welcome' && !$('name').value.trim()) stepId = 'welcome';
+  state.step = stepId;
+  document.querySelectorAll('.step').forEach(el => { el.hidden = el.dataset.step !== stepId; });
+  clearStatuses(); syncNav();
+  if (push !== false) history.pushState({ step: stepId }, '', '#' + stepId);
+  window.scrollTo(0, 0);
+  const h = stepEl(stepId).querySelector('h1, h2');
+  if (h) h.focus({ preventScroll: true });
+  if (QUESTION_STEPS.includes(stepId)) saveDraftSoon();
+}
+function stepAfter(id) { return STEPS[STEPS.indexOf(id) + 1]; }
+function stepBefore(id) { return STEPS[STEPS.indexOf(id) - 1]; }
+
+// ---------- Save and remove ----------
+async function submit() {
+  if (!configured()) { setStatus('Saving isn’t set up yet: the survey needs its Supabase details in config.js.', true); return; }
+  if (!state.token) state.token = newToken();
+  lsSet(TOKEN_KEY, state.token);
+  $('next').disabled = true; setStatus('Saving…');
   try {
-    await rpc('submit_response', { p_token: state.token, p_name: name.slice(0, 120), p_answers: collect() });
-    setStatus('Saved. Thank you! You can come back and change your answers until the survey closes.');
-    $('remove').hidden = false;
-    showEditLink(true);
+    await rpc('submit_response', { p_token: state.token, p_name: $('name').value.trim().slice(0, 120), p_answers: collect() });
+    clearTimeout(draftTimer); lsDel(DRAFT_KEY);
+    $('done-title').textContent = 'Thank you, ' + firstName($('name').value);
+    $('editurl').value = editUrl(state.token);
+    showWelcome('saved');
+    go('done');
   } catch (e) {
     setStatus('Couldn’t save just now. Check your connection and try again.', true);
-  } finally { $('save').disabled = false; }
+  } finally { $('next').disabled = false; }
 }
 
-async function removeMine() {
+let removeArmed = null;
+async function removeMine(btn) {
   if (!state.token) return;
-  if (!confirm('Remove your saved answers? This can’t be undone.')) return;
-  $('remove').disabled = true; setStatus('Removing…');
+  if (removeArmed !== btn) { // two clicks, so nobody removes their answers by accident
+    removeArmed = btn; btn.textContent = 'Click again to remove'; btn.classList.add('danger');
+    setTimeout(() => { if (removeArmed === btn) { removeArmed = null; btn.textContent = 'Remove my answers'; btn.classList.remove('danger'); } }, 4000);
+    return;
+  }
+  removeArmed = null; btn.disabled = true; setStatus('Removing…');
   try {
     await rpc('delete_response', { p_token: state.token });
-    storeDel(); state.token = null;
-    $('remove').hidden = true; showEditLink(false);
-    setStatus('Your saved answers were removed. Anything still on this page has not been saved.');
+    clearTimeout(draftTimer); lsDel(TOKEN_KEY); lsDel(DRAFT_KEY); state.token = null;
+    prefill($('name').value, {}); setAllRevealed(false);
+    showWelcome('fresh');
+    go('welcome');
+    setStatus('Your saved answers were removed.');
   } catch (e) {
     setStatus('Couldn’t remove them just now. Try again in a moment.', true);
-  } finally { $('remove').disabled = false; }
+  } finally { btn.disabled = false; btn.textContent = 'Remove my answers'; btn.classList.remove('danger'); }
 }
 
-// ---------- Light / dark toggle (starts from the device setting, remembers the choice) ----------
-const THEME_KEY = 'sonder-compass-theme';
-const MOON = 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z';
-const SUN = 'M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M5.6 18.4l-1.4 1.4M19.8 4.2l-1.4 1.4M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z';
-function currentTheme() {
-  const set = document.documentElement.dataset.theme;
-  if (set === 'light' || set === 'dark') return set;
-  return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
-function syncThemeToggle() {
-  const dark = currentTheme() === 'dark';
-  $('theme-label').textContent = dark ? 'Light mode' : 'Dark mode';
-  $('theme-icon').setAttribute('d', dark ? SUN : MOON);
-  $('theme-toggle').setAttribute('aria-pressed', dark ? 'true' : 'false');
-  $('theme-toggle').setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-}
-function setupThemeToggle() {
-  $('theme-toggle').addEventListener('click', () => {
-    const next = currentTheme() === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
-    syncThemeToggle();
-  });
-  if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', syncThemeToggle);
-  syncThemeToggle();
+// ---------- Welcome variants ----------
+let resumeStep = null;
+function showWelcome(mode, unsavedOverSaved) {
+  const note = $('welcome-note'), startBtn = $('start'), removeBtn = stepEl('welcome').querySelector('.remove-btn');
+  note.hidden = true; removeBtn.hidden = true; resumeStep = null; startBtn.textContent = 'Start';
+  if (mode === 'saved') {
+    note.hidden = false; note.textContent = 'Welcome back. Your answers are saved. You can review and change them, or remove them.';
+    startBtn.textContent = 'Review my answers'; removeBtn.hidden = false;
+  } else if (mode === 'draft') {
+    note.hidden = false;
+    note.textContent = unsavedOverSaved ? 'Welcome back. You have changes from last time that aren’t submitted yet, kept in this browser.' : 'Welcome back. We kept your progress from last time in this browser.';
+    startBtn.textContent = 'Continue where I left off'; resumeStep = state.draftStep;
+    removeBtn.hidden = !unsavedOverSaved;
+  }
 }
 
+// ---------- Start up ----------
 async function init() {
-  setupThemeToggle();
-  buildForm(); buildMulti(); buildBuckets(); syncBudget();
-  $('save').addEventListener('click', save);
-  $('remove').addEventListener('click', removeMine);
-  $('name').addEventListener('input', () => $('name').removeAttribute('aria-invalid'));
+  buildScales(); buildMulti(); buildBuckets(); syncBudget(); syncButtons();
+  $('start').addEventListener('click', () => {
+    if (!$('name').value.trim()) { $('name').setAttribute('aria-invalid', 'true'); $('name').focus(); setStatus('Please add your name to start.', true); return; }
+    go(resumeStep && QUESTION_STEPS.includes(resumeStep) ? resumeStep : QUESTION_STEPS[0]);
+  });
+  $('name').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('start').click(); } });
+  $('name').addEventListener('input', () => { $('name').removeAttribute('aria-invalid'); saveDraftSoon(); });
+  $('next').addEventListener('click', () => { if (state.step === 'words') submit(); else go(stepAfter(state.step)); });
+  $('back').addEventListener('click', () => go(stepBefore(state.step)));
+  $('review').addEventListener('click', () => go(QUESTION_STEPS[0]));
+  document.querySelectorAll('.remove-btn').forEach(b => b.addEventListener('click', () => removeMine(b)));
+  ['note', 'proud'].forEach(id => $(id).addEventListener('input', saveDraftSoon));
+  document.querySelectorAll('.choices').forEach(c => { c.addEventListener('change', saveDraftSoon); c.addEventListener('input', saveDraftSoon); });
   $('copylink').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText($('editurl').value); $('copylink').textContent = 'Copied'; }
     catch (e) { $('editurl').select(); $('copylink').textContent = 'Press Ctrl+C to copy'; }
     setTimeout(() => { $('copylink').textContent = 'Copy link'; }, 2500);
   });
+  window.addEventListener('popstate', e => go(e.state && e.state.step ? e.state.step : 'welcome', false));
 
   const fromUrl = readTokenFromUrl();
-  if (fromUrl) storeSet(fromUrl);
-  const stored = storeGet();
+  history.replaceState({ step: 'welcome' }, '', location.pathname + location.search);
+  go('welcome', false);
+  if (fromUrl) lsSet(TOKEN_KEY, fromUrl);
+  const stored = lsGet(TOKEN_KEY);
   state.token = fromUrl || (stored && TOKEN_RE.test(stored) ? stored : null);
+  const draft = loadDraft();
+  state.draftStep = draft && draft.step;
 
-  if (!configured()) { setStatus('Saving isn’t set up yet: the survey needs its Supabase details in config.js.', true); return; }
-  if (!state.token) return;
-
-  setStatus('Loading your earlier answers…');
-  try {
-    const rows = await rpc('get_response', { p_token: state.token });
-    if (Array.isArray(rows) && rows[0]) {
-      prefill(rows[0]);
-      $('remove').hidden = false;
-      showEditLink(true);
-      setStatus('Your earlier answers are loaded. Change anything and save again.');
-    } else {
-      setStatus('');
-    }
-  } catch (e) {
-    setStatus('Couldn’t load your earlier answers just now. Reload the page to try again.', true);
+  let row = null;
+  if (configured() && state.token) {
+    setStatus('Loading your earlier answers…');
+    try { const rows = await rpc('get_response', { p_token: state.token }); row = Array.isArray(rows) && rows[0] ? rows[0] : null; setStatus(''); }
+    catch (e) { setStatus('Couldn’t load your earlier answers just now. Reload the page to try again.', true); }
   }
+  if (row && draft && draft.savedAt && new Date(draft.savedAt) > new Date(row.updated_at)) {
+    prefill(draft.name, draft.answers); setAllRevealed(true); showWelcome('draft', true);
+  } else if (row) {
+    prefill(row.name, row.answers); setAllRevealed(true); showWelcome('saved');
+    $('done-title').textContent = 'Thank you, ' + firstName(row.name);
+    $('editurl').value = editUrl(state.token);
+  } else if (draft && (draft.name || QUESTION_STEPS.includes(draft.step))) {
+    prefill(draft.name, draft.answers); setAllRevealed(true); showWelcome('draft', false);
+  }
+  if (!configured()) setStatus('Saving isn’t set up yet: the survey needs its Supabase details in config.js.', true);
 }
 init();
+}
 </script>
 </body>
 </html>
