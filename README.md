@@ -57,9 +57,9 @@ The `og:` and `twitter:` tags in `index.html` point at `https://sonder-compass.v
 It's **switched off** until you turn it on, and shows nothing until at least 5 people have responded. In the Supabase SQL Editor:
 
 ```sql
-update public.survey_settings set results_open = true;   -- publish
-update public.survey_settings set results_open = false;  -- hide again
-update public.survey_settings set min_responses = 8;     -- change the minimum
+update public.survey_settings set results_open = true where id = 1;   -- publish
+update public.survey_settings set results_open = false where id = 1;  -- hide again
+update public.survey_settings set min_responses = 8 where id = 1;     -- change the minimum
 ```
 
 Names and open answers for the board stay in Supabase: `select * from public.responses_export;`

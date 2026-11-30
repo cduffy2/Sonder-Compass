@@ -142,11 +142,11 @@ revoke all on table public.responses_export from anon, authenticated;
 -- Members' results page (results/index.html)
 -- ---------------------------------------------------------------------------
 -- The page is switched OFF until you turn it on. When you're ready to share:
---   update public.survey_settings set results_open = true;
+--   update public.survey_settings set results_open = true where id = 1;
 -- To hide it again:
---   update public.survey_settings set results_open = false;
+--   update public.survey_settings set results_open = false where id = 1;
 -- Nothing is shown until at least min_responses people have answered (default 5):
---   update public.survey_settings set min_responses = 8;
+--   update public.survey_settings set min_responses = 8 where id = 1;
 
 create table if not exists public.survey_settings (
   id             int primary key default 1 check (id = 1),
