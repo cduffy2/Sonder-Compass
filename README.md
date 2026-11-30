@@ -8,7 +8,7 @@ A survey for Sonder Collective members that anyone with the link can fill in. It
 - `config.js`: Supabase project URL and public key
 - `supabase/schema.sql`: database table, functions and security rules
 - `assets/texture-paper.webp`: paper background
-- `og-image.jpg`: link preview image (1200 × 630, Lato type with the speech-bubble illustration)
+- `og-image.jpg`: link preview image (1200 × 630, from the "OG Image – Survey" frame in the Sonder Website v.2 Figma file)
 - `favicon.svg`, `favicon-32.png`, `apple-touch-icon.png`: browser and home-screen icons
 
 ## How the survey works
