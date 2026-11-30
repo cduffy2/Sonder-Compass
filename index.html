@@ -5,7 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sonder Ingredients Compass</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="https://cdn.prod.website-files.com/61f8e51aeede63fcafe4e375/627e31282ad38e83b339e31f_Sonder_FINAL_favicon_sm.png">
+<meta name="description" content="A short survey for Sonder Collective members: where do you want Sonder to go?">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Link previews (Slack, WhatsApp, email, LinkedIn). For the image to show everywhere, og:image and og:url
+     should be full web addresses: replace SITE-URL with the live address, e.g. https://sonder-compass.vercel.app -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sonder Collective">
+<meta property="og:title" content="Where do you want Sonder to go?">
+<meta property="og:description" content="A short survey for Sonder Collective members. 22 questions, mostly multiple choice.">
+<meta property="og:url" content="SITE-URL/">
+<meta property="og:image" content="SITE-URL/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sonder Collective: Where do you want Sonder to go? A short survey for members.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Where do you want Sonder to go?">
+<meta name="twitter:description" content="A short survey for Sonder Collective members. 22 questions, mostly multiple choice.">
+<meta name="twitter:image" content="SITE-URL/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
@@ -62,7 +80,7 @@ main.shell { flex: 1; padding-bottom: 48px; }
 .scale button { position: relative; height: 44px; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; border-radius: 8px; }
 .scale .pip { width: 16px; height: 16px; border-radius: 50%; background: var(--surface); border: 2px solid var(--dot); }
 .scale button:hover .pip { border-color: var(--accent); transform: scale(1.2); }
-.scale button[aria-pressed="true"] .pip { width: 26px; height: 26px; background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+.scale button[aria-checked="true"] .pip { width: 26px; height: 26px; background: var(--accent); border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
 /* The two end statements: equal boxes with a clear gap, so they never run together. */
 .poles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 20px; font-size: 0.9rem; line-height: 1.4; color: var(--muted); }
 .poles span { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--field); }
@@ -128,7 +146,7 @@ input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline
 .rv-missing { font-size: 0.8rem; font-weight: 600; color: var(--accent-ink); background: var(--accent-soft); border-radius: 99px; padding: 1px 9px; }
 .scale.mini button { height: 34px; }
 .scale.mini .pip { width: 14px; height: 14px; }
-.scale.mini button[aria-pressed="true"] .pip { width: 20px; height: 20px; box-shadow: 0 0 0 3px var(--accent-soft); }
+.scale.mini button[aria-checked="true"] .pip { width: 20px; height: 20px; box-shadow: 0 0 0 3px var(--accent-soft); }
 .rv-poles { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; font-size: 0.84rem; line-height: 1.35; color: var(--muted); }
 .rv-poles span:last-child { text-align: right; }
 .rv-sub { font-weight: 600; }
@@ -160,14 +178,14 @@ input[type="checkbox"]:focus-visible { outline: 2px solid var(--accent); outline
     <div class="step-head">
       <h1 tabindex="-1">Where do you want Sonder to go?</h1>
       <p class="lead">Hi there, thanks for taking the time to fill out this survey. Your answers will help us shape Sonder for the future.</p>
-      <p class="lead">There are 20 multiple-choice questions, a short budget exercise and space at the end for your own thoughts. It shouldn’t take longer than 10 minutes.</p>
+      <p class="lead">There are 22 questions. Most are multiple choice, so it won’t take too much of your time.</p>
       <p class="lead">Thank you for your input, and for helping make Sonder a platform for impactful work.</p>
     </div>
     <p class="note" id="welcome-note" hidden></p>
     <div class="field">
       <label for="name">Your name</label>
       <input class="text-input" id="name" type="text" maxlength="120" autocomplete="name" required aria-describedby="name-hint">
-      <span class="hint" id="name-hint">So the board knows whose answers are whose.</span>
+      <span class="hint" id="name-hint">So we know whose answers are whose. Results will be shared with members anonymously.</span>
     </div>
     <div class="nav">
       <button class="btn" id="start" type="button">Start</button>
@@ -354,8 +372,8 @@ function buildScales() {
     return '<section class="card step" data-step="q-' + id + '" hidden>' +
       '<div class="step-head"><span class="section-name">' + esc(group) + '</span><h2 tabindex="-1" id="lbl-' + id + '">' + esc(d.q) + '</h2></div>' +
       '<div class="dim">' +
-      '<div class="scale" role="group" aria-labelledby="lbl-' + id + '">' +
-      PTS.map((pt, j) => '<button type="button" id="' + id + '-' + j + '" data-dim="' + id + '" data-v="' + pt.v + '" aria-pressed="false" aria-label="' + esc(ptLabel(d, pt)) + '"><span class="pip"></span></button>').join('') +
+      '<div class="scale" role="radiogroup" aria-labelledby="lbl-' + id + '">' +
+      PTS.map((pt, j) => '<button type="button" id="' + id + '-' + j + '" data-dim="' + id + '" data-v="' + pt.v + '" role="radio" aria-checked="false" tabindex="-1" aria-label="' + esc(ptLabel(d, pt)) + '"><span class="pip"></span></button>').join('') +
       '</div>' +
       '<div class="ticks" aria-hidden="true"><span>Fully</span><span>Mostly</span><span>Mostly</span><span>Fully</span></div>' +
       '<div class="poles"><span>' + esc(d.l) + '</span><span>' + esc(d.r) + '</span></div>' +
@@ -366,12 +384,29 @@ function buildScales() {
   document.addEventListener('click', e => {
     const b = e.target.closest('.scale button[data-dim]'); if (!b) return;
     const id = b.dataset.dim, v = Number(b.dataset.v);
-    if (state.mine[id] === v) delete state.mine[id]; else state.mine[id] = v;
+    // A second mouse click on the chosen point clears it; Space or Enter only ever selects.
+    if (state.mine[id] === v && e.detail !== 0) delete state.mine[id]; else state.mine[id] = v;
     syncButtons(); syncNav(); saveDraftSoon();
+  });
+  // Arrow keys move along a scale and select, like any radio group. Home and End jump to the ends.
+  document.addEventListener('keydown', e => {
+    const b = e.target.closest && e.target.closest('.scale button[data-dim]'); if (!b) return;
+    const btns = [...b.parentElement.querySelectorAll('button')], i = btns.indexOf(b);
+    const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+    const j = step ? Math.max(0, Math.min(btns.length - 1, i + step)) : e.key === 'Home' ? 0 : e.key === 'End' ? btns.length - 1 : -1;
+    if (j < 0) return;
+    e.preventDefault();
+    const t = btns[j]; state.mine[t.dataset.dim] = Number(t.dataset.v);
+    syncButtons(); syncNav(); saveDraftSoon(); t.focus();
   });
 }
 function syncButtons() {
-  document.querySelectorAll('.scale button[data-dim]').forEach(b => b.setAttribute('aria-pressed', state.mine[b.dataset.dim] === Number(b.dataset.v) ? 'true' : 'false'));
+  document.querySelectorAll('.scale').forEach(g => {
+    const btns = [...g.querySelectorAll('button[data-dim]')];
+    btns.forEach(b => b.setAttribute('aria-checked', state.mine[b.dataset.dim] === Number(b.dataset.v) ? 'true' : 'false'));
+    const on = btns.find(b => b.getAttribute('aria-checked') === 'true') || btns[0]; // one tab stop per scale
+    btns.forEach(b => { b.tabIndex = b === on ? 0 : -1; });
+  });
   document.querySelectorAll('[data-missing]').forEach(el => { el.hidden = state.mine[el.dataset.missing] !== undefined; });
 }
 
@@ -426,8 +461,8 @@ function renderReview() {
   const groups = GROUPS.map(([group, ids]) => '<div class="rv-block"><h3>' + esc(group) + '</h3>' + ids.map(id => {
     const d = DIM[id];
     return '<div class="rv-q"><p class="rv-qt" id="rv-lbl-' + id + '">' + esc(d.q) + ' <span class="rv-missing" data-missing="' + id + '">Not answered</span></p>' +
-      '<div class="scale mini" role="group" aria-labelledby="rv-lbl-' + id + '">' +
-      PTS.map(pt => '<button type="button" data-dim="' + id + '" data-v="' + pt.v + '" aria-pressed="false" aria-label="' + esc(ptLabel(d, pt)) + '"><span class="pip"></span></button>').join('') + '</div>' +
+      '<div class="scale mini" role="radiogroup" aria-labelledby="rv-lbl-' + id + '">' +
+      PTS.map(pt => '<button type="button" data-dim="' + id + '" data-v="' + pt.v + '" role="radio" aria-checked="false" tabindex="-1" aria-label="' + esc(ptLabel(d, pt)) + '"><span class="pip"></span></button>').join('') + '</div>' +
       '<div class="rv-poles"><span>' + esc(d.l) + '</span><span>' + esc(d.r) + '</span></div></div>';
   }).join('') + '</div>').join('');
   const multi = key => '<div class="field"><span class="rv-sub" id="rv-lbl-' + key + '">' + esc(key === 'needs' ? 'What you need from others' : 'What you want to give to others') + '</span><div class="choices" role="group" aria-labelledby="rv-lbl-' + key + '">' +
